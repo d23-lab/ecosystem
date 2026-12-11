@@ -1,0 +1,28 @@
+name: Workspace CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@10.0.0
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - name: Verify generated routes
+        run: |
+          for route in index.html writing/index.html workshop/index.html experiments/index.html archive/index.html tools/index.html about/index.html entry/writing/index.html 404.html; do
+            test -s "apps/archive/dist/$route"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d23-archive
+          path: apps/archive/dist
