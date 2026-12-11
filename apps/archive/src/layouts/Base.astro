@@ -1,0 +1,30 @@
+---
+import '../styles/global.css';
+import { sections, url } from '../lib/sections';
+interface Props { title: string; description?: string; }
+const { title, description = 'Laboratorio independiente de creación, investigación y tecnología.' } = Astro.props;
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f5f2e9" />
+  <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+  <title>{title} · D23 Lab</title>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href={url()} aria-label="D23 Lab, inicio">D23<span>.</span><small>LAB / ARCHIVE</small></a>
+    <nav aria-label="Navegación principal">
+      {sections.map(s => <a href={url(s.id+'/')} aria-current={current === url(s.id+'/') ? 'page' : undefined}>{s.title}</a>)}
+      <a href={url('about/')} aria-current={current === url('about/') ? 'page' : undefined}>About</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><slot /></main>
+  <footer class="wrap site-footer"><span>D23 LAB / Un archivo en construcción.</span><a href="https://github.com/d23-lab/ecosystem">Código fuente ↗</a><a href={url('about/')}>Sobre D23</a></footer>
+</body>
+</html>
