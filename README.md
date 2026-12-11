@@ -10,7 +10,7 @@ D23 Lab is an independent laboratory for research, publishing and making.
 - [Press](apps/press/README.md): printable zine builder.
 - [Atlas](apps/atlas/README.md): geospatial dashboard builder.
 
-Archive v0.1 is implemented as a static site; Press and Atlas are planned. No public deployment is configured.
+Archive v0.1 is implemented as a static site; Press and Atlas are planned. Public deployment is configured for [d23-lab.es](https://d23-lab.es/); availability depends on successful DNS, HTTPS and deployment checks.
 
 ## Getting started
 
@@ -32,6 +32,7 @@ If Corepack is unavailable, install pnpm 10 using its official installation inst
 ## Documentation
 
 - [Architecture](ARCHITECTURE.md)
+- [Deployment](docs/deployment.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Agent instructions](AGENTS.md)

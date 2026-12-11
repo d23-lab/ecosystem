@@ -1,11 +1,13 @@
 # Archive deployment
 
-Target: https://d23-lab.github.io/ecosystem/
+Canonical production URL: https://d23-lab.es/ (repository-level custom domain). Local development and production use the root path /, not /ecosystem/.
 
-Repository Settings → Pages → Build and deployment → Source: GitHub Actions. This one-time setting requires repository administration and is not exposed by the current connector. No custom domain or paid hosting needed.
+## One-time settings
 
-The Pages workflow runs on main pushes and manual dispatch, builds with D23_PAGES=true, checks generated routes and internal absolute links, uploads the static output, deploys and checks public HTTP responses. Local dev remains at /. The production base is /ecosystem/. Use the url helper for internal links.
+In repository Settings → Pages, select GitHub Actions and set Custom domain to d23-lab.es. Verify domain ownership in organization Pages settings using the TXT record provided by GitHub. Keep IONOS nameservers and add four apex A records (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) plus www CNAME d23-lab.github.io. Preserve mail records. Do not configure wildcard DNS. Enable Enforce HTTPS when GitHub issues the certificate. These external settings require account access; repository commits do not change DNS or issue certificates.
 
-The generated pnpm-lock.yaml is committed. Both CI and Pages use frozen installation. CI temporarily exports the generated lockfile as an artifact when absent. After committing it, CI also uses frozen installation.
+## Workflow
 
-Public availability is only confirmed when the deployment and HTTP checks succeed. No visual browser audit is included.
+Main pushes and manual dispatch build with D23_PAGES=true, use the committed pnpm lockfile with frozen installation, check generated routes and internal links, and deploy via GitHub Pages. After deployment, the workflow requests the canonical HTTPS domain and all sample routes and favicon, verifies nonempty responses, expected site markers and final URL host. A failed public check can indicate DNS or TLS provisioning, even if the build succeeded. Retry the workflow after correcting external settings.
+
+Use the url helper for internal links. No CNAME file is required for the GitHub Actions publishing source. No visual browser audit is included.
