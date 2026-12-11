@@ -6,11 +6,12 @@ Dates are targets, not commitments. Prioritise usable releases over feature coun
 - [x] Create organisation and repositories.
 - [x] Publish organisation profile.
 - [x] Define workspace, agent guidance and architecture.
-- [ ] Verify local toolchain and commit dependency lockfile.
+- [x] Verify CI toolchain and commit dependency lockfile.
+- [ ] Verify local developer toolchain.
 
 ## Q1 — Archive
-- [ ] Build Astro site with essays, fiction, maker projects and tools collections.
-- [ ] Add navigation, responsive layout and sample content.
+- [x] Build Astro site with essays, fiction, maker projects and tools collections.
+- [x] Add navigation, responsive layout and sample content.
 - [ ] Publish first real entry and deploy static site.
 
 ## Q2 — Press
