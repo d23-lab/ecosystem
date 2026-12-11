@@ -27,7 +27,7 @@ pnpm build
 pnpm --filter @d23/archive dev
 ```
 
-If Corepack is unavailable, install pnpm 10 using its official installation instructions. Archive introduces Astro dependencies. Commit a generated lockfile after verifying installation.
+If Corepack is unavailable, install pnpm 10 using its official installation instructions. Archive introduces Astro dependencies. The committed pnpm lockfile is used by CI for reproducible installs.
 
 ## Documentation
 

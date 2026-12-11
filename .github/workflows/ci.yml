@@ -13,15 +13,13 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --global pnpm@10.0.0
-      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm test
       - run: pnpm build
-      - name: Verify generated routes
-        run: |
-          for route in index.html writing/index.html workshop/index.html experiments/index.html archive/index.html tools/index.html about/index.html entry/writing/index.html 404.html; do
-            test -s "apps/archive/dist/$route"
-          done
+        env:
+          D23_PAGES: 'true'
+      - run: node scripts/check-archive-routes.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: d23-archive

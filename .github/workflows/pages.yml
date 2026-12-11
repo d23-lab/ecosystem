@@ -1,0 +1,51 @@
+name: Deploy Archive to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: archive-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@10.0.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          D23_PAGES: 'true'
+      - run: node scripts/check-archive-routes.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/archive/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify public routes
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          for route in '' writing/ workshop/ experiments/ archive/ tools/ about/ entry/writing/ entry/workshop/ entry/experiments/ entry/archive/ entry/tools/ favicon.svg; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 30 "${SITE%/}/$route" -o /tmp/d23-response
+            test -s /tmp/d23-response
+          done
