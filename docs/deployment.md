@@ -11,3 +11,5 @@ In repository Settings → Pages, select GitHub Actions and set Custom domain to
 Main pushes and manual dispatch build with D23_PAGES=true, use the committed pnpm lockfile with frozen installation, check generated routes and internal links, and deploy via GitHub Pages. After deployment, the workflow requests the canonical HTTPS domain and all sample routes and favicon, verifies nonempty responses, expected site markers and final URL host. A failed public check can indicate DNS or TLS provisioning, even if the build succeeded. Retry the workflow after correcting external settings.
 
 Use the url helper for internal links. No CNAME file is required for the GitHub Actions publishing source. No visual browser audit is included.
+
+Press is independently built with Vite and copied into the Pages artifact under /press/. Its assets use relative URLs. No new DNS records are needed.

@@ -10,7 +10,7 @@ D23 Lab is an independent laboratory for research, publishing and making.
 - [Press](apps/press/README.md): printable zine builder.
 - [Atlas](apps/atlas/README.md): geospatial dashboard builder.
 
-Archive v0.1 is implemented as a static site; Press and Atlas are planned. Public deployment is configured for [d23-lab.es](https://d23-lab.es/); availability depends on successful DNS, HTTPS and deployment checks.
+Archive v0.1 is implemented as a static site; Press v0.1 is an experimental editorial studio; Atlas is planned. Public deployment is configured for [d23-lab.es](https://d23-lab.es/); availability depends on successful DNS, HTTPS and deployment checks.
 
 ## Getting started
 
@@ -25,6 +25,8 @@ pnpm check
 pnpm test
 pnpm build
 pnpm --filter @d23/archive dev
+# Or run Press separately:
+pnpm --filter @d23/press dev
 ```
 
 If Corepack is unavailable, install pnpm 10 using its official installation instructions. Archive introduces Astro dependencies. The committed pnpm lockfile is used by CI for reproducible installs.

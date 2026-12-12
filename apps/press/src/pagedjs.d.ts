@@ -1,0 +1,1 @@
+declare module 'pagedjs' { export class Previewer { preview(content: HTMLElement | string, stylesheets: Array<string | Record<string,string>>, renderTo: HTMLElement): Promise<{total:number}>; } }

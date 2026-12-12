@@ -13,6 +13,6 @@ const entries = section.id === 'archive' ? all : all.filter(entry => entry.data.
 <Base title={section.title} description={section.description}>
   <header class="page-head"><p class="eyebrow">INDEX / {section.number}</p><h1>{section.title}<span>.</span></h1><p class="intro">{section.description}</p></header>
   {section.id === 'archive' && <nav class="filter-links" aria-label="Browse by section">{sections.filter(s=>s.id!=='archive').map(s=><a href={url(s.id+'/')}>{s.title} ↗</a>)}</nav>}
-  {section.id === 'tools' && <div class="tool-list"><h2>In development</h2><p>Press — zine layout. Atlas — geospatial dashboards. Not yet available.</p><a href="https://github.com/d23-lab/ecosystem/blob/main/ROADMAP.md">Roadmap ↗</a></div>}
+  {section.id === 'tools' && <div class="tool-list"><h2>In development</h2><p>Press — editorial layout studio. Atlas — geospatial dashboards (planned).</p><a class="button" href={url("press/")}>Open Press ↗</a> <a href="https://github.com/d23-lab/ecosystem/blob/main/ROADMAP.md">Roadmap ↗</a></div>}
   <section class="section-block"><div class="section-heading"><h2>Entries</h2><span>{entries.length} ENTRIES</span></div>{entries.length ? <div class="entry-grid">{entries.map(entry=><EntryCard entry={entry}/>)}</div> : <p>No entries have been published yet.</p>}</section>
 </Base>
