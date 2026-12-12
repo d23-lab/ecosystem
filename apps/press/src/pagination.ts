@@ -1,6 +1,6 @@
 import { pageCSS, type Layout } from './model';
 import { clean } from './imports';
-import pagedScript from 'pagedjs/dist/paged.polyfill.js?url';
+import pagedScript from '@paged-polyfill?url';
 
 // Run Paged.js in a fresh document for every revision. Its CSS, internal
 // handlers and pagination state must never be reused across publications.
