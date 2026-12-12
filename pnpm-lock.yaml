@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  pagedjs@0.4.3:
+    hash: cb2da8f55abf60efc51c87ffaf7460568d4de75ec7abf4dea3b6e54f0ba87048
+    path: patches/pagedjs@0.4.3.patch
+
 importers:
 
   .: {}
@@ -49,7 +54,7 @@ importers:
         version: 15.0.12
       pagedjs:
         specifier: ^0.4.3
-        version: 0.4.3
+        version: 0.4.3(patch_hash=cb2da8f55abf60efc51c87ffaf7460568d4de75ec7abf4dea3b6e54f0ba87048)
       react:
         specifier: ^19.1.0
         version: 19.3.1
@@ -5160,7 +5165,7 @@ snapshots:
 
   package-manager-detector@1.10.0: {}
 
-  pagedjs@0.4.3:
+  pagedjs@0.4.3(patch_hash=cb2da8f55abf60efc51c87ffaf7460568d4de75ec7abf4dea3b6e54f0ba87048):
     dependencies:
       '@babel/polyfill': 7.12.1
       '@babel/runtime': 7.29.19

@@ -30,3 +30,11 @@ pnpm e2e
 ```
 
 The standalone test loads the installed bundle in a blank Chromium document. Integration tests exercise a synthetic DOCX, Markdown, long TXT, A5 → A4 → A6 → A5, an edit during pagination, project export and reopening. The proof comparison ignores whitespace at page breaks. Page totals depend on installed fonts. The print test checks the iframe's native `beforeprint` event and print styles. Verify the system dialogue, PDF output and physical paper size manually before production printing.
+
+## Typography and images
+
+The manuscript follows the chosen typeface, point size and line spacing. The proof shows actual page breaks. Select an image in the manuscript to drag it between blocks or use Move up and Move down. Drag a corner horizontally or enter a width from 1 to 100 per cent of the available content width. Clear the width to return to automatic sizing. Alignment, replacement and the optional plain text caption are available in the same toolbar.
+
+Version 1 keeps images in manuscript order as embedded img elements. Optional data-width (integer percentage), data-align (left, centre or right) and data-caption attributes survive sanitisation. Older images default to automatic width, left alignment and no caption. The editor uses a Tiptap node view and the proof builds in-flow figures from the same attributes.
+
+Paged.js flows the children of the supplied container, so Press passes a wrapper around the styled article. The pnpm patch for the 0.4.3 browser bundle finds the last occurrence of a remaining text suffix when calculating a page break. The first occurrence can point backwards in repetitive passages. Recheck the single-paragraph typography regression before upgrading or removing this patch.

@@ -104,3 +104,99 @@ test('edits during pagination leave only the latest manuscript and styles', asyn
   await expect(pages.locator('.publication')).toHaveCSS('font-family',/Arial/);
   await expect(page.locator('.pagedjs_pages')).toHaveCount(0);
 });
+
+test('typography reaches paragraphs and print', async ({page})=>{
+  const text='The manuscript flows across the page. '.repeat(130);
+  await input(page).setInputFiles({name:'type.txt',mimeType:'text/plain',buffer:Buffer.from(text)});
+  const paragraphs=proof(page).locator('.pagedjs_page_content p');
+  const pages=proof(page).locator('.pagedjs_page');
+  const counts:number[]=[];
+  for(const [font,size] of [['Arial','10'],['Courier New','10'],['Courier New','20']]){
+    await page.getByLabel('Typeface').selectOption(font);
+    await page.getByLabel('Font size').fill(size);
+    await ready(page);
+    for(const p of [paragraphs.first(),paragraphs.last(),page.locator('.tiptap p').first()]){
+      await expect(p).toHaveCSS('font-family',new RegExp(font));
+      expect(await p.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeCloseTo(+size*96/72);
+    }
+    counts.push(await pages.count());
+    expect((await paragraphs.allTextContents()).join('').replace(/\s/g,'')===text.replace(/\s/g,'')).toBe(true);
+  }
+  console.log('Arial 10, Courier New 10 and 20',counts);
+  expect(counts[2]).toBeGreaterThan(counts[1]);
+  await page.emulateMedia({media:'print'});
+  await expect(paragraphs.last()).toHaveCSS('font-family',/Courier New/);
+  await expect(paragraphs.last()).toHaveCSS('font-size',/26\.66/);
+});
+
+test('move, resize and reopen an illustrated manuscript',async ({page},info)=>{
+  const editor=page.locator('.tiptap');
+  const picture=editor.locator('figure img');
+  const buffer=await page.locator('.top').screenshot();
+  const file={name:'banner.png',mimeType:'image/png',buffer};
+  await editor.locator('h1').click({position:{x:310,y:10}});
+  await page.locator('input[accept^="image"]').setInputFiles(file);
+  await editor.locator('figure').click();
+  await page.getByRole('button',{name:'Move down'}).click();
+  await expect(editor.locator('p + figure')).toHaveCount(1);
+  await page.getByRole('button',{name:'Move up'}).click();
+  await expect(editor.locator('h1 + figure')).toHaveCount(1);
+  await editor.locator('figure').dragTo(editor.locator('h2'),{targetPosition:{x:1,y:1}});
+  await expect(editor.locator('p + figure')).toHaveCount(1);
+  await editor.locator('figure').click();
+  await page.getByLabel('Width (%)').fill('80');
+  const before=await picture.boundingBox();
+  const handle=await editor.locator('.se').boundingBox();
+  const x=handle!.x+7,y=handle!.y+7;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x-60,y-4,{steps:8});
+  await page.mouse.up();
+  const after=await picture.boundingBox();
+  expect(after!.width).toBeCloseTo(before!.width-60,-1);
+  expect(after!.height).toBeLessThan(before!.height);
+  const width=await page.getByLabel('Width (%)').inputValue();
+  await page.getByRole('button',{name:'Right',exact:true}).click();
+  await page.getByLabel('Caption').fill('A <local> image & notes');
+  await page.locator('.images input[type=file]').setInputFiles({...file,name:'replacement.png'});
+  await expect(picture).toHaveAttribute('alt','replacement.png');
+  const download=page.waitForEvent('download');
+  await page.getByText('Save project').click();
+  const path=await (await download).path();
+  await page.getByText('Delete image').click();
+  await expect(picture).toHaveCount(0);
+  await page.locator('input[accept=".json"]').setInputFiles(path);
+  await ready(page);
+  await expect(editor.locator('p + figure')).toHaveCount(1);
+  await editor.locator('figure').click();
+  await expect(page.getByLabel('Width (%)')).toHaveValue(width);
+  await expect(page.getByLabel('Caption')).toHaveValue('A <local> image & notes');
+  await page.screenshot({path:info.outputPath('image.png')});
+  await page.emulateMedia({media:'print'});
+  const figure=proof(page).locator('.publication figure');
+  await expect(figure.locator('figcaption')).toHaveText('A <local> image & notes');
+  const box=await figure.boundingBox();
+  const area=await proof(page).locator('.pagedjs_page_content').first().boundingBox();
+  expect(box!.width).toBeCloseTo(area!.width*Number(width)/100,0);
+  expect(box!.x+box!.width).toBeCloseTo(area!.x+area!.width,0);
+});
+
+test('legacy images open at automatic width and stay inside the print area',async ({page})=>{
+  const src='data:image/png;base64,'+(await page.locator('.top').screenshot()).toString('base64');
+  const project={type:'d23-press',schemaVersion:1,title:'Older project',
+    html:'<p>Before</p><img src="'+src+'" alt="Original"><p>After</p>',
+    layout:{font:'Arial',size:'A6',margin:25,leading:1.2,fontSize:10,columns:1}};
+  await page.locator('input[accept=".json"]').setInputFiles({
+    name:'old.press.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(project))});
+  await expect(page.getByLabel('Publication title')).toHaveValue(project.title);
+  await ready(page);
+  await page.locator('.tiptap figure').click();
+  await expect(page.getByLabel('Width (%)')).toHaveValue('');
+  await expect(page.getByRole('button',{name:'Left',exact:true})).toHaveAttribute('aria-pressed','true');
+  await page.emulateMedia({media:'print'});
+  const area=proof(page).locator('.pagedjs_page_content').first();
+  const img=area.getByAltText('Original');
+  await expect(img).toBeVisible();
+  expect((await img.boundingBox())!.width).toBeLessThanOrEqual((await area.boundingBox())!.width);
+  await expect(area).toContainText('After');
+});

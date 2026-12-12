@@ -1,0 +1,7 @@
+diff --git a/dist/paged.polyfill.js b/dist/paged.polyfill.js
+index 3100799fcbf1c0af966a3307f8f53f6099412a3d..cb4986c51398fded0942b1e27cebd2c70a23d366 100644
+--- a/dist/paged.polyfill.js
++++ b/dist/paged.polyfill.js
+@@ -1830,1 +1830,1 @@
+-				offset += node.textContent.indexOf(container.textContent);
++				offset += node.textContent.lastIndexOf(container.textContent);
