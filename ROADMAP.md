@@ -12,7 +12,10 @@ Dates are targets, not commitments. Prioritise usable releases over feature coun
 ## Q1 — Archive
 - [x] Build Astro site with essays, fiction, maker projects and tools collections.
 - [x] Add navigation, responsive layout and sample content.
-- [ ] Publish first real entry and deploy static site.
+- [x] Deploy static site on d23-lab.es.
+- [x] Configure Studio v0.1 website forms, publication collections and media libraries.
+- [ ] Connect Pages CMS to GitHub and verify an authenticated editorial save.
+- [ ] Publish first real entry.
 
 ## Q2 — Press
 - [ ] Validate the continuous rich-text editor and DOCX/Markdown/TXT import.

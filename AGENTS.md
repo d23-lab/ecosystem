@@ -25,3 +25,6 @@ Build small, independent, accessible tools for creative, editorial and geospatia
 
 ## Completion
 A feature is complete when acceptance criteria are met, checks pass or limitations are disclosed, documentation is current, and no unrelated functionality is broken.
+
+## Archive editorial content
+Keep editable text and media out of UI components. Maintain apps/archive/src/site, publication schemas, .pages.yml, Studio tests and docs/CONTENT-MANAGEMENT.md together. Use publishedEntries() for all public outputs, including future feeds and search. Never assume a sample remains public.

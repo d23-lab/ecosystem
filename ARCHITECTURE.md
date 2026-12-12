@@ -22,3 +22,9 @@ Use GitHub pull requests and automated checks. Static deployment is the default 
 
 ## Security
 Validate inputs, sanitise untrusted rich text, constrain ZIP extraction, avoid unsafe remote URL fetching, and disclose third-party map/data requests. Never publish private content or employer materials. Respect dataset and basemap attribution.
+
+## D23 Studio v0.1
+
+[Pages CMS](https://pagescms.org/docs/configuration/) edits Git-tracked Archive content through GitHub. This keeps the static build independent of CMS availability and avoids a runtime database or credentials. The root .pages.yml follows the [configuration reference](https://pagescms.org/docs/reference/). Fixed forms use JSON and About uses Markdown in apps/archive/src/site. Publication directories determine section membership, avoiding a second editable section field. The original section/section.md files retain /entry/section/ URLs. Other entries use /entry/section/filename/.
+
+Only explicit draft: false entries pass publishedEntries(). All public listings and generated entry pages use this boundary. Media under public/media is always copied, including files used by drafts. The build validates selected files and Markdown photographs. Only trusted repository editors should have write access. See [the editorial guide](docs/CONTENT-MANAGEMENT.md).

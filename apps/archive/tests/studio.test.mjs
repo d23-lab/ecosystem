@@ -1,0 +1,112 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { parse } from 'yaml';
+import { checkMedia } from '../media.mjs';
+
+const read = path => readFileSync(path,'utf8');
+const cms = parse(read('../../.pages.yml'));
+const [website, publications] = cms.content;
+const sections = ['writing','workshop','experiments','archive','tools'];
+const libraries = new Map(cms.media.map(m => [m.name,m]));
+const types = ['object','string','text','rich-text','boolean','date','select','image','file'];
+
+function verify(fields, values) {
+  assert.deepEqual(Object.keys(values).sort(), fields.map(f => f.name).sort());
+  for (const f of fields) {
+    const value = values[f.name];
+    assert.ok(types.includes(f.type) && f.label, f.name);
+    if (f.list) {
+      assert.equal(value.length, f.list.min);
+      for (const item of value) verify(f.fields, item);
+    } else if (f.type === 'object') verify(f.fields, value);
+    else if (f.type === 'select') assert.ok(f.options.values.includes(value));
+    else assert.ok(typeof value === 'string' && value.trim(), f.name);
+  }
+}
+
+test('Pages fields, paths and media match the site', () => {
+  for (const m of cms.media) {
+    assert.equal(m.input, 'apps/archive/public'+m.output);
+    assert.ok(existsSync('../../'+m.input));
+  }
+  for (const item of [...website.items,...publications.items]) {
+    const path = '../../'+item.path;
+    for (const f of item.fields) {
+      assert.ok(types.includes(f.type), f.type);
+      if (['file','image','rich-text'].includes(f.type)) assert.ok(libraries.has(f.options.media));
+    }
+    if (item.type === 'collection') {
+      assert.equal(item.path,'apps/archive/src/content/entries/'+item.name);
+      assert.equal(item.fields.find(f => f.name==='draft').default,true);
+      assert.deepEqual(item.fields.map(f=>f.name),['title','description','date','draft','featured','example','category','tags','cover','alt','caption','illustration','illustrationAlt','illustrationCaption','attachment','body']);
+      continue;
+    }
+    const source = read(path);
+    if (path.endsWith('.json')) verify(item.fields, JSON.parse(source));
+    else {
+      const [,head,body] = source.split(/^---$/m);
+      verify(item.fields, {...parse(head),body});
+    }
+  }
+  assert.deepEqual(publications.items.map(i=>i.name), sections);
+  for (const bad of ['/media/covers/../x.png','/media/covers/missing.jpg','//evil/x.png','/media/covers/x.svg'])
+    assert.throws(()=>checkMedia(bad,'covers'));
+});
+
+test('production output follows editorial changes and excludes drafts', t => {
+  const cwd = mkdtempSync('./studio-test-');
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  for (const file of ['src','public','astro.config.mjs','media.mjs','package.json','tsconfig.json'])
+    cpSync(file,cwd+'/'+file,{recursive:true});
+  const save = (path,value) => writeFileSync(cwd+'/'+path,value);
+  function change(name,edit) {
+    const file = 'src/site/'+name+'.json';
+    const value = JSON.parse(read(cwd+'/'+file));
+    edit(value);
+    save(file,JSON.stringify(value));
+  }
+  change('homepage', d=>d.intro='Edited introduction');
+  change('navigation', d=>{ d.links.reverse(); d.links[0].label='Edited navigation'; });
+  change('sections', d=>d.writing.description='Edited section');
+  const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
+  for (const dir of ['covers','photographs','illustrations']) save('public/media/'+dir+'/test.png',image);
+  save('public/media/attachments/test.pdf','%PDF-1.4');
+  const entry = (title,draft) => `---
+title: ${title}
+description: Example summary
+date: 2001-02-03
+draft: ${draft}
+featured: true
+cover: /media/covers/test.png
+alt: Test cover
+illustration: /media/illustrations/test.png
+illustrationAlt: Test illustration
+attachment: /media/attachments/test.pdf
+---
+![Test photograph](/media/photographs/test.png)
+`;
+  const base = 'src/content/entries/';
+  save(base+'writing/studio-public.md',entry('Public fixture',false));
+  save(base+'writing/studio-draft.md',entry('Hidden fixture',true));
+  // Exercise the legacy filenames even after the owner withdraws the samples.
+  for (const id of sections) save(base+id+'/'+id+'.md',entry(id,false));
+  execFileSync(process.execPath,['../node_modules/astro/astro.js','build'],{cwd,env:{...process.env,D23_PAGES:'true'}});
+  const html = route => read(cwd+'/dist/'+route+'index.html');
+  for (const id of sections) assert.ok(html('entry/'+id+'/').includes('<h1>'+id+'</h1>'));
+  assert.match(html(''),/Edited introduction/);
+  assert.match(html('about/'), /<nav[^>]*>\s*<a[^>]*>Edited navigation/);
+  assert.match(html('writing/'),/Edited section/);
+  for (const route of ['','writing/','archive/']) assert.match(html(route),/Public fixture/);
+  assert.doesNotMatch(html('tools/'),/Public fixture/);
+  const article = html('entry/writing/studio-public/');
+  for (const m of cms.media) {
+    const path = m.output+'/test.'+(m.name==='attachments'?'pdf':'png');
+    assert.ok(article.includes(path) && existsSync(cwd+'/dist'+path),path);
+  }
+  for (const path of readdirSync(cwd+'/dist',{recursive:true})) {
+    assert.ok(!path.includes('studio-draft'));
+    if (/\.(html|xml|json|js|txt)$/.test(path)) assert.doesNotMatch(read(cwd+'/dist/'+path),/Hidden fixture/);
+  }
+});

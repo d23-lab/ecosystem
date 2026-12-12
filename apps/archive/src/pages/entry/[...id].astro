@@ -2,19 +2,23 @@
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { publishedEntries, formatDate } from '../../lib/entries';
-import { sections, url } from '../../lib/sections';
+import { sections, url, general } from '../../lib/sections';
 export async function getStaticPaths() {
-  return (await publishedEntries()).map(entry => ({params:{id:entry.id},props:{entry}}));
+  return (await publishedEntries()).map(entry => ({params:{id:entry.path},props:{entry}}));
 }
 const { entry } = Astro.props;
+const d = entry.data;
 const { Content } = await render(entry);
 const section = sections.find(s=>s.id===entry.data.section);
 ---
 <Base title={entry.data.title} description={entry.data.description}>
   <article class="article">
     <a class="back" href={url(entry.data.section+'/')}>← {section?.title}</a>
-    <header class="page-head"><p class="eyebrow">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time></p><h1>{entry.data.title}</h1><p class="intro">{entry.data.description}</p>{entry.data.example && <p class="sample">Sample content · not a published work by the author.</p>}</header>
+    <header class="page-head"><p class="eyebrow">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time></p><h1>{entry.data.title}</h1><p class="intro">{entry.data.description}</p>{entry.data.example && <p class="sample">{general.notice}</p>}</header>
+    {d.cover && <figure><img src={d.cover} alt={d.alt!} />{d.caption && <figcaption>{d.caption}</figcaption>}</figure>}
     <div class="prose"><Content /></div>
-    <div class="tags">{entry.data.tags.map(tag=><span>#{tag}</span>)}</div>
+    {d.illustration && <figure><img src={d.illustration} alt={d.illustrationAlt!} />{d.illustrationCaption && <figcaption>{d.illustrationCaption}</figcaption>}</figure>}
+    {d.attachment && <a href={d.attachment}>{general.pdf}</a>}
+    <div class="tags">{d.category && <span>{d.category}</span>}{entry.data.tags.map(tag=><span>#{tag}</span>)}</div>
   </article>
 </Base>

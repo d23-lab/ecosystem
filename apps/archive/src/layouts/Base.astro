@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
-import { sections, url } from '../lib/sections';
+import { url, general, navigation, seo, footer } from '../lib/sections';
 interface Props { title: string; description?: string; }
-const { title, description = 'An independent laboratory for creative work, research and technology.' } = Astro.props;
+const { title, description = seo.description } = Astro.props;
 const current = Astro.url.pathname;
 ---
 <!doctype html>
@@ -13,18 +13,19 @@ const current = Astro.url.pathname;
   <meta name="description" content={description} />
   <meta name="theme-color" content="#f5f2e9" />
   <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-  <title>{title} · D23 Lab</title>
+  <title>{title} · {general.name}</title>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{general.skip}</a>
   <header class="site-header wrap">
-    <a class="wordmark" href={url()} aria-label="D23 Lab, home">D23<span>.</span><small>LAB / ARCHIVE</small></a>
-    <nav aria-label="Main navigation">
-      {sections.map(s => <a href={url(s.id+'/')} aria-current={current === url(s.id+'/') ? 'page' : undefined}>{s.title}</a>)}
-      <a href={url('about/')} aria-current={current === url('about/') ? 'page' : undefined}>About</a>
+    <a class="wordmark" href={url()} aria-label={general.name + ", " + general.home}>{general.mark}<span>.</span><small>{general.tagline}</small></a>
+    <nav aria-label={general.menu}>
+      {navigation.links.map(({destination, label}) =>
+        <a href={url(destination+'/')} aria-current={current === url(destination+'/') ? 'page' : undefined}>{label}</a>
+      )}
     </nav>
   </header>
   <main id="main" class="wrap"><slot /></main>
-  <footer class="wrap site-footer"><span>D23 LAB / An archive in the making.</span><a href="https://github.com/d23-lab/ecosystem">Source code ↗</a><a href={url('about/')}>About D23</a></footer>
+  <footer class="wrap site-footer"><span>{footer.text}</span><a href="https://github.com/d23-lab/ecosystem">{footer.source}</a><a href={url('about/')}>{footer.about}</a><a href="https://app.pagescms.org/">{footer.studio}</a></footer>
 </body>
 </html>

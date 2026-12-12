@@ -1,0 +1,22 @@
+{
+  "writing": {
+    "title": "Writing",
+    "description": "Essays, fiction and marginal notes."
+  },
+  "workshop": {
+    "title": "Workshop",
+    "description": "Objects, materials and making processes."
+  },
+  "experiments": {
+    "title": "Experiments",
+    "description": "Software, electronics and laboratory experiments."
+  },
+  "archive": {
+    "title": "Archive",
+    "description": "References, collections and documents."
+  },
+  "tools": {
+    "title": "Tools",
+    "description": "Open tools for creating and exploring."
+  }
+}

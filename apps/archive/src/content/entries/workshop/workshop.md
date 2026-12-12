@@ -2,7 +2,7 @@
 title: "Workshop notes"
 description: "An example of documenting an object."
 date: 2026-12-11
-section: workshop
+draft: false
 tags: ["sample"]
 example: true
 ---

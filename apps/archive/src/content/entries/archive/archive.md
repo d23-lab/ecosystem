@@ -2,7 +2,7 @@
 title: "A collection record"
 description: "An example of cataloguing references."
 date: 2026-12-11
-section: archive
+draft: false
 tags: ["sample"]
 example: true
 ---

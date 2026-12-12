@@ -1,0 +1,60 @@
+# D23 Studio v0.1
+
+Use **Edit content ↗** in the footer or open [Pages CMS](https://app.pagescms.org/). You can do everyday editing in a browser. Keep the public interface in English and preserve the original language of authored work.
+
+**Anything saved to this public repository is public, including drafts, earlier versions and media.** Uploaded files can also be available on the website by direct link before you publish an article. Keep confidential work offline. Only upload material you have permission to publish.
+
+## Connect once
+
+1. Wait until Studio has been merged into the website’s main branch. Sign in to Pages CMS with a GitHub account that can write to [d23-lab/ecosystem](https://github.com/d23-lab/ecosystem).
+2. Install the Pages CMS GitHub App for the **d23-lab** organisation. Choose **Only select repositories** and grant access to **ecosystem**. If GitHub asks for approval, an organisation owner must approve the installation.
+3. Search for **d23-lab/ecosystem** in Pages CMS, open it and select **main**. Check for Website, Publications and the four media libraries. The editing forms are already configured. If they are missing, check the repository and branch before saving anything.
+4. For a first check, create a harmless test publication with Draft on. Save, reopen it and confirm the draft switch is still on. After deployment, check that it is absent from the homepage and Archive. Remove the test when finished.
+
+See the [Pages CMS quick start](https://pagescms.org/docs/quick-start/) and [guide to saving changes](https://pagescms.org/docs/how-it-works/).
+
+## Edit the website
+
+Under **Website**, open a form, change the relevant fields and save. These changes go live after a successful deployment. There is no draft switch for website settings.
+
+| Form | Editable content |
+| --- | --- |
+| General settings | Site name, short wordmark, tagline, home and skip links, navigation descriptions, index and entry labels, count label, empty message, sample badge and disclaimer, PDF link label |
+| Homepage | Notebook label, two headline lines and emphasised ending, introduction, button label and destination, drawing label, section and latest publication headings and their companion labels |
+| Navigation | Names and order of all six menu links. Drag rows to reorder and keep each page exactly once. |
+| About | Page label, two heading lines, introduction and formatted body including headings and links |
+| Footer | Closing text and labels for source code, About and Studio |
+| Section descriptions | Heading and summary for each of the five sections, also used on homepage tiles and in search metadata |
+| Tools introduction | Development heading, tool descriptions, Press button and roadmap label |
+| SEO settings | Homepage, About and missing page browser titles, shared fallback description. The site name follows each title. |
+| Missing page | Error label, heading, explanation and return button |
+
+## Publish or withdraw an entry
+
+1. Under **Publications**, choose **Writing**, **Workshop**, **Experiments**, **Archive** or **Tools**. Open an existing entry or create one. Choose the section carefully as it forms part of new web addresses. The public Archive lists every published section. Its editing folder holds only Archive records.
+2. Enter a distinctive title, short summary and publication date. The title and summary also supply search metadata. Write in the formatted text editor. Add a category and individual tags if useful. Keep **Show sample disclaimer** on for illustrative examples.
+3. Add media if needed. Enable **Feature on homepage** to give an entry priority. The homepage shows up to six entries, featured first and then other entries. Each group runs newest to oldest. Section pages always use date order.
+4. Save with **Draft** on to keep the entry off the generated pages. To publish, switch **Draft** off and save. A future date does not schedule publication. To withdraw, switch **Draft** back on and save. Remove links from other pages to withdrawn work in advance.
+5. Check the deployed page, its images and links. Editing the title of an existing entry keeps its address. If a new title conflicts with another created the same day, choose a distinct title.
+
+The five original samples are **An open notebook**, **Workshop notes**, **Experiment log**, **A collection record** and **Tools for making**. Edit them in their respective sections. When replacing an example with your own work, turn off its sample disclaimer.
+
+## Add or replace media
+
+Use the image or file picker to select an existing file or upload a new one. Use short filenames with letters, numbers and hyphens, such as garden-study.jpg. Keep files at the top level of the relevant library.
+
+- **Photographs** supplies images inserted into the About or publication text. Fill in the alternative text when inserting.
+- **Cover images** appear before publication text. **Illustrations** appear after it. Enter alternative text describing the image’s meaning and optionally a visible caption or credit.
+- **Publication attachments** supplies a PDF download. Use an accessible PDF.
+
+Images may be JPG, JPEG, PNG, GIF, WebP or AVIF. To replace a file, upload the replacement under a new name, select it, save and verify the live result. Keep the old file until every reference has been changed. Missing files and missing image descriptions can prevent publication.
+
+## Check deployment and recover changes
+
+Saves commit to the selected GitHub branch. Changes on **main** trigger [Deploy Archive to Pages](https://github.com/d23-lab/ecosystem/actions/workflows/pages.yml). GitHub checks the content, builds Archive and Press, verifies links and deploys to [d23-lab.es](https://d23-lab.es/). Other branches require a merge into main. If branch rules require a review, follow the repository’s pull request process. A failed build leaves the last successful deployment online. Check the failed step, correct the affected field or file in Studio and save again.
+
+To recover an earlier version, open [GitHub history](https://github.com/d23-lab/ecosystem/commits/main/), find the last good change and use **Browse files** at that revision. Website forms live under **apps/archive/src/site**, entries under **apps/archive/src/content/entries** and files under **apps/archive/public/media**. Read the previous text or download the previous image. Reopen the current form in Studio, restore the affected fields or upload the recovered file, then save. For a deleted article whose original address must be recovered, ask the repository maintainer to restore the file at its old path.
+
+## Outside Studio
+
+Layout, colours, typography, decorative geometry, favicon, section routes and numbering, fixed service destinations, application code, permissions and deployment remain with the maintainer. The Studio link opens Pages CMS. It grants no editing rights by itself. There is no feed, search index or scheduled publishing service in this release.
