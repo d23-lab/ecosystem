@@ -1,12 +1,12 @@
 ---
-title: "Herramientas para construir"
-description: "Presentación de las herramientas previstas."
+title: "Tools for making"
+description: "An introduction to the planned tools."
 date: 2026-12-11
 section: tools
-tags: ["ejemplo"]
+tags: ["sample"]
 example: true
 ---
 
-## Press y Atlas
+## Press and Atlas
 
-Press está pensado para maquetar fanzines. Atlas está pensado para construir dashboards con mapas. Ambos proyectos se encuentran en planificación.
+Press is intended for designing zines. Atlas is intended for building dashboards with maps. Both projects are in the planning stage.

@@ -1,6 +1,6 @@
 # D23 Archive v0.1
 
-Static Astro editorial archive. Spanish interface, English section names. Sample entries are explicitly marked and are not the author's work.
+Static Astro editorial archive. English interface and sample content; British English is the editorial default. Sample entries are explicitly marked and are not the author's work.
 
 From repository root: `pnpm install`, then `pnpm --filter @d23/archive dev`. Open the URL printed by Astro. Run `pnpm check`, `pnpm test`, `pnpm build`. Preview: `pnpm --filter @d23/archive preview`.
 

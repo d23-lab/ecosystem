@@ -7,7 +7,7 @@ const { entry } = Astro.props;
 const section = sections.find(s => s.id === entry.data.section);
 ---
 <article class="entry-card">
-  <div class="meta">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>{entry.data.example && <span class="sample">Ejemplo</span>}</div>
+  <div class="meta">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>{entry.data.example && <span class="sample">Sample</span>}</div>
   <h3><a href={url('entry/'+entry.id+'/')}>{entry.data.title} <span aria-hidden="true">↗</span></a></h3>
   <p>{entry.data.description}</p>
   <div class="tags">{entry.data.tags.map(tag => <span>#{tag}</span>)}</div>

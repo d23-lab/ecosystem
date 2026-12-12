@@ -1,12 +1,12 @@
 ---
-title: "Un cuaderno abierto"
-description: "Ejemplo de una entrada ensayística."
+title: "An open notebook"
+description: "An example of an essay entry."
 date: 2026-12-11
 section: writing
-tags: ["ejemplo"]
+tags: ["sample"]
 example: true
 ---
 
-## Una idea inicial
+## A first idea
 
-Este texto muestra cómo se presenta una reflexión breve en el archivo. Sustitúyelo por un ensayo propio cuando esté listo para publicarse.
+This text illustrates how a short reflection appears in the archive. Replace it with an original essay when it is ready for publication.
