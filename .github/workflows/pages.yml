@@ -25,8 +25,8 @@ jobs:
       - run: pnpm build
         env:
           D23_PAGES: 'true'
-      - run: node scripts/check-archive-routes.mjs
       - run: mkdir -p apps/archive/dist/press && cp -a apps/press/dist/. apps/archive/dist/press/
+      - run: node scripts/check-archive-routes.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
