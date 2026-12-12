@@ -6,10 +6,10 @@ A pnpm monorepo with independent deployable applications under apps/ and reusabl
 | App | Proposed stack | Initial scope |
 | --- | --- | --- |
 | Archive | Astro, Markdown/MDX | Public collections and project pages |
-| Press | React, Vite, TypeScript | Block editor, print preview, PDF workflow |
+| Press | React, Vite, TypeScript | Continuous rich-text editor, automatic pagination, print workflow |
 | Atlas | React, Vite, TypeScript, MapLibre | GeoJSON, map styling, dashboard layout |
 
-Candidate libraries (not installed): Tiptap, Paged.js, pdf-lib, dnd-kit, ECharts, Turf.js, PMTiles. Select and verify licences, maintenance and suitability when implementing features.
+Press uses Tiptap, Paged.js, Mammoth, Marked and DOMPurify. Future candidates: pdf-lib, dnd-kit, ECharts, Turf.js, PMTiles. Select and verify licences, maintenance and suitability when implementing features.
 
 ## Boundaries
 Apps own their UI, domain model and persistence. Packages must not depend on apps. Shared code is extracted only after demonstrated reuse. Each app must run and deploy independently.

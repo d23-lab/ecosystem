@@ -26,6 +26,7 @@ jobs:
         env:
           D23_PAGES: 'true'
       - run: node scripts/check-archive-routes.mjs
+      - run: mkdir -p apps/archive/dist/press && cp -a apps/press/dist/. apps/archive/dist/press/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,9 +46,9 @@ jobs:
           SITE: https://d23-lab.es
         run: |
           set -eu
-          for route in '' writing/ workshop/ experiments/ archive/ tools/ about/ entry/writing/ entry/workshop/ entry/experiments/ entry/archive/ entry/tools/ favicon.svg; do
+          for route in '' writing/ workshop/ experiments/ archive/ tools/ about/ entry/writing/ entry/workshop/ entry/experiments/ entry/archive/ entry/tools/ favicon.svg press/; do
             effective=$(curl --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --retry 3 --retry-all-errors --max-time 30 --write-out "%{url_effective}" "${SITE%/}/$route" -o /tmp/d23-response)
             case "$effective" in https://d23-lab.es/*) ;; *) echo "Unexpected final URL: $effective"; exit 1;; esac
             test -s /tmp/d23-response
-            if test "$route" = favicon.svg; then grep -q '<svg' /tmp/d23-response; else grep -q 'D23 Lab' /tmp/d23-response; fi
+            if test "$route" = favicon.svg; then grep -q '<svg' /tmp/d23-response; elif test "$route" = press/; then grep -q 'D23 Press' /tmp/d23-response; else grep -q 'D23 Lab' /tmp/d23-response; fi
           done
