@@ -12,6 +12,7 @@ function walk(dir) {
     if (entry.isDirectory()) walk(path);
     else if (path.endsWith('.html')) {
       const html = readFileSync(path,'utf8');
+      assert.match(html, /<html\s+lang="en"/, path + ': document language');
       for (const [,href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
         if (href.startsWith('//')) continue;
         assert.ok(href.startsWith(base) && !/^\/ecosystem(?:\/|$)/.test(href),path+': '+href);

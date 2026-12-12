@@ -13,7 +13,7 @@ const section = sections.find(s=>s.id===entry.data.section);
 <Base title={entry.data.title} description={entry.data.description}>
   <article class="article">
     <a class="back" href={url(entry.data.section+'/')}>← {section?.title}</a>
-    <header class="page-head"><p class="eyebrow">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time></p><h1>{entry.data.title}</h1><p class="intro">{entry.data.description}</p>{entry.data.example && <p class="sample">Contenido de ejemplo · no representa una obra publicada del autor.</p>}</header>
+    <header class="page-head"><p class="eyebrow">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time></p><h1>{entry.data.title}</h1><p class="intro">{entry.data.description}</p>{entry.data.example && <p class="sample">Sample content · not a published work by the author.</p>}</header>
     <div class="prose"><Content /></div>
     <div class="tags">{entry.data.tags.map(tag=><span>#{tag}</span>)}</div>
   </article>

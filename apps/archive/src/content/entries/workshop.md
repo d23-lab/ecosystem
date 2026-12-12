@@ -1,12 +1,12 @@
 ---
-title: "Notas de taller"
-description: "Ejemplo de documentación de un objeto."
+title: "Workshop notes"
+description: "An example of documenting an object."
 date: 2026-12-11
 section: workshop
-tags: ["ejemplo"]
+tags: ["sample"]
 example: true
 ---
 
-## Materiales y proceso
+## Materials and process
 
-Una ficha de taller puede recoger materiales, medidas, herramientas y fotografías del proceso. Esta entrada es una plantilla ilustrativa.
+A workshop record can include materials, dimensions, tools and photographs of the process. This entry is an illustrative template.

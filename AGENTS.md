@@ -20,6 +20,7 @@ Build small, independent, accessible tools for creative, editorial and geospatia
 - Keep applications independent; extract packages only after actual reuse.
 - Use versioned, documented data formats; validate imported projects and preserve user data.
 - Prefer accessible semantic HTML and keyboard interaction.
+- Use English (British English by default) for all public interface copy, metadata, accessibility labels and sample content. Preserve original authored works unless translation is explicitly requested.
 - Core functionality must not depend on paid AI APIs.
 
 ## Completion

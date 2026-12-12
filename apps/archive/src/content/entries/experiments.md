@@ -1,12 +1,12 @@
 ---
-title: "Registro de experimentos"
-description: "Ejemplo de una bitácora técnica."
+title: "Experiment log"
+description: "An example of a technical logbook."
 date: 2026-12-11
 section: experiments
-tags: ["ejemplo"]
+tags: ["sample"]
 example: true
 ---
 
-## Hipótesis y resultado
+## Hypothesis and outcome
 
-Documenta el objetivo, el procedimiento y las observaciones de cada prueba. No se afirma que se haya realizado ningún experimento real.
+Record the aim, procedure and observations of each test. This example does not describe an actual experiment.
