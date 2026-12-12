@@ -19,7 +19,10 @@ jobs:
       - run: pnpm build
         env:
           D23_PAGES: 'true'
+      - run: mkdir -p apps/archive/dist/press && cp -a apps/press/dist/. apps/archive/dist/press/
       - run: node scripts/check-archive-routes.mjs
+      - run: pnpm --filter @d23/press exec playwright install --with-deps chromium
+      - run: pnpm --filter @d23/press e2e
       - uses: actions/upload-artifact@v4
         with:
           name: d23-archive

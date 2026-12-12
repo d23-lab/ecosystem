@@ -15,8 +15,8 @@ Dates are targets, not commitments. Prioritise usable releases over feature coun
 - [ ] Publish first real entry and deploy static site.
 
 ## Q2 — Press
-- [ ] Create a block-based editor with text and images.
-- [ ] Add A4/A5 print preview and project save/load.
+- [ ] Validate the continuous rich-text editor and DOCX/Markdown/TXT import.
+- [ ] Validate automatic A4/A5/A6 pagination and project save/load.
 - [ ] Produce a real printable zine; verify page order and dimensions.
 
 ## Q3 — Atlas
