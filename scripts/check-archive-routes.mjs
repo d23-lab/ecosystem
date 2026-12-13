@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 const root = 'apps/archive/dist';
 const base = '/';
-const routes = ['', 'writing/', 'workshop/', 'experiments/', 'archive/', 'tools/', 'about/', 'press/'];
+const routes = ['', 'writing/', 'workshop/', 'experiments/', 'archive/', 'tools/', 'about/', 'design/', 'press/'];
 for (const route of routes) assert.ok(existsSync(join(root,route,'index.html')),route);
 assert.ok(existsSync(join(root,'404.html')));
 function walk(dir) {
