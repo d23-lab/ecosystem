@@ -12,7 +12,7 @@ Build output: apps/archive/dist. Production target: https://d23-lab.es/ via GitH
 
 ## Design review
 
-Open / and /design/ in the local preview. The reference uses synthetic entries and an in-page search with no network service. The geometric study is original. The photographic specimen is [Apollo 11 bootprint, NASA / Buzz Aldrin](https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg), public domain, served locally with a monochrome CSS treatment. Authored images retain their colours. The D23. artwork uses Archivo Black outlines with −0.055 em tracking and remains subject to owner and print proof. See [font versions and licences](../../packages/design-system/fonts/README.md).
+Open / and /design/ in the local preview. The reference uses synthetic entries and an in-page search with no network service. The geometric study is original. The photographic specimen is [Apollo 11 bootprint, NASA / Buzz Aldrin](https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg), public domain, served locally with a monochrome CSS treatment. Authored images retain their colours. The Anomaly and Offset Orbit use the approved Review 02 artwork in @d23/design-system. See [font versions and licences](../../packages/design-system/fonts/README.md).
 
 Review at 320, 390, 768, 1280 and 1440 CSS pixels and at double zoom. Check Tab, skip navigation, Enter, search, empty results and Clear. Inspect actual rendered fonts, contrast and focus on both themes. Compare full-page screenshots before accepting changes. For a combined preview including Press, run the following from the repository root.
 
@@ -26,7 +26,7 @@ pnpm --filter @d23/archive preview
 
 ## Local creative review 02
 
-Run `pnpm --filter @d23/archive dev` and open /design/review-02/. Astro injects this route only during development. The source lives in src/review-02 outside the page tree and public assets. Production builds omit the route. Keep experiments out of the canonical package until owner selection.
+Run `pnpm --filter @d23/archive dev` and open /design/review-02/. Astro injects this route only during development. The source lives in src/review-02 outside the page tree and public assets. Production builds omit the route. The review is a historical record. Its original v1.0 mark is retained locally. Only the approved wordmark and six studies belong in the shared package.
 
 Compare A and B independently using the wordmark and drawing menus. Each frame loads the real homepage. Changes affect only its local header image and hero SVG. Print the review at actual size for the A4 mark sheet. Check the calibration line with a ruler. The 16 and 32 pixel squares are legibility trials below the normal 64 pixel minimum.
 

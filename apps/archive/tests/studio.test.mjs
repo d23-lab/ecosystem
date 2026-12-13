@@ -1,3 +1,4 @@
+import { study } from '@d23/design-system/studies.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -109,6 +110,11 @@ attachment: /media/attachments/test.pdf
   const article = html('entry/writing/studio-public/');
   for (const value of ['Documentary fixture','Caption fixture','Credit fixture','CAT-23','Metadata fixture'])
     assert.ok(article.includes(value));
+  assert.ok(html('').includes(study(1, 23)));
+  assert.ok(html('').includes('https://app.pagescms.org/'));
+  const reference = html('design/');
+  for (let i = 0; i < 6; i++) assert.ok(reference.includes(study(i, 23)));
+  assert.doesNotMatch(reference, /The Monolith|The Instrument|The Index/);
   assert.ok(!existsSync(cwd+'/dist/design/review-02'));
 
   for (const m of cms.media) {

@@ -1,4 +1,4 @@
-# D23. Agent Design Rules / v1.0
+# D23. Agent Design Rules / v1.1
 Applies to Codex, Claude Code and any contributor working on owned D23 interfaces.
 
 1. Before UI work, read brand/BRANDBOOK.md, brand/DESIGN-SYSTEM.md, this file and packages/design-system/tokens.json. Also read repository AGENTS.md and application-specific instructions.
@@ -8,11 +8,5 @@ Applies to Codex, Claude Code and any contributor working on owned D23 interface
 5. Use self-hosted licensed assets only; preserve attribution and license files. No third-party font CDN, tracking or paid service without approval.
 6. Before committing: test mobile and desktop, keyboard/focus, dark/light sections, empty/loading/error states, long text and overflow. Run repository checks, build, unit and relevant browser tests. Document actual results and unverified cases. Do not bypass failing checks or claim screenshots prove behaviour.
 7. For intentional design changes, update canonical tokens, CSS mirror, reference page and documentation together. Require owner approval for changes to brand fundamentals or new exceptions. No force pushes, deployment changes or merges without the existing project approval workflow.
-8. Treat this kit as an implementation baseline, not evidence that the actual fonts, wordmark artwork, design reference route or website migration have already been verified.
-
-## Required root AGENTS.md addition
-Append the following section (do not overwrite existing instructions):
-
-> Before creating or modifying any visual interface, read `brand/BRANDBOOK.md`, `brand/DESIGN-SYSTEM.md`, `brand/AGENT-DESIGN-RULES.md` and `packages/design-system/tokens.json`. Reuse the shared design tokens and components. Preserve content, routes, accessibility and existing application behaviour. Document any necessary deviation and seek owner approval for identity changes. Include visual and functional verification in the delivery report.
-
-Ensure CLAUDE.md imports AGENTS.md; retain all existing repository rules.
+8. Use the canonical Anomaly SVGs with the displaced dot intact. Keep Offset Orbit discreet, static and alone. Use secondary plates only as substitutes. Preserve documentary credits, catalogue identifiers and metadata. Follow the print specifications for physical objects.
+9. Keep Review 02 out of production. Maintain AGENTS.md and its CLAUDE.md import against the latest brand documents.

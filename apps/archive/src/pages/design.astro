@@ -3,23 +3,24 @@ import Base from '../layouts/Base.astro';
 import Study from '../components/Study.astro';
 import positive from '@d23/design-system/wordmark-positive.svg?url';
 import negative from '@d23/design-system/wordmark-negative.svg?url';
+import { plates } from '@d23/design-system/studies.mjs';
 import tokens from '@d23/design-system/tokens.json';
 import archivo from '@d23/design-system/fonts/archivoblack-OFL.txt?raw';
 import sans from '@d23/design-system/fonts/ibmplexsans-OFL.txt?raw';
 import mono from '@d23/design-system/fonts/ibmplexmono-OFL.txt?raw';
 import serif from '@d23/design-system/fonts/sourceserif4-OFL.txt?raw';
 ---
-<Base full title="Design system" description="D23. visual identity and component reference, version 1.0.">
+<Base full title="Design system" description="D23. visual identity and component reference, version 1.1.">
   <header class="wrap page-head">
-    <p class="eyebrow">D23. / DESIGN SYSTEM 01</p>
+    <p class="eyebrow">D23. / DESIGN SYSTEM 1.1</p>
     <h1>Quiet Radicalism</h1>
     <p class="intro">The Institute sets the grid and hierarchy. The Anomaly interrupts it with darkness and geometry. The Archive gives words and photographs room to breathe.</p>
     <a href="#controls">Try the controls ↓</a>
   </header>
   <section data-d23-theme="dark">
     <div class="wrap section-block">
-      <h2>Wordmark</h2>
-      <p>Keep the full stop. Allow a quarter of the cap height on every side. Minimum width 64 px.</p>
+      <h2>The Anomaly</h2>
+      <p>Keep the displaced dot. Allow a quarter of the cap height on every side. Minimum width 64 CSS px or 18 mm in print. Never move the dot to the baseline or stretch the artwork.</p>
       <div class="pair">
         <div class="proof" data-d23-theme="light"><img src={positive} alt="D23 Lab, black on white" /></div>
         <div class="proof"><img src={negative} alt="D23 Lab, white on black" /></div>
@@ -51,10 +52,24 @@ import serif from '@d23/design-system/fonts/sourceserif4-OFL.txt?raw';
       <h2>Composition</h2>
       <p>Use 4, 8 or 12 columns as space allows. Set gutters to 16 or 24 px and keep prose near 68 characters per line.</p>
       <div class="scale">{Object.entries(tokens.space).map(([n,width]) => <code><i style={{width}}></i>{n}</code>)}</div>
+      <h3>Order. Then anomaly.</h3>
+      <p>Use one quiet accent on a cover or introduction. Leave dense controls clear. Choose a secondary study only in place of the primary signature.</p>
+      <label for="plate">Geometric study</label>{' '}
+      <select id="plate">
+        {plates.map((name, i) => <option value={i} selected={i === 1}>{i === 1 ? 'Offset Orbit' : name}</option>)}
+      </select>
       <div class="pair">
-        <figure><Study/><figcaption>01 / Rotating ellipses, geometric study</figcaption></figure>
-        <figure><img src="/lunar-study.jpg" alt="Parallel grooves of a bootprint pressed into fine lunar soil" width="2349" height="2369" loading="lazy"/><figcaption>02 / <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg">Apollo 11, NASA</a> · monochrome study</figcaption></figure>
+        <figure id="specimen">
+          <Study/>
+          <figcaption>Offset Orbit · primary signature</figcaption>
+        </figure>
+        <figure><img src="/lunar-study.jpg" alt="Parallel grooves of a bootprint pressed into fine lunar soil" width="2349" height="2369" loading="lazy"/><figcaption>02 / <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg">Apollo 11, NASA / Buzz Aldrin</a> · monochrome study</figcaption></figure>
       </div>
+      {plates.map((name, i) => <template id={'study-' + i}>
+        <Study plate={i}/>
+        <figcaption>{i === 1 ? 'Offset Orbit · primary signature' : name + ' · secondary study'}</figcaption>
+      </template>)}
+
     </div>
   </section>
   <section class="wrap section-block" id="controls">
@@ -90,6 +105,12 @@ import serif from '@d23/design-system/fonts/sourceserif4-OFL.txt?raw';
   </section>
 </Base>
 <script>
+  const picker = document.querySelector<HTMLSelectElement>('#plate')!;
+  const specimen = document.querySelector('#specimen')!;
+  picker.addEventListener('change', () => {
+    const template = document.querySelector<HTMLTemplateElement>('#study-' + picker.value)!;
+    specimen.replaceChildren(template.content.cloneNode(true));
+  });
   const form = document.querySelector('form')!;
   const input = document.querySelector('input')!;
   const results = document.querySelector('#results')!;
@@ -109,6 +130,7 @@ import serif from '@d23/design-system/fonts/sourceserif4-OFL.txt?raw';
   input.addEventListener('input', () => { if (!input.value) filter(''); });
 </script>
 <style>
+  select { font: inherit; color: inherit; background: var(--d23-bg); padding: 8px; min-height: var(--d23-layout-target); border: 1px solid currentColor }
   .pair, .palette { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap); align-items: center; margin-block: 32px }
   .palette { grid-template-columns: repeat(auto-fit,minmax(min(100%, 8rem),1fr)) }
   .proof { padding: 16% }

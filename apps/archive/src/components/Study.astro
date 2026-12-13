@@ -1,8 +1,6 @@
-<svg viewBox="0 0 400 360" fill="none" stroke="currentColor" aria-hidden="true">
-  <path d="M0 180H400M200 0V360M44 336L356 24" opacity=".45"/>
-  <g transform="translate(200 180) rotate(-35)">
-    {Array.from({length: 32}, (_, i) =>
-      <ellipse cx={(i-15.5)*6} rx="75" ry="146" stroke-width="1.25" transform={`rotate(${(i-15.5)*2.5})`} />)}
-  </g>
-  <circle cx="356" cy="24" r="7" fill="currentColor"/>
-</svg>
+---
+import { study } from '@d23/design-system/studies.mjs';
+interface Props { plate?: number }
+const { plate = 1 } = Astro.props;
+---
+<Fragment set:html={study(plate, 23)} />

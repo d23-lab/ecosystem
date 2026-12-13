@@ -31,4 +31,6 @@ Keep editable text and media out of UI components. Maintain apps/archive/src/sit
 
 ## Visual identity
 
+Follow the latest canonical brand documents and their implementation rules.
+
 Before creating or modifying any visual interface, read `brand/BRANDBOOK.md`, `brand/DESIGN-SYSTEM.md`, `brand/AGENT-DESIGN-RULES.md` and `packages/design-system/tokens.json`. Reuse the shared design tokens and components. Preserve content, routes, accessibility and existing application behaviour. Document any necessary deviation and seek owner approval for identity changes. Include visual and functional verification in the delivery report.

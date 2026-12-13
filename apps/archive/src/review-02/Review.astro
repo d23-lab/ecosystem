@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import current from '@d23/design-system/wordmark-positive.svg?raw';
+import current from './original.svg?raw';
 import monolith from './monolith.svg?raw';
 import anomaly from './anomaly.svg?raw';
 import index from './index.svg?raw';
 import instrument from './instrument.svg?raw';
-import { plates, study } from './studies.mjs';
+import { plates, study } from '@d23/design-system/studies.mjs';
 
 const marks = [
-  ['Current', current.replace('#080808', 'currentColor'), 'Archivo Black · original spacing'],
+  ['Original v1.0', current.replace('#080808', 'currentColor'), 'Archivo Black · original spacing'],
   ['The Monolith', monolith, 'Archivo Black · close fit, square stop'],
   ['The Anomaly', anomaly, 'Archivo Black · raised circular stop'],
   ['The Index', index, 'Source Serif 4 Bold · paired rules'],
