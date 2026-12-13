@@ -40,7 +40,7 @@ test('Pages fields, paths and media match the site', () => {
     if (item.type === 'collection') {
       assert.equal(item.path,'apps/archive/src/content/entries/'+item.name);
       assert.equal(item.fields.find(f => f.name==='draft').default,true);
-      assert.deepEqual(item.fields.map(f=>f.name),['title','description','date','draft','featured','example','category','tags','cover','alt','caption','illustration','illustrationAlt','illustrationCaption','attachment','body']);
+      assert.deepEqual(item.fields.map(f=>f.name),['title','description','date','draft','featured','example','category','tags','cover','alt','caption','illustration','illustrationAlt','illustrationCaption','photo','photoAlt','photoCaption','photoCredit','photoCatalogue','photoMetadata','attachment','body']);
       continue;
     }
     const source = read(path);
@@ -83,6 +83,12 @@ cover: /media/covers/test.png
 alt: Test cover
 illustration: /media/illustrations/test.png
 illustrationAlt: Test illustration
+photo: /media/photographs/test.png
+photoAlt: Documentary fixture
+photoCaption: Caption fixture
+photoCredit: Credit fixture
+photoCatalogue: CAT-23
+photoMetadata: Metadata fixture
 attachment: /media/attachments/test.pdf
 ---
 ![Test photograph](/media/photographs/test.png)
@@ -101,6 +107,10 @@ attachment: /media/attachments/test.pdf
   for (const route of ['','writing/','archive/']) assert.match(html(route),/Public fixture/);
   assert.doesNotMatch(html('tools/'),/Public fixture/);
   const article = html('entry/writing/studio-public/');
+  for (const value of ['Documentary fixture','Caption fixture','Credit fixture','CAT-23','Metadata fixture'])
+    assert.ok(article.includes(value));
+  assert.ok(!existsSync(cwd+'/dist/design/review-02'));
+
   for (const m of cms.media) {
     const path = m.output+'/test.'+(m.name==='attachments'?'pdf':'png');
     assert.ok(article.includes(path) && existsSync(cwd+'/dist'+path),path);

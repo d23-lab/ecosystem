@@ -15,9 +15,12 @@ const entries = defineCollection({
     featured: z.boolean().default(false),
     cover: optional, alt: optional, caption: optional,
     illustration: optional, illustrationAlt: optional, illustrationCaption: optional,
+    photo: optional, photoAlt: optional, photoCaption: optional,
+    photoCredit: optional, photoCatalogue: optional, photoMetadata: optional,
     attachment: optional,
   }).superRefine((data, ctx) => {
     for (const [image, alt, library] of [
+      [data.photo, data.photoAlt, 'photographs'],
       [data.cover, data.alt, 'covers'],
       [data.illustration, data.illustrationAlt, 'illustrations']
     ]) {

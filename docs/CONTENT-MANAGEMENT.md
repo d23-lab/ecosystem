@@ -58,3 +58,9 @@ To recover an earlier version, open [GitHub history](https://github.com/d23-lab/
 ## Outside Studio
 
 Layout, colours, typography, decorative geometry, favicon, section routes and numbering, fixed service destinations, application code, permissions and deployment remain with the maintainer. The Studio link opens Pages CMS. It grants no editing rights by itself. There is no feed, search index or scheduled publishing service in this release.
+
+## Documentary photograph
+
+Each publication can include one optional owner-supplied photograph after its text, before the illustration. Select it from Photographs and supply meaningful alternative text. Caption, photographer or rights credit, catalogue identifier and public metadata are optional. Use metadata for a date, medium or process when known. Omit unknown details. Enter the complete credit as it should appear. Original colours are preserved.
+
+Remove private EXIF and location data before uploading. The site does not read or strip embedded metadata. Upload only cleared public files, even for draft entries. Leave the image field empty to omit the entire figure.

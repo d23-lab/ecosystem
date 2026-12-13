@@ -23,3 +23,11 @@ cp -a apps/press/dist/. apps/archive/dist/press/
 node scripts/check-archive-routes.mjs
 pnpm --filter @d23/archive preview
 ```
+
+## Local creative review 02
+
+Run `pnpm --filter @d23/archive dev` and open /design/review-02/. Astro injects this route only during development. The source lives in src/review-02 outside the page tree and public assets. Production builds omit the route. Keep experiments out of the canonical package until owner selection.
+
+Compare A and B independently using the wordmark and drawing menus. Each frame loads the real homepage. Changes affect only its local header image and hero SVG. Print the review at actual size for the A4 mark sheet. Check the calibration line with a ruler. The 16 and 32 pixel squares are legibility trials below the normal 64 pixel minimum.
+
+The experimental SVGs use outlined glyphs from the shared licensed fonts. Monolith and Anomaly use Archivo Black, Index uses Source Serif 4 Bold and Instrument uses IBM Plex Mono. The geometry generator takes a zero-based plate number and integer seed. Seed 23 chooses one exception by its remainder modulo each plate's element count. No runtime randomness or animation is used.

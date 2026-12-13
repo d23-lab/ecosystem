@@ -17,6 +17,14 @@ const section = sections.find(s=>s.id===entry.data.section);
     <header class="page-head"><p class="eyebrow">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time></p><h1>{entry.data.title}</h1><p class="intro">{entry.data.description}</p>{entry.data.example && <p class="sample">{general.notice}</p>}</header>
     {d.cover && <figure><img src={d.cover} alt={d.alt!} />{d.caption && <figcaption>{d.caption}</figcaption>}</figure>}
     <div class="prose"><Content /></div>
+    {d.photo && <figure>
+      <img src={d.photo} alt={d.photoAlt!} loading="lazy" />
+      {(d.photoCaption || d.photoCredit || d.photoCatalogue || d.photoMetadata) &&
+        <figcaption>
+          {d.photoCaption && <div>{d.photoCaption}</div>}
+          {[d.photoCredit, d.photoCatalogue, d.photoMetadata].filter(Boolean).join(' · ')}
+        </figcaption>}
+    </figure>}
     {d.illustration && <figure><img src={d.illustration} alt={d.illustrationAlt!} />{d.illustrationCaption && <figcaption>{d.illustrationCaption}</figcaption>}</figure>}
     {d.attachment && <a href={d.attachment}>{general.pdf}</a>}
     <div class="tags">{d.category && <span>{d.category}</span>}{entry.data.tags.map(tag=><span>#{tag}</span>)}</div>

@@ -450,6 +450,27 @@ content:
           - name: illustrationCaption
             label: Illustration caption
             type: text
+          - name: photo
+            label: Documentary photograph
+            type: image
+            options:
+              media: photographs
+            description: Optional. Supply alternative text and remove private metadata before upload.
+          - name: photoAlt
+            label: Photograph alternative text
+            type: string
+          - name: photoCaption
+            label: Photograph caption
+            type: text
+          - name: photoCredit
+            label: Photographer or credit
+            type: string
+          - name: photoCatalogue
+            label: Catalogue identifier
+            type: string
+          - name: photoMetadata
+            label: Public metadata (date, materials or process)
+            type: text
           - name: attachment
             label: PDF attachment
             type: file

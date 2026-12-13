@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import current from '@d23/design-system/wordmark-positive.svg?raw';
+import monolith from './monolith.svg?raw';
+import anomaly from './anomaly.svg?raw';
+import index from './index.svg?raw';
+import instrument from './instrument.svg?raw';
+import { plates, study } from './studies.mjs';
+
+const marks = [
+  ['Current', current.replace('#080808', 'currentColor'), 'Archivo Black · original spacing'],
+  ['The Monolith', monolith, 'Archivo Black · close fit, square stop'],
+  ['The Anomaly', anomaly, 'Archivo Black · raised circular stop'],
+  ['The Index', index, 'Source Serif 4 Bold · paired rules'],
+  ['The Instrument', instrument, 'IBM Plex Mono · calibrated baseline'],
+];
+const seed = 23;
+---
+<Base title="Creative review 02">
+  <header class="page-head">
+    <p class="eyebrow">LOCAL REVIEW / 02</p>
+    <h1>Order. Then anomaly.</h1>
+    <p class="intro">Compare the weight of the letters, the position of the stop and the point where a pattern breaks.</p>
+    <nav aria-label="Review sections"><a href="#marks">Wordmarks</a><a href="#plates">Studies</a><a href="#home">Homepage</a><a href="#proof">Print</a></nav>
+  </header>
+  <section id="marks">
+    <h2>Wordmarks</h2>
+    <p>Positive and negative. The small squares show the full mark at 16 and 32 pixels.</p>
+    {marks.map(([name, svg, note]) => <article>
+      <h3>{name}</h3><p class="meta">{note}</p>
+      <div class="pair">
+        {['light','dark'].map(theme => <div data-d23-theme={theme} class="sample-mark">
+          <div class="large" set:html={svg}/>
+          {[16,32].map(width => <div class="icon" style={{width:width+'px'}} set:html={svg}/>)}
+        </div>)}
+      </div>
+    </article>)}
+  </section>
+  <section id="plates">
+    <h2>One exception</h2>
+    <p>Seed {seed} selects one element in each sequence. Everything else keeps its interval.</p>
+    <div class="plates">
+      {plates.map((title,i) => <figure data-d23-theme="dark">
+        <div class="drawing" set:html={study(i,seed)}/>
+        <figcaption>0{i+1} / {title}</figcaption>
+      </figure>)}
+    </div>
+  </section>
+  <section id="home">
+    <h2>Header and homepage</h2>
+    <p>Choose each mark and drawing independently. Both views use the same local homepage. Scroll inside a view to compare the remaining sections.</p>
+    <div class="pair">
+      {['A','B'].map((side,i) => <div class="view">
+        <label>{side} / Wordmark
+          <select>{marks.map(([name],j) => <option selected={j===i*2}>{name}</option>)}</select>
+        </label>
+        <label>{side} / Drawing
+          <select><option>Current</option>{plates.map((name,j) => <option selected={i===1 && j===1}>{name}</option>)}</select>
+        </label>
+        <div class="window"><iframe title={'Homepage comparison '+side} src="/" /></div>
+      </div>)}
+    </div>
+  </section>
+  <section id="proof">
+    <h2>Monochrome proof</h2>
+    <p>Print at 100% on A4. Measure the 50 mm line before comparing the two sizes.</p>
+    <div class="ruler"></div>
+    {marks.map(([name,svg]) => <div class="row">
+      <span>{name}</span>
+      {[18,36].map(width => <figure><div style={{width:width+'mm'}} set:html={svg}/><figcaption>{width} mm</figcaption></figure>)}
+    </div>)}
+  </section>
+</Base>
+<script>
+  const marks = document.querySelectorAll('.large svg');
+  const drawings = document.querySelectorAll('.drawing svg');
+  for (const view of document.querySelectorAll<HTMLElement>('.view')) {
+    const frame = view.querySelector('iframe')!;
+    const [mark, drawing] = view.querySelectorAll('select');
+    let original: SVGSVGElement;
+    function update() {
+      const doc = frame.contentDocument;
+      const art = doc?.querySelector<SVGSVGElement>('.hero svg');
+      const logo = doc?.querySelector<HTMLImageElement>('.wordmark img');
+      if (!art || !logo) return;
+      original ??= art.cloneNode(true) as SVGSVGElement;
+      const svg = new XMLSerializer().serializeToString(marks[mark.selectedIndex]);
+      // Preserve the header's 96 × 31 slot even for taller stamp designs.
+      logo.style.height = '31px';
+      logo.style.objectFit = 'contain';
+      logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      art.replaceWith((drawings[drawing.selectedIndex-1] ?? original).cloneNode(true));
+    }
+    function resize() {
+      const width = frame.parentElement!.clientWidth;
+      if (!width) return;
+      const scale = width > 460 ? width / 1440 : Math.min(width / 390, 1);
+      frame.style.width = width / scale + 'px';
+      frame.style.height = frame.parentElement!.clientHeight / scale + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+    new ResizeObserver(resize).observe(frame.parentElement!);
+    frame.addEventListener('load', update);
+    view.addEventListener('change', update);
+    update();
+  }
+</script>
+<style>
+  section { padding-bottom: var(--d23-space-64) }
+  article, .row { border-top: 1px solid var(--d23-rule); padding-block: 24px }
+  .pair, .plates, .row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap) }
+  .plates, .row { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .plates figure { padding: var(--gap) }
+  .sample-mark { display: flex; align-items: center; gap: 12px; padding: 8% }
+  .large { width: 65%; margin-right: auto }
+  .icon { aspect-ratio: 1; display: grid; align-items: center; color: var(--d23-bg); background: var(--d23-fg) }
+  label { display: block; margin-bottom: 12px }
+  select { display: block; font: inherit; color: inherit; background: var(--d23-bg); border: 1px solid var(--d23-border); border-radius: 0; width: 100%; min-height: var(--d23-layout-target) }
+  .view { min-width: 0 }
+  .window { height: clamp(400px,32vw,520px); overflow: hidden; border: 1px solid var(--d23-rule) }
+  iframe { border: 0; transform-origin: top left }
+  .row { align-items: center }
+  .ruler { width: 50mm; border-top: 2px solid; margin: 24px 0 }
+  @media(max-width: 900px) {
+    .pair { grid-template-columns: minmax(0,1fr) }
+    .plates { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    .window { height: 760px }
+  }
+  @media(max-width: 540px) {
+    .plates { grid-template-columns: 1fr }
+    .row { grid-template-columns: 1fr 2fr }
+    .row span { grid-column: 1/-1 }
+  }
+  @media print {
+    :global(body > :is(header,footer,.skip)), :global(main > :not(#proof)) { display: none }
+    .row { break-inside: avoid; grid-template-columns: repeat(3,1fr) }
+    .row span { grid-column: auto }
+  }
+</style>
