@@ -1,5 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url } from '../lib/sections';
+import { missing, seo, url } from '../lib/sections';
 ---
-<Base title="Page not found"><header class="page-head"><p class="eyebrow">ERROR / 404</p><h1>Off the map.</h1><p>This page does not exist or has moved.</p><a class="button" href={url()}>Back to home</a></header></Base>
+<Base title={seo.error}><header class="page-head"><p class="eyebrow">{missing.label}</p><h1>{missing.heading}</h1><p>{missing.message}</p><a class="button" href={url()}>{missing.button}</a></header></Base>

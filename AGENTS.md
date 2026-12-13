@@ -25,3 +25,12 @@ Build small, independent, accessible tools for creative, editorial and geospatia
 
 ## Completion
 A feature is complete when acceptance criteria are met, checks pass or limitations are disclosed, documentation is current, and no unrelated functionality is broken.
+
+## Archive editorial content
+Keep editable text and media out of UI components. Maintain apps/archive/src/site, publication schemas, .pages.yml, Studio tests and docs/CONTENT-MANAGEMENT.md together. Use publishedEntries() for all public outputs, including future feeds and search. Never assume a sample remains public.
+
+## Visual identity
+
+Follow the latest canonical brand documents and their implementation rules.
+
+Before creating or modifying any visual interface, read `brand/BRANDBOOK.md`, `brand/DESIGN-SYSTEM.md`, `brand/AGENT-DESIGN-RULES.md` and `packages/design-system/tokens.json`. Reuse the shared design tokens and components. Preserve content, routes, accessibility and existing application behaviour. Document any necessary deviation and seek owner approval for identity changes. Include visual and functional verification in the delivery report.

@@ -2,7 +2,7 @@
 title: "Experiment log"
 description: "An example of a technical logbook."
 date: 2026-12-11
-section: experiments
+draft: false
 tags: ["sample"]
 example: true
 ---

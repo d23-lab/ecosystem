@@ -1,0 +1,62 @@
+/* D23. v1.0 — generated from tokens.json; do not edit independently. */
+:root {
+  --d23-color-absolute: #080808;
+  --d23-color-carbon: #1C1C1C;
+  --d23-color-graphite: #555555;
+  --d23-color-silver: #BBBBBB;
+  --d23-color-paper: #F4F4F4;
+  --d23-color-white: #FFFFFF;
+  --d23-font-display: "Archivo Black", "Arial Black", Arial, sans-serif;
+  --d23-font-ui: "IBM Plex Sans", Arial, sans-serif;
+  --d23-font-editorial: "Source Serif 4", Georgia, serif;
+  --d23-font-mono: "IBM Plex Mono", monospace;
+  --d23-space-4: 4px;
+  --d23-space-8: 8px;
+  --d23-space-12: 12px;
+  --d23-space-16: 16px;
+  --d23-space-24: 24px;
+  --d23-space-32: 32px;
+  --d23-space-48: 48px;
+  --d23-space-64: 64px;
+  --d23-space-96: 96px;
+  --d23-radius-default: 0px;
+  --d23-border-normal: 1px;
+  --d23-border-emphasis: 3px;
+  --d23-layout-max: 1440px;
+  --d23-layout-gutter: 24px;
+  --d23-layout-gutter-mobile: 16px;
+  --d23-layout-measure: 68ch;
+  --d23-layout-target: 44px;
+  --d23-type-display: clamp(3rem, 8vw, 6.5rem);
+  --d23-type-h1: clamp(2.25rem, 5vw, 4rem);
+  --d23-type-h2: clamp(1.625rem, 3vw, 2.5rem);
+  --d23-type-body: 1rem;
+  --d23-type-editorial: 1.1875rem;
+  --d23-type-meta: 0.8125rem;
+  --d23-type-leading-body: 1.55;
+  --d23-type-leading-editorial: 1.65;
+  --d23-type-leading-display: 1.0;
+  --d23-type-tracking-display: -0.055em;
+}
+:root, [data-d23-theme="light"] {
+  --d23-bg: var(--d23-color-white);
+  --d23-fg: var(--d23-color-absolute);
+  --d23-surface: var(--d23-color-paper);
+  --d23-muted: var(--d23-color-graphite);
+  --d23-border: var(--d23-color-graphite);
+  --d23-rule: var(--d23-color-silver);
+  --d23-action: var(--d23-color-absolute);
+  --d23-action-text: var(--d23-color-white);
+  --d23-focus: var(--d23-color-absolute);
+}
+[data-d23-theme="dark"] {
+  --d23-bg: var(--d23-color-absolute);
+  --d23-fg: var(--d23-color-white);
+  --d23-surface: var(--d23-color-carbon);
+  --d23-muted: var(--d23-color-silver);
+  --d23-border: var(--d23-color-silver);
+  --d23-rule: var(--d23-color-graphite);
+  --d23-action: var(--d23-color-white);
+  --d23-action-text: var(--d23-color-absolute);
+  --d23-focus: var(--d23-color-white);
+}

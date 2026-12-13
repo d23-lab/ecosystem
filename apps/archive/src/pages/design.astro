@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import Study from '../components/Study.astro';
+import positive from '@d23/design-system/wordmark-positive.svg?url';
+import negative from '@d23/design-system/wordmark-negative.svg?url';
+import { plates } from '@d23/design-system/studies.mjs';
+import tokens from '@d23/design-system/tokens.json';
+import archivo from '@d23/design-system/fonts/archivoblack-OFL.txt?raw';
+import sans from '@d23/design-system/fonts/ibmplexsans-OFL.txt?raw';
+import mono from '@d23/design-system/fonts/ibmplexmono-OFL.txt?raw';
+import serif from '@d23/design-system/fonts/sourceserif4-OFL.txt?raw';
+---
+<Base full title="Design system" description="D23. visual identity and component reference, version 1.1.">
+  <header class="wrap page-head">
+    <p class="eyebrow">D23. / DESIGN SYSTEM 1.1</p>
+    <h1>Quiet Radicalism</h1>
+    <p class="intro">The Institute sets the grid and hierarchy. The Anomaly interrupts it with darkness and geometry. The Archive gives words and photographs room to breathe.</p>
+    <a href="#controls">Try the controls ↓</a>
+  </header>
+  <section data-d23-theme="dark">
+    <div class="wrap section-block">
+      <h2>The Anomaly</h2>
+      <p>Keep the displaced dot. Allow a quarter of the cap height on every side. Minimum width 64 CSS px or 18 mm in print. Never move the dot to the baseline or stretch the artwork.</p>
+      <div class="pair">
+        <div class="proof" data-d23-theme="light"><img src={positive} alt="D23 Lab, black on white" /></div>
+        <div class="proof"><img src={negative} alt="D23 Lab, white on black" /></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section-block">
+    <h2>Colour</h2>
+    <div class="palette">
+      {Object.entries(tokens.color).map(([name,value]) => <div>
+        <div class="swatch" style={{background:value}}></div>{name}<br/><code>{value}</code>
+      </div>)}
+    </div>
+    <p>Use Graphite for secondary text on White and Silver on Absolute. Reserve Silver on White for decorative rules.</p>
+  </section>
+  <section class="wrap section-block">
+    <h2>Typography</h2>
+    <p class="meta">01 / Archivo Black</p><p class="display">Ángulo 23.</p>
+    <p class="meta">02 / IBM Plex Sans</p><p>Browse the collection by title or author.</p>
+    <p class="meta">03 / Source Serif 4</p><p class="intro">At noon, the shadow of the stair falls across the opposite wall. Each step becomes a line of light.</p>
+    <p class="meta">04 / IBM Plex Mono</p><code>FIG. 01 — AÑO 2026 / Nº 23</code>
+    <details>
+      <summary>Font licences</summary>
+      {[archivo, sans, mono, serif].map(licence => <pre>{licence}</pre>)}
+    </details>
+  </section>
+  <section data-d23-theme="dark">
+    <div class="wrap section-block">
+      <h2>Composition</h2>
+      <p>Use 4, 8 or 12 columns as space allows. Set gutters to 16 or 24 px and keep prose near 68 characters per line.</p>
+      <div class="scale">{Object.entries(tokens.space).map(([n,width]) => <code><i style={{width}}></i>{n}</code>)}</div>
+      <h3>Order. Then anomaly.</h3>
+      <p>Use one quiet accent on a cover or introduction. Leave dense controls clear. Choose a secondary study only in place of the primary signature.</p>
+      <label for="plate">Geometric study</label>{' '}
+      <select id="plate">
+        {plates.map((name, i) => <option value={i} selected={i === 1}>{i === 1 ? 'Offset Orbit' : name}</option>)}
+      </select>
+      <div class="pair">
+        <figure id="specimen">
+          <Study/>
+          <figcaption>Offset Orbit · primary signature</figcaption>
+        </figure>
+        <figure><img src="/lunar-study.jpg" alt="Parallel grooves of a bootprint pressed into fine lunar soil" width="2349" height="2369" loading="lazy"/><figcaption>02 / <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg">Apollo 11, NASA / Buzz Aldrin</a> · monochrome study</figcaption></figure>
+      </div>
+      {plates.map((name, i) => <template id={'study-' + i}>
+        <Study plate={i}/>
+        <figcaption>{i === 1 ? 'Offset Orbit · primary signature' : name + ' · secondary study'}</figcaption>
+      </template>)}
+
+    </div>
+  </section>
+  <section class="wrap section-block" id="controls">
+    <h2>Controls and entries</h2>
+    <p>Use Tab to inspect focus. Enter submits the search. Clear restores both examples.</p>
+    <form role="search">
+      <label for="query">Search example titles</label>
+      <input id="query" type="search" name="query" required />
+      <button>Search</button>
+      <button class="secondary" type="reset">Clear</button>
+    </form>
+    <p role="status" id="results"></p>
+    <div class="entry-grid">
+      <article class="entry-card"><h3>Light on the landing</h3><p>A study of the changing shadows in a stairwell.</p><span class="meta">Publication / Essay · 8 min</span></article>
+      <article class="entry-card"><h3>Thirty staircases</h3><p>A photographic survey of public buildings.</p><span class="meta">Book / A. Example · 96 pages</span></article>
+    </div>
+  </section>
+  <section class="wrap section-block">
+    <h2>States and accessibility</h2>
+    <p>Pair every symbol with text. Announce changing results through a live region.</p>
+    <div class="scroll">
+      <table>
+        <caption>Example messages</caption>
+        <thead><tr><th scope="col">State</th><th scope="col">Message</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Loading</th><td>◷ Loading entries…</td></tr>
+          <tr><th scope="row">Error</th><td>! Enter a title before searching. <a href="#query">Return to search</a></td></tr>
+          <tr><th scope="row">Empty</th><td>∅ No matching entries. Try a shorter title.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <a href="#main">Back to the beginning ↑</a>
+  </section>
+</Base>
+<script>
+  const picker = document.querySelector<HTMLSelectElement>('#plate')!;
+  const specimen = document.querySelector('#specimen')!;
+  picker.addEventListener('change', () => {
+    const template = document.querySelector<HTMLTemplateElement>('#study-' + picker.value)!;
+    specimen.replaceChildren(template.content.cloneNode(true));
+  });
+  const form = document.querySelector('form')!;
+  const input = document.querySelector('input')!;
+  const results = document.querySelector('#results')!;
+  function filter(query: string) {
+    let count = 0;
+    for (const article of document.querySelectorAll('article')) {
+      article.hidden = !article.querySelector('h3')!.innerText.toLowerCase().includes(query);
+      if (!article.hidden) count++;
+    }
+    results.textContent = count ? `Results shown · ${count}` : 'No matching entries. Try a shorter title.';
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    filter(input.value.trim().toLowerCase());
+  });
+  form.addEventListener('reset', () => { filter(''); input.focus(); });
+  input.addEventListener('input', () => { if (!input.value) filter(''); });
+</script>
+<style>
+  select { font: inherit; color: inherit; background: var(--d23-bg); padding: 8px; min-height: var(--d23-layout-target); border: 1px solid currentColor }
+  .pair, .palette { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap); align-items: center; margin-block: 32px }
+  .palette { grid-template-columns: repeat(auto-fit,minmax(min(100%, 8rem),1fr)) }
+  .proof { padding: 16% }
+  .proof img { width: 100% }
+  .swatch { height: 96px; border: 1px solid var(--d23-rule); margin-bottom: 8px }
+  details { margin-top: 24px }
+  summary { cursor: pointer }
+  pre { white-space: pre-wrap }
+  .display { font: var(--d23-type-display)/1 var(--d23-font-display); letter-spacing: var(--d23-type-tracking-display); margin: 0 }
+  .meta { margin-top: 40px }
+  .scale, form { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 32px }
+  i { display: block; height: 8px; background: currentColor }
+  figure img { filter: grayscale(1) }
+  figcaption { margin-top: 16px }
+  label { width: 100% }
+  input { min-width: 0 }
+  .scroll { overflow: auto; margin-block: 32px }
+  table { width: 100%; border-collapse: collapse; text-align: left }
+  th, td { padding: 12px 8px; border-bottom: 1px solid var(--d23-rule) }
+  caption { text-align: left }
+  @media(max-width:760px) { .pair { grid-template-columns: 1fr } }
+</style>

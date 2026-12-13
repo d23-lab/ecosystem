@@ -2,7 +2,7 @@
 title: "Tools for making"
 description: "An introduction to the planned tools."
 date: 2026-12-11
-section: tools
+draft: false
 tags: ["sample"]
 example: true
 ---

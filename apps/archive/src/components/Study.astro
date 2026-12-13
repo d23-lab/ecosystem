@@ -1,0 +1,6 @@
+---
+import { study } from '@d23/design-system/studies.mjs';
+interface Props { plate?: number }
+const { plate = 1 } = Astro.props;
+---
+<Fragment set:html={study(plate, 23)} />

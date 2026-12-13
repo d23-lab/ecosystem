@@ -1,0 +1,28 @@
+{
+  "links": [
+    {
+      "destination": "writing",
+      "label": "Writing"
+    },
+    {
+      "destination": "workshop",
+      "label": "Workshop"
+    },
+    {
+      "destination": "experiments",
+      "label": "Experiments"
+    },
+    {
+      "destination": "archive",
+      "label": "Archive"
+    },
+    {
+      "destination": "tools",
+      "label": "Tools"
+    },
+    {
+      "destination": "about",
+      "label": "About"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 title: "An open notebook"
 description: "An example of an essay entry."
 date: 2026-12-11
-section: writing
+draft: false
 tags: ["sample"]
 example: true
 ---

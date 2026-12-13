@@ -1,14 +1,14 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { publishedEntries } from '../lib/entries';
 import { formatDate } from '../lib/entries';
-import { url, sections } from '../lib/sections';
-interface Props { entry: CollectionEntry<'entries'>; }
+import { url, sections, general } from '../lib/sections';
+interface Props { entry: Awaited<ReturnType<typeof publishedEntries>>[number]; }
 const { entry } = Astro.props;
 const section = sections.find(s => s.id === entry.data.section);
 ---
 <article class="entry-card">
-  <div class="meta">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>{entry.data.example && <span class="sample">Sample</span>}</div>
-  <h3><a href={url('entry/'+entry.id+'/')}>{entry.data.title} <span aria-hidden="true">↗</span></a></h3>
+  <h3><a href={url('entry/'+entry.path+'/')}>{entry.data.title} <span aria-hidden="true">↗</span></a></h3>
   <p>{entry.data.description}</p>
-  <div class="tags">{entry.data.tags.map(tag => <span>#{tag}</span>)}</div>
+  <div class="meta">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>{entry.data.example && <span class="sample">{general.sample}</span>}</div>
+  <div class="tags">{entry.data.category && <span>{entry.data.category}</span>}{entry.data.tags.map(tag => <span>#{tag}</span>)}</div>
 </article>

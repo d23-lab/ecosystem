@@ -1,0 +1,543 @@
+media:
+  - name: photographs
+    label: Photographs
+    input: apps/archive/public/media/photographs
+    output: /media/photographs
+    rename: safe
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - gif
+      - avif
+  - name: illustrations
+    label: Illustrations
+    input: apps/archive/public/media/illustrations
+    output: /media/illustrations
+    rename: safe
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - gif
+      - avif
+  - name: covers
+    label: Cover images
+    input: apps/archive/public/media/covers
+    output: /media/covers
+    rename: safe
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - gif
+      - avif
+  - name: attachments
+    label: Publication attachments
+    input: apps/archive/public/media/attachments
+    output: /media/attachments
+    rename: safe
+    extensions:
+      - pdf
+content:
+  - name: website
+    label: Website
+    type: group
+    items:
+      - name: general
+        label: General settings
+        type: file
+        path: apps/archive/src/site/general.json
+        fields:
+          - name: name
+            label: Site name
+            type: string
+            required: true
+          - name: mark
+            label: Short wordmark
+            type: string
+            required: true
+          - name: tagline
+            label: Tagline
+            type: string
+            required: true
+          - name: home
+            label: Home link description
+            type: string
+            required: true
+          - name: skip
+            label: Skip link
+            type: string
+            required: true
+          - name: menu
+            label: Navigation description
+            type: string
+            required: true
+          - name: browse
+            label: Archive navigation description
+            type: string
+            required: true
+          - name: index
+            label: Index
+            type: string
+            required: true
+          - name: entries
+            label: Entries
+            type: string
+            required: true
+          - name: count
+            label: Entry count label
+            type: string
+            required: true
+          - name: empty
+            label: Empty section message
+            type: string
+            required: true
+          - name: sample
+            label: Sample
+            type: string
+            required: true
+          - name: notice
+            label: Sample disclaimer
+            type: string
+            required: true
+          - name: pdf
+            label: Attachment link
+            type: string
+            required: true
+      - name: homepage
+        label: Homepage
+        type: file
+        path: apps/archive/src/site/homepage.json
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: first
+            label: Headline · first line
+            type: string
+            required: true
+          - name: second
+            label: Headline · second line
+            type: string
+            required: true
+          - name: accent
+            label: Emphasised ending
+            type: string
+            required: true
+          - name: intro
+            label: Intro
+            type: text
+            required: true
+          - name: destination
+            label: Button destination
+            type: select
+            required: true
+            options:
+              values: [writing, workshop, experiments, archive, tools]
+          - name: button
+            label: Archive button
+            type: string
+            required: true
+          - name: figure
+            label: Illustration label
+            type: string
+            required: true
+          - name: fields
+            label: Sections heading
+            type: string
+            required: true
+          - name: range
+            label: Sections label
+            type: string
+            required: true
+          - name: latest
+            label: Publications heading
+            type: string
+            required: true
+          - name: notebook
+            label: Publications label
+            type: string
+            required: true
+      - name: navigation
+        label: Navigation
+        type: file
+        path: apps/archive/src/site/navigation.json
+        fields:
+          - name: links
+            label: Main menu
+            description: Drag links to reorder them. Keep one link to each page.
+            type: object
+            required: true
+            list:
+              min: 6
+              max: 6
+            fields:
+              - name: destination
+                label: Page
+                type: select
+                required: true
+                options:
+                  values: [writing, workshop, experiments, archive, tools, about]
+              - name: label
+                label: Menu label
+                type: string
+                required: true
+      - name: about
+        type: file
+        label: About
+        path: apps/archive/src/site/about.md
+        fields:
+          - name: label
+            label: Page label
+            type: string
+            required: true
+          - name: first
+            label: Heading · first line
+            type: string
+            required: true
+          - name: second
+            label: Heading · second line
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            type: text
+            required: true
+          - &a1
+            name: body
+            label: Main text
+            type: rich-text
+            required: true
+            options:
+              media: photographs
+      - name: footer
+        label: Footer
+        type: file
+        path: apps/archive/src/site/footer.json
+        fields:
+          - name: text
+            label: Text
+            type: string
+            required: true
+          - name: source
+            label: Source
+            type: string
+            required: true
+          - name: about
+            label: About
+            type: string
+            required: true
+          - name: studio
+            label: Studio
+            type: string
+            required: true
+      - name: sections
+        label: Section descriptions
+        type: file
+        path: apps/archive/src/site/sections.json
+        fields:
+          - name: writing
+            label: Writing
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Description and search summary
+                type: text
+                required: true
+          - name: workshop
+            label: Workshop
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Description and search summary
+                type: text
+                required: true
+          - name: experiments
+            label: Experiments
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Description and search summary
+                type: text
+                required: true
+          - name: archive
+            label: Archive
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Description and search summary
+                type: text
+                required: true
+          - name: tools
+            label: Tools
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Description and search summary
+                type: text
+                required: true
+      - name: toolsIntro
+        label: Tools introduction
+        type: file
+        path: apps/archive/src/site/toolsIntro.json
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: press
+            label: Press
+            type: string
+            required: true
+          - name: roadmap
+            label: Roadmap
+            type: string
+            required: true
+      - name: seo
+        label: SEO settings
+        type: file
+        path: apps/archive/src/site/seo.json
+        fields:
+          - name: home
+            label: Homepage title
+            type: string
+            required: true
+          - name: about
+            label: About title
+            type: string
+            required: true
+          - name: description
+            label: Default search description
+            type: string
+            required: true
+          - name: error
+            label: Missing page title
+            type: string
+            required: true
+      - name: missing
+        label: Missing page
+        type: file
+        path: apps/archive/src/site/missing.json
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: message
+            label: Message
+            type: string
+            required: true
+          - name: button
+            label: Button
+            type: string
+            required: true
+  - name: publications
+    label: Publications
+    type: group
+    items:
+      - name: writing
+        label: Writing
+        type: collection
+        path: apps/archive/src/content/entries/writing
+        subfolders: false
+        filename:
+          template: "{year}-{month}-{day}-{primary}.md"
+          field: false
+        operations:
+          rename: false
+        view:
+          fields:
+            - title
+            - date
+            - draft
+        fields: &a2
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Summary
+            type: text
+            required: true
+            description: Shown on cards and in search results.
+          - name: date
+            label: Publication date
+            type: date
+            required: true
+            description: Sets display order. Future dates do not delay publication.
+          - name: draft
+            label: Draft
+            type: boolean
+            default: true
+            description: Switch off to publish. Repository files are public even while
+              drafting.
+          - name: featured
+            label: Feature on homepage
+            type: boolean
+            default: false
+            description: Featured entries come first in the six homepage places, newest
+              first.
+          - name: example
+            label: Show sample disclaimer
+            type: boolean
+            default: false
+          - name: category
+            label: Category
+            type: string
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: cover
+            label: Cover image
+            type: image
+            options:
+              media: covers
+            description: Include alternative text below.
+          - name: alt
+            label: Cover alternative text
+            type: string
+          - name: caption
+            label: Cover caption
+            type: text
+          - name: illustration
+            label: Illustration
+            type: image
+            options:
+              media: illustrations
+            description: Appears after the text. Include alternative text below.
+          - name: illustrationAlt
+            label: Illustration alternative text
+            type: string
+          - name: illustrationCaption
+            label: Illustration caption
+            type: text
+          - name: photo
+            label: Documentary photograph
+            type: image
+            options:
+              media: photographs
+            description: Optional. Supply alternative text and remove private metadata before upload.
+          - name: photoAlt
+            label: Photograph alternative text
+            type: string
+          - name: photoCaption
+            label: Photograph caption
+            type: text
+          - name: photoCredit
+            label: Photographer or credit
+            type: string
+          - name: photoCatalogue
+            label: Catalogue identifier
+            type: string
+          - name: photoMetadata
+            label: Public metadata (date, materials or process)
+            type: text
+          - name: attachment
+            label: PDF attachment
+            type: file
+            options:
+              media: attachments
+          - *a1
+      - name: workshop
+        label: Workshop
+        type: collection
+        path: apps/archive/src/content/entries/workshop
+        subfolders: false
+        filename:
+          template: "{year}-{month}-{day}-{primary}.md"
+          field: false
+        operations:
+          rename: false
+        view:
+          fields:
+            - title
+            - date
+            - draft
+        fields: *a2
+      - name: experiments
+        label: Experiments
+        type: collection
+        path: apps/archive/src/content/entries/experiments
+        subfolders: false
+        filename:
+          template: "{year}-{month}-{day}-{primary}.md"
+          field: false
+        operations:
+          rename: false
+        view:
+          fields:
+            - title
+            - date
+            - draft
+        fields: *a2
+      - name: archive
+        label: Archive
+        type: collection
+        path: apps/archive/src/content/entries/archive
+        subfolders: false
+        filename:
+          template: "{year}-{month}-{day}-{primary}.md"
+          field: false
+        operations:
+          rename: false
+        view:
+          fields:
+            - title
+            - date
+            - draft
+        fields: *a2
+      - name: tools
+        label: Tools
+        type: collection
+        path: apps/archive/src/content/entries/tools
+        subfolders: false
+        filename:
+          template: "{year}-{month}-{day}-{primary}.md"
+          field: false
+        operations:
+          rename: false
+        view:
+          fields:
+            - title
+            - date
+            - draft
+        fields: *a2
