@@ -1,5 +1,4 @@
-import { backup, migrate, snapshot, type RecordData } from '@d23/library-core/private';
-import seed from '../../library/data/catalogue.json';
+import { backup, snapshot, type RecordData } from '@d23/library-core/private';
 let revision = 0;
 let db: IDBDatabase;
 export async function open() {
@@ -14,7 +13,7 @@ export async function open() {
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
       try {
-        if (!request.result) return resolve(migrate(seed));
+        if (!request.result) return resolve([]);
         revision = request.result.revision;
         resolve(backup.parse(request.result.data).records);
       } catch (e) {

@@ -1,3 +1,4 @@
+import readXlsx from 'read-excel-file';
 import { useState, useRef } from 'react';
 import {
   mapping,
@@ -19,12 +20,14 @@ export function Import({ records, commit }: Props) {
   const [changes, setChanges] = useState<Change[]>(),
     [errors, setErrors] = useState<string[]>([]),
     [restore, setRestore] = useState<RecordData[]>();
+  const [ignoreZeros, setIgnoreZeros] = useState(false);
   const reading = useRef(false);
   const [loading, setLoading] = useState(false);
   async function read(file: File) {
     if (reading.current) return;
     reading.current = true;
     setLoading(true);
+    setIgnoreZeros(false);
     setData(undefined);
     setChanges(undefined);
     setRestore(undefined);
@@ -39,7 +42,6 @@ export function Import({ records, commit }: Props) {
         }
         t = json(file.name, parsed);
       } else if (/\.xlsx$/i.test(file.name)) {
-        const { default: readXlsx } = await import('read-excel-file');
         t = table(file.name, await readXlsx(file));
       } else if (/\.csv$/i.test(file.name)) t = csv(file.name, await file.text());
       else throw Error();
@@ -99,6 +101,19 @@ export function Import({ records, commit }: Props) {
           <h3>
             {data.file} · {data.rows.length} {data.rows.length === 1 ? 'row' : 'rows'}
           </h3>
+          {!data.books && data.rows.some((row) => row.includes('0')) && (
+            <label>
+              <input
+                type="checkbox"
+                checked={ignoreZeros}
+                onChange={(e) => {
+                  setIgnoreZeros(e.target.checked);
+                  setChanges(undefined);
+                }}
+              />
+              Treat 0 as missing metadata (except IDs and quantities). Rows without titles will be skipped.
+            </label>
+          )}
           {!data.books && (
             <div className="fields">
               {(Object.keys(columns) as Field[]).map((k) => (
@@ -132,7 +147,7 @@ export function Import({ records, commit }: Props) {
           <button
             onClick={() =>
               run(() => {
-                const result = preview(records, data, map);
+                const result = preview(records, data, map, ignoreZeros);
                 setErrors(result.errors);
                 setChanges(result.changes);
               })

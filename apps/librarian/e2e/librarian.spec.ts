@@ -3,10 +3,16 @@ import { readFileSync } from 'node:fs';
 for (const width of [320, 390, 1280]) {
   test('manage a local collection ' + width, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
+    const requests: string[] = [];
+    page.on('request', (req) => requests.push(req.url()));
     await page.goto('./');
     const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
     await expect(page.getByText('Local collection ready.')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.getByText('Search 0 editions')).toBeVisible();
+    await expect(page.getByText(/Export a private backup regularly/)).toBeVisible();
+    expect(requests.every((url) => url.startsWith(new URL('./', page.url()).href))).toBe(true);
+    requests.length = 0;
     await page.screenshot({ path: testInfo.outputPath('librarian-' + width + '.png') });
     await click('Import or restore');
     const file = page.locator('input[type=file]');
@@ -23,7 +29,12 @@ for (const width of [320, 390, 1280]) {
     await expect(page.getByText(/Invalid ISBN/)).toBeVisible();
     await click('Apply selected changes');
     await expect(page.getByText(/Saved in this browser/)).toBeVisible();
+    expect(requests).toEqual([]);
     await page.reload();
+    await expect(page.getByText('Local collection ready.')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(requests.every((url) => url.startsWith(new URL('./', page.url()).href))).toBe(true);
+    requests.length = 0;
     await page.getByRole('searchbox').fill('Synthetic example');
     await page.locator('.row').first().click();
     await expect(page.getByLabel('Location').first()).toHaveValue('SECRET');
@@ -59,6 +70,7 @@ for (const width of [320, 390, 1280]) {
     await page.getByLabel('Title', { exact: true }).fill('Manual entry');
     await click('Save book');
     await expect(page.getByText(/Saved in this browser/)).toBeVisible();
+    expect(requests).toEqual([]);
   });
 }
 
@@ -80,13 +92,11 @@ test('reads an Excel worksheet locally', async ({ page }) => {
   });
   await page.goto('./');
   await page.getByText('Import or restore').click();
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'sample.xlsx',
-      mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      buffer: Buffer.from(workbook),
-    });
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'sample.xlsx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    buffer: Buffer.from(workbook),
+  });
   await page.getByText('Preview changes').click({ timeout: 5000 });
   await expect(page.getByText(/New · Workbook example/)).toBeVisible();
 });

@@ -28,8 +28,9 @@ function App() {
     [message, setMessage] = useState('Opening local storage…'),
     [busy, setBusy] = useState(false);
   useEffect(() => {
-    open()
-      .then((r) => {
+    // Fetch the list face before the first private import, even for an empty collection.
+    Promise.all([open(), document.fonts.load('700 19px "Source Serif 4"').catch(() => [])])
+      .then(([r]) => {
         setRecords(r);
         setMessage('Local collection ready.');
       })
@@ -67,6 +68,10 @@ function App() {
       <main>
         <h1>Librarian</h1>
         <p role="status">{message}</p>
+        <p>
+          Books stay in this browser profile on this site. Clearing site data or using private browsing can
+          erase them. Export a private backup regularly and keep it somewhere safe.
+        </p>
         {records && (
           <div inert={busy}>
             {panel === 'list' ? (
@@ -114,8 +119,8 @@ function App() {
                     </button>
                     <h3>Public files · {records.length} editions</h3>
                     <p>
-                      Review the JSON below before sharing. Downloads do not publish anything. Replace the
-                      public catalogue in Pages CMS to update Library.
+                      Review the JSON below before sharing. Downloads do not publish anything. Check that
+                      public fields contain no private information.
                     </p>
                     <button onClick={() => download('catalogue.json', publish(records))}>
                       Export public JSON

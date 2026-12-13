@@ -3,10 +3,15 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 const root = 'apps/archive/dist';
 const base = '/';
-const routes = ['', 'writing/', 'workshop/', 'experiments/', 'archive/', 'tools/', 'about/', 'design/', 'press/', 'library/'];
+const routes = ['', 'writing/', 'workshop/', 'experiments/', 'archive/', 'tools/', 'about/', 'design/', 'press/', 'library/', 'librarian/'];
 for (const route of routes) assert.ok(existsSync(join(root,route,'index.html')),route);
 assert.ok(existsSync(join(root,'404.html')));
-assert.ok(!existsSync(join(root,'librarian')));
+const manager = join(root, 'librarian');
+for (const name of readdirSync(manager, {recursive:true})) {
+  assert.match(name, /^(index\.html|assets|assets\/[\w.-]+\.(js|css|woff2))$/, 'Unexpected Librarian asset: '+name);
+  if(name.endsWith('.js')) assert.doesNotMatch(readFileSync(join(manager,name),'utf8'), /book-0001|Synthetic example|Workbook example|PRIVATE\.csv|BEGIN PRIVATE KEY|github_pat_|ghp_[A-Za-z0-9]{36}/);
+}
+assert.match(readFileSync(join(manager,'index.html'),'utf8'), /connect-src (?:'|&#39;)none(?:'|&#39;)/);
 assert.ok(readdirSync(join(root,'library/assets')).some(name=>/^catalogue-.*\.json$/.test(name)));
 function walk(dir) {
   for (const entry of readdirSync(dir,{withFileTypes:true})) {

@@ -131,3 +131,9 @@ nav button {
     gap: 4px;
   }
 }
+input[type='checkbox'] {
+  display: inline-block;
+  vertical-align: middle;
+  width: 20px;
+  margin-right: 8px;
+}

@@ -27,6 +27,13 @@ Dates are targets, not commitments. Prioritise usable releases over feature coun
 - [ ] Review the sanitised catalogue and interface with the owner.
 - [ ] Verify authenticated Studio replacement and publication after approval.
 
+### Library and Librarian v0.2 priorities
+- [ ] Scan ISBNs with the camera after explicit permission.
+- [ ] Review bibliographic enrichment with source attribution.
+- [ ] Reconcile works and editions without losing individual copies.
+- [ ] Publish verified gift recommendations.
+- [ ] Simplify catalogue publication while preserving explicit privacy review.
+
 ## Q3 — Atlas
 - [ ] Import GeoJSON and display a map.
 - [ ] Add layer styling, charts and editable layout.

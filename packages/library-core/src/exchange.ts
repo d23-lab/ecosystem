@@ -74,7 +74,7 @@ export type Change = {
   warnings: string[];
   decision: string;
 };
-export function preview(existing: RecordData[], t: Table, map: Mapping) {
+export function preview(existing: RecordData[], t: Table, map: Mapping, ignoreZeros = false) {
   if (map.title == null) throw Error('Map the title column first.');
   const mapped = Object.values(map);
   if (new Set(mapped).size !== mapped.length) throw Error('Use each column only once.');
@@ -107,7 +107,10 @@ export function preview(existing: RecordData[], t: Table, map: Mapping) {
   const seen = new Set<string>();
   const pool = existing.map((r) => r.edition);
   t.rows.forEach((row, i) => {
-    const value = (k: Field) => row[map[k] ?? -1]?.trim() || '';
+    const value = (k: Field) => {
+      const raw = row[map[k] ?? -1]?.trim() || '';
+      return ignoreZeros && !t.books && raw === '0' && k !== 'id' && k !== 'quantity' ? '' : raw;
+    };
     const warnings: string[] = [];
     const title = value('title'),
       isbn = value('isbn'),

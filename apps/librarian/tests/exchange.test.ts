@@ -84,3 +84,15 @@ it('reuses copy IDs after adding copies and never removes them during import', (
   expect(extra[0].copies).toHaveLength(3);
   expect(apply(extra, preview(extra, file, mapping(file)).changes)[0].copies).toEqual(extra[0].copies);
 });
+
+it('handles spreadsheet zero placeholders without erasing metadata or inventing titles', () => {
+  const t = csv(
+    'sample.csv',
+    'Title,ISBN,Authors,Publisher,Quantity\nTest book,9780306406157,0,0,2\n0,123,0,0,1',
+  );
+  const result = preview(initial, t, mapping(t), true);
+  expect(result.errors).toHaveLength(1);
+  expect(result.changes[0].kind).toBe('Unchanged');
+  expect(apply(initial, result.changes)).toEqual(initial);
+  expect(preview([], t, mapping(t)).changes[1].item.edition.title).toBe('0');
+});
