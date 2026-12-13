@@ -21,6 +21,10 @@
       "label": "Tools"
     },
     {
+      "destination": "library",
+      "label": "Library"
+    },
+    {
       "destination": "about",
       "label": "About"
     }

@@ -13,3 +13,5 @@ Main pushes and manual dispatch build with D23_PAGES=true, use the committed pnp
 Use the url helper for internal links. No CNAME file is required for the GitHub Actions publishing source. No visual browser audit is included.
 
 Press is independently built with Vite and copied into the Pages artifact under /press/. Its assets use relative URLs. No new DNS records are needed.
+
+Library builds with base /library/. CI and Pages copy apps/library/dist into apps/archive/dist/library alongside Press. The route checker requires the catalogue asset and rejects an assembled librarian directory. Never copy apps/librarian, private backups, spreadsheets or enrichment caches to Pages. Use the combined preview instructions in [Archive](../apps/archive/README.md).

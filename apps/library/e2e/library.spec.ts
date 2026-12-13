@@ -1,0 +1,51 @@
+import { test, expect } from '@playwright/test';
+import data from '../data/catalogue.json' with { type: 'json' };
+for (const width of [320, 390, 768, 1280, 1440]) {
+  test('local discovery ' + width, async ({ page, baseURL }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    const external: string[] = [];
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(baseURL!)) return route.continue();
+      external.push(url);
+      return route.abort();
+    });
+    await page.goto('./');
+    await expect(page.locator('.entry').first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expect(page.getByRole('button', { name: 'Clear' })).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath('library-' + width + '.png') });
+    await page.context().setOffline(true);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    const input = page.getByRole('searchbox');
+    await expect(input).toBeFocused();
+    const book = data.entries.find((b) => b.isbn)!;
+    await input.fill(book.isbn!);
+    await expect(page.getByRole('status')).toContainText('Already in the library');
+    await input.press('Enter');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toContainText(book.title);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.entry').first()).toBeFocused();
+    await input.fill('nonexistentbookzz');
+    await expect(page.getByRole('status')).toContainText('may still have');
+    await page.getByText('Gift ideas', { exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Gift ideas' })).toBeVisible();
+    expect(external).toEqual([]);
+    expect(await page.evaluate(() => document.fonts.check('16px "Archivo Black"'))).toBe(true);
+  });
+}
+test('explores a shared credit and navigates to another edition', async ({ page }) => {
+  const example = data.entries.find(
+    (b) => b.authorCredit && data.entries.some((x) => x.authorCredit === b.authorCredit && x.id !== b.id),
+  )!;
+  await page.goto('./');
+  await page.getByRole('searchbox').fill(example.authorCredit!);
+  await page.locator('.entry').first().click();
+  const before = await page.locator('#book').textContent();
+  await page.locator('.related').first().click();
+  await expect(page.locator('#book')).not.toHaveText(before!);
+});

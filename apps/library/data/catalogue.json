@@ -1,0 +1,3263 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "book-0001",
+      "title": "Pequeño Diccionario Visual De Términos Arquitectónicos",
+      "authorCredit": "Lorenzo de la Plaza Escudero, Adoración Morales Gómez, José María Martínez Murillo",
+      "isbn": "9788437631257",
+      "publisher": "Catedra Ediciones",
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0002",
+      "title": "Trabajo Sucio",
+      "authorCredit": null,
+      "isbn": "9788494414107",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0003",
+      "title": "Soñó Con La Chica Que Robaba Un Caballo",
+      "authorCredit": "Sabina Urraca",
+      "isbn": "9788483812631",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0004",
+      "title": "La Uruguaya",
+      "authorCredit": "Pedro Mairal",
+      "isbn": "9788416213993",
+      "publisher": null,
+      "publicationYear": 2018,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0005",
+      "title": "Montevideo",
+      "authorCredit": "Enrique Vila-Matas",
+      "isbn": "9788432241086",
+      "publisher": null,
+      "publicationYear": 2022,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0006",
+      "title": "Ordesa",
+      "authorCredit": "Manuel Vilas",
+      "isbn": "9788466350402",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0007",
+      "title": "El Camino De Los Ingleses",
+      "authorCredit": "Antonio Soler",
+      "isbn": "9788423338948",
+      "publisher": null,
+      "publicationYear": 2007,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0008",
+      "title": "Aforismos",
+      "authorCredit": "Fernando Pessoa",
+      "isbn": "9788484725077",
+      "publisher": null,
+      "publicationYear": 2014,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0009",
+      "title": "Daydream and Drunkenness of a Young Lady",
+      "authorCredit": "Clarice Lispector",
+      "isbn": "9780241337608",
+      "publisher": "Penguin Classics",
+      "publicationYear": 2018,
+      "language": "English"
+    },
+    {
+      "id": "book-0010",
+      "title": "The Skeleton's Holiday",
+      "authorCredit": "Leonora Carrington",
+      "isbn": "9780241339169",
+      "publisher": "Penguin Classics",
+      "publicationYear": 2018,
+      "language": "English"
+    },
+    {
+      "id": "book-0011",
+      "title": "Caballos Lentos",
+      "authorCredit": "Mick Herron",
+      "isbn": "9788416237289",
+      "publisher": "Salamandra",
+      "publicationYear": 2018,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0012",
+      "title": "Los Papeles De Tony Veitch",
+      "authorCredit": "William McIlvanney",
+      "isbn": "9788418107474",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0013",
+      "title": "Las Madres No",
+      "authorCredit": "Katixa Agirre",
+      "isbn": "9788494909559",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0014",
+      "title": "Violación Nueva York",
+      "authorCredit": "Jana Leo",
+      "isbn": "9788415070917",
+      "publisher": "Malpaso Editorial",
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0015",
+      "title": "Gramatica Inglesa Para dummies.granica.",
+      "authorCredit": "Geraldine Woods",
+      "isbn": "9788432920677",
+      "publisher": null,
+      "publicationYear": 2010,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0016",
+      "title": "Inglés Para Dummies",
+      "authorCredit": "Gail Brenner",
+      "isbn": "9788432920660",
+      "publisher": null,
+      "publicationYear": 2010,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0017",
+      "title": "Ultima Ronda",
+      "authorCredit": null,
+      "isbn": "9788416035694",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0018",
+      "title": "Fauna Y Flora De Las Costas",
+      "authorCredit": "Rosina Fechter, Jürke Grau, Josef Reichholf, Gustav Ewald",
+      "isbn": "9788480760003",
+      "publisher": null,
+      "publicationYear": 1993,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0019",
+      "title": "Meditaciones",
+      "authorCredit": "Marcus Aurelius",
+      "isbn": "9788424938963",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0020",
+      "title": "El Salón De Ámbar",
+      "authorCredit": "Matilde Asensi",
+      "isbn": "9788497593199",
+      "publisher": null,
+      "publicationYear": 2005,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0021",
+      "title": "La Carta Esférica",
+      "authorCredit": "Arturo Pérez-Reverte",
+      "isbn": "9788420441702",
+      "publisher": null,
+      "publicationYear": 2000,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0022",
+      "title": "Exito Y Muerte",
+      "authorCredit": "Ana E. Tobaruela",
+      "isbn": "9788495579140",
+      "publisher": null,
+      "publicationYear": 2000,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0023",
+      "title": "Vida Líquida",
+      "authorCredit": "Zygmunt Bauman",
+      "isbn": "9788408040958",
+      "publisher": null,
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0024",
+      "title": "El Dedo Negro De Dios",
+      "authorCredit": "Miguel Pastor Arriazu",
+      "isbn": "9788460756903",
+      "publisher": null,
+      "publicationYear": 2002,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0025",
+      "title": "Las Puertas De Anubis",
+      "authorCredit": null,
+      "isbn": "9788416035359",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0026",
+      "title": "El Selfie Del Mundo",
+      "authorCredit": "Marco D'Eramo",
+      "isbn": "9788433964632",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0027",
+      "title": "La Producción Del Espacio",
+      "authorCredit": "Henri Lefebvre, Ion Martínez Lorea",
+      "isbn": "9788494169052",
+      "publisher": null,
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0028",
+      "title": "Intento De Escapada",
+      "authorCredit": "Miguel Angel Hernandez",
+      "isbn": "9788433960696",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0029",
+      "title": "Cazador De Mentes",
+      "authorCredit": null,
+      "isbn": "9788417067595",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0030",
+      "title": "Chico De Ojos Azules",
+      "authorCredit": "Joanne Harris, Josep Escarré",
+      "isbn": "9788408005599",
+      "publisher": null,
+      "publicationYear": 2012,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0031",
+      "title": "Las brujas/the Witches",
+      "authorCredit": "Roald Dahl",
+      "isbn": "9788420448640",
+      "publisher": "Alfaguara Infantil",
+      "publicationYear": 2002,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0032",
+      "title": "La Guerra Civil",
+      "authorCredit": "Julián Marías",
+      "isbn": "9788415174387",
+      "publisher": null,
+      "publicationYear": 2012,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0033",
+      "title": "Bajarse Al Moro",
+      "authorCredit": "José Luis Alonso de Santos, Fermín Tamayo, Eugenia Popeanga",
+      "isbn": "9788437607719",
+      "publisher": "Catedra",
+      "publicationYear": 1988,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0034",
+      "title": "¿Por Qué Estás Aquí?",
+      "authorCredit": "John P. Strelecky",
+      "isbn": "9788478718023",
+      "publisher": null,
+      "publicationYear": 2006,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0035",
+      "title": "Sagrada Biblia",
+      "authorCredit": "Eloíno Nácar Fuster, Alberto Colunga Cueto",
+      "isbn": "9788479140502",
+      "publisher": null,
+      "publicationYear": 1991,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0036",
+      "title": "Walden",
+      "authorCredit": "Henry David Thoreau",
+      "isbn": "9788415217459",
+      "publisher": null,
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0037",
+      "title": "A Moveable Feast",
+      "authorCredit": "Ernest Hemingway",
+      "isbn": "9780099557029",
+      "publisher": "Random House",
+      "publicationYear": 2011,
+      "language": "English"
+    },
+    {
+      "id": "book-0038",
+      "title": "La Forja",
+      "authorCredit": "Margaret Weis, Tracy Hickman",
+      "isbn": "9788448030377",
+      "publisher": null,
+      "publicationYear": 1995,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0039",
+      "title": "Grandes Polvos De La Historia",
+      "authorCredit": "José Ignacio de Arana",
+      "isbn": "9788467036732",
+      "publisher": null,
+      "publicationYear": 2011,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0040",
+      "title": "Muerte De La Luz",
+      "authorCredit": "George R. R. Martin",
+      "isbn": "9788416035809",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0041",
+      "title": "Dune",
+      "authorCredit": "Frank Herbert",
+      "isbn": "9780441172719",
+      "publisher": "Penguin",
+      "publicationYear": 1990,
+      "language": "English"
+    },
+    {
+      "id": "book-0042",
+      "title": "El Exilio Español (1936-1978)",
+      "authorCredit": "Julio Martín Casas, Pedro Carvajal Urquijo",
+      "isbn": "9788422699682",
+      "publisher": null,
+      "publicationYear": 2003,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0043",
+      "title": "El Juego De Ender",
+      "authorCredit": "Orson Scott Card",
+      "isbn": "9788496581579",
+      "publisher": "ZETA BOLSILLO",
+      "publicationYear": 2006,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0044",
+      "title": "Territorio Comanche",
+      "authorCredit": "Arturo Pérez-Reverte",
+      "isbn": "9788478950256",
+      "publisher": null,
+      "publicationYear": 1994,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0045",
+      "title": "1984.0",
+      "authorCredit": "George Orwell, Fernando Galván, Francisco Alonso",
+      "isbn": "9788467024777",
+      "publisher": null,
+      "publicationYear": 2007,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0046",
+      "title": "Matando Dinosaurios Con Tirachinas",
+      "authorCredit": "Pedro Maestre",
+      "isbn": "9788423326563",
+      "publisher": null,
+      "publicationYear": 1996,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0047",
+      "title": "El Misterio De Los Hijos De Lúa",
+      "authorCredit": "Fina Casalderrey",
+      "isbn": "9788434852693",
+      "publisher": null,
+      "publicationYear": 1997,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0048",
+      "title": "Intemperie",
+      "authorCredit": "Jesús Carrasco",
+      "isbn": "9788432214721",
+      "publisher": "Grupo Planeta (GBS)",
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0049",
+      "title": "Entre El Pasado Y El Futuro",
+      "authorCredit": "Hannah Arendt",
+      "isbn": "9788483070017",
+      "publisher": "Ediciones Península",
+      "publicationYear": 1996,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0050",
+      "title": "Cultura Femenina, Y Otros Ensayos",
+      "authorCredit": "Honoré de Balzac",
+      "isbn": "9788489846135",
+      "publisher": null,
+      "publicationYear": 1998,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0051",
+      "title": "La Condición Humana",
+      "authorCredit": "Hannah Arendt",
+      "isbn": "9788475098555",
+      "publisher": "Paidos Iberica Ediciones S A",
+      "publicationYear": 1993,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0052",
+      "title": "Doce años De Esclavitud",
+      "authorCredit": "Solomon Northup",
+      "isbn": "9788490329320",
+      "publisher": "www.bnpublishing.com",
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0053",
+      "title": "La Familia De Pascual Duarte",
+      "authorCredit": "Camilo José Cela",
+      "isbn": "9788423334797",
+      "publisher": null,
+      "publicationYear": 2003,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0054",
+      "title": "La Fiesta Del Chivo",
+      "authorCredit": "Mario Vargas Llosa",
+      "isbn": "9788420441696",
+      "publisher": "Santillana USA Publishing Company",
+      "publicationYear": 2000,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0055",
+      "title": "La Voz Dormida",
+      "authorCredit": "Dulce Chacón",
+      "isbn": "9788422699057",
+      "publisher": null,
+      "publicationYear": 2003,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0056",
+      "title": "The Magician",
+      "authorCredit": "Colm Tóibín",
+      "isbn": "9780241970584",
+      "publisher": "Penguin Books Limited",
+      "publicationYear": 2022,
+      "language": "English"
+    },
+    {
+      "id": "book-0057",
+      "title": "Metropolis",
+      "authorCredit": "Ben Wilson",
+      "isbn": "9781784707521",
+      "publisher": "Arrow",
+      "publicationYear": 2021,
+      "language": "English"
+    },
+    {
+      "id": "book-0058",
+      "title": "El Arte De Amar",
+      "authorCredit": "Erich Fromm",
+      "isbn": "9788449308529",
+      "publisher": null,
+      "publicationYear": 2000,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0059",
+      "title": "Delirio Y Destino",
+      "authorCredit": "María Zambrano",
+      "isbn": "9788439714767",
+      "publisher": null,
+      "publicationYear": 1989,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0060",
+      "title": "El Arte De La Guerra",
+      "authorCredit": "Sunzi",
+      "isbn": "9788420691206",
+      "publisher": "Alianza Editorial Sa",
+      "publicationYear": 2014,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0061",
+      "title": "Tao Te Ching",
+      "authorCredit": "She Lao",
+      "isbn": "9788491048008",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0062",
+      "title": "I Ching O Libro De Los Cambios",
+      "authorCredit": null,
+      "isbn": "9788491047032",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0063",
+      "title": "El Hombre Sin Miedo",
+      "authorCredit": "Frank Miller",
+      "isbn": "9788413346045",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0064",
+      "title": "Ultimate Iron Man",
+      "authorCredit": "Orson Scott Card",
+      "isbn": "9788498853971",
+      "publisher": null,
+      "publicationYear": 2010,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0065",
+      "title": "Origen",
+      "authorCredit": "Jason Aaron",
+      "isbn": "9788413345390",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0066",
+      "title": "En Las montañas De La Locura Y Otros Relatos",
+      "authorCredit": "H. P. Lovecraft",
+      "isbn": "9788420636405",
+      "publisher": null,
+      "publicationYear": 1998,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0067",
+      "title": "Las Manos Tan Pequeñas",
+      "authorCredit": "Marina Sanmartín",
+      "isbn": "9788491397502",
+      "publisher": "HarperCollins",
+      "publicationYear": 2023,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0068",
+      "title": "The Three-Body Problem",
+      "authorCredit": "Cixin Liu",
+      "isbn": "9781784971571",
+      "publisher": "Head of Zeus",
+      "publicationYear": 2015,
+      "language": "English"
+    },
+    {
+      "id": "book-0069",
+      "title": "Tintin en El País Del Oro Negro",
+      "authorCredit": "Hergé",
+      "isbn": "9788426102782",
+      "publisher": null,
+      "publicationYear": 1998,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0070",
+      "title": "Editing in Arcmap",
+      "authorCredit": "Jeff Shaner, Jennifer Wrightsell, Environmental Systems Research Institute (Redlands, Calif.)",
+      "isbn": "9781879102972",
+      "publisher": "Esri Press",
+      "publicationYear": 2000,
+      "language": "English"
+    },
+    {
+      "id": "book-0071",
+      "title": "The Esri Guide to Gis Analysis: Geographic Patterns & Relationships",
+      "authorCredit": "Andy Mitchell, Environmental Systems Research Institute (Redlands, Calif.)",
+      "isbn": "9781879102064",
+      "publisher": "ESRI, Inc.",
+      "publicationYear": 1999,
+      "language": "English"
+    },
+    {
+      "id": "book-0072",
+      "title": "Modeling Our World",
+      "authorCredit": "Michael Zeiler",
+      "isbn": "9781879102620",
+      "publisher": "ESRI, Inc.",
+      "publicationYear": 1999,
+      "language": "English"
+    },
+    {
+      "id": "book-0073",
+      "title": "Loba Negra",
+      "authorCredit": "Juan Gomez-Jurado",
+      "isbn": "9788466666497",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0074",
+      "title": "Sidi",
+      "authorCredit": "Arturo Perez-Reverte",
+      "isbn": "9788420435473",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0075",
+      "title": "La Conquista De América Contada Para Escépticos",
+      "authorCredit": "Juan Eslava Galán",
+      "isbn": "9788408209317",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0076",
+      "title": "El Libro De Las Estratagemas",
+      "authorCredit": "ʿAlī ibn Abī Bakr Al- Harawī",
+      "isbn": "9788413640440",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0077",
+      "title": "Abd-El-Krim Y Los Prisioneros",
+      "authorCredit": null,
+      "isbn": "9788494788048",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0078",
+      "title": "Annual",
+      "authorCredit": "Eduardo Ortega y Gasset",
+      "isbn": "9788496964310",
+      "publisher": null,
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0079",
+      "title": "El Prisionero De Zenda",
+      "authorCredit": "Anthony Hope",
+      "isbn": "9788412031034",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0080",
+      "title": "El Diamante De Moonfleet",
+      "authorCredit": "John Meade Falkner",
+      "isbn": "9788417416294",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0081",
+      "title": "El Nombre De Los Nuestros",
+      "authorCredit": "Lorenzo Silva",
+      "isbn": "9788423343317",
+      "publisher": null,
+      "publicationYear": 2011,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0082",
+      "title": "Las Siete Muertes De Evelyn Hardcastle",
+      "authorCredit": "Stuart Turton",
+      "isbn": "9788417743154",
+      "publisher": "Atico",
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0083",
+      "title": "The Paper Menagerie",
+      "authorCredit": "Ken Liu",
+      "isbn": "9781784975692",
+      "publisher": "Head of Zeus",
+      "publicationYear": 2016,
+      "language": "English"
+    },
+    {
+      "id": "book-0084",
+      "title": "Los Mitos De Cthulhu",
+      "authorCredit": "H. P. Lovecraft",
+      "isbn": "9788420643342",
+      "publisher": "Alianza Editorial Sa",
+      "publicationYear": 2011,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0085",
+      "title": "El Lobo Estepario",
+      "authorCredit": "Hermann Hesse",
+      "isbn": "9788420674292",
+      "publisher": null,
+      "publicationYear": 2011,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0086",
+      "title": "La Dictadura De Primo De Rivera en Elche (1923-1930)",
+      "authorCredit": "Jesús Antonio Rueda Cuenca",
+      "isbn": "9788491757177",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0087",
+      "title": "Inside Moebius Vol. 1",
+      "authorCredit": "Moebius",
+      "isbn": "9788498476965",
+      "publisher": null,
+      "publicationYear": 2009,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0088",
+      "title": "La Ocupación",
+      "authorCredit": null,
+      "isbn": "9788419047335",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0089",
+      "title": "Mira Las Luces, Amor Mío",
+      "authorCredit": "Annie Ernaux",
+      "isbn": "9788412175370",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0090",
+      "title": "Bartleby Y Compañia / Bartleby and Company",
+      "authorCredit": "Enrique Vila-Matas",
+      "isbn": "9788466329859",
+      "publisher": "National Geographic Books",
+      "publicationYear": 2016,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0091",
+      "title": "Spa-Viaje a La Aldea Del Crime",
+      "authorCredit": "Ramón J. Sender",
+      "isbn": "9788416213634",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0092",
+      "title": "El Penúltimo Negroni",
+      "authorCredit": "David Gistau",
+      "isbn": "9788418056444",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0093",
+      "title": "El Otro Manuel",
+      "authorCredit": null,
+      "isbn": "9788408182696",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0094",
+      "title": "Too Late",
+      "authorCredit": "Mario Aznar",
+      "isbn": "9788412530919",
+      "publisher": null,
+      "publicationYear": 2022,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0095",
+      "title": "Exhalación",
+      "authorCredit": "Ted Chiang",
+      "isbn": "9788417517793",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0096",
+      "title": "Cartas De Papá Noel",
+      "authorCredit": "J. R. R. Tolkien",
+      "isbn": "9788445006733",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0097",
+      "title": "El Lobito Bueno",
+      "authorCredit": "José Agustín Goytisolo",
+      "isbn": "9788423626427",
+      "publisher": null,
+      "publicationYear": 1998,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0098",
+      "title": "El Sol Que No tenía Memoria",
+      "authorCredit": "Enric Larreula",
+      "isbn": "9788430729210",
+      "publisher": null,
+      "publicationYear": 1988,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0099",
+      "title": "Claus Y Lucas",
+      "authorCredit": "Agota Kristof",
+      "isbn": "9788417007744",
+      "publisher": "Libros del Asteroide S.L.U.",
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0100",
+      "title": "Postmodern Cities and Spaces",
+      "authorCredit": "Sophie Watson, Katherine Gibson",
+      "isbn": "9780631194040",
+      "publisher": "Wiley-Blackwell",
+      "publicationYear": 1995,
+      "language": "English"
+    },
+    {
+      "id": "book-0101",
+      "title": "La españa De Las Piscinas",
+      "authorCredit": "Jorge Dioni López",
+      "isbn": "9788417623951",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0102",
+      "title": "Muerte Y Vida De Las Grandes Ciudades",
+      "authorCredit": "Jane Jacobs",
+      "isbn": "9788493898502",
+      "publisher": "Capitán Swing Libros",
+      "publicationYear": 2011,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0103",
+      "title": "The Hobbit (Collins Modern Classics)",
+      "authorCredit": "J.R.R. Tolkien",
+      "isbn": "9780006754022",
+      "publisher": "Collins",
+      "publicationYear": 1998,
+      "language": null
+    },
+    {
+      "id": "book-0104",
+      "title": "El Hobbit",
+      "authorCredit": null,
+      "isbn": "9788445071410",
+      "publisher": "Minotauro",
+      "publicationYear": 1991,
+      "language": null
+    },
+    {
+      "id": "book-0105",
+      "title": "The Lord of the Rings",
+      "authorCredit": "John Ronald Reuel Tolkien",
+      "isbn": "9780048232298",
+      "publisher": null,
+      "publicationYear": 1983,
+      "language": "English"
+    },
+    {
+      "id": "book-0106",
+      "title": "El Asesinato De Roger Ackroyd",
+      "authorCredit": null,
+      "isbn": "9788467052978",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0107",
+      "title": "Los Conspiradores",
+      "authorCredit": "Jorge Ibargüengoitia",
+      "isbn": "9788415740797",
+      "publisher": null,
+      "publicationYear": 2022,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0108",
+      "title": "Ciudades Rebeldes",
+      "authorCredit": "David Harvey",
+      "isbn": "9788446037996",
+      "publisher": "Ediciones Akal, S.A.",
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0109",
+      "title": "Yo Y Tú, Objetos De Lujo",
+      "authorCredit": "Vicente Verdu Macia, Vicente Verdú",
+      "isbn": "9788483066416",
+      "publisher": "Debate Editorial",
+      "publicationYear": 2005,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0110",
+      "title": "Una Convivència Truncada",
+      "authorCredit": "Joaquim Serrano i Jaén",
+      "isbn": "9788416260652",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Catalan"
+    },
+    {
+      "id": "book-0111",
+      "title": "Contra Vosotros",
+      "authorCredit": "Mercedes Soriano",
+      "isbn": "9788412320510",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0112",
+      "title": "Vigilar Y Castigar",
+      "authorCredit": "Michel Foucault",
+      "isbn": "9786070301155",
+      "publisher": null,
+      "publicationYear": 2009,
+      "language": "English"
+    },
+    {
+      "id": "book-0113",
+      "title": "Energía Y Civilización",
+      "authorCredit": "Vaclav Smil",
+      "isbn": "9788418741258",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0114",
+      "title": "El Lugar",
+      "authorCredit": "Annie Ernaux",
+      "isbn": "9788490668016",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0115",
+      "title": "La Vergüenza",
+      "authorCredit": "Annie Ernaux",
+      "isbn": "9788490667828",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0116",
+      "title": "El Fútbol a Sol Y Sombra",
+      "authorCredit": null,
+      "isbn": "9788432317729",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0117",
+      "title": "La Sociedad Paliativa",
+      "authorCredit": "Byung-Chul Han",
+      "isbn": "9788425446313",
+      "publisher": "Herder & Herder",
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0118",
+      "title": "Contribución Al Problema De La Vivienda Precedido De Las Grandes Ciudades",
+      "authorCredit": "Friedrich Engels",
+      "isbn": "9788494843471",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0119",
+      "title": "Que No Te Quiten La Corona",
+      "authorCredit": "Yannick Haenel",
+      "isbn": "9788418370557",
+      "publisher": null,
+      "publicationYear": 2021,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0120",
+      "title": "El Mito De Sísifo",
+      "authorCredit": "Albert Camus",
+      "isbn": "9788420609270",
+      "publisher": "Alianza Editorial Sa",
+      "publicationYear": 2012,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0121",
+      "title": "Psicopolitica",
+      "authorCredit": "Byung-Chul Han",
+      "isbn": "9788425447617",
+      "publisher": "Herder & Herder",
+      "publicationYear": 2022,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0122",
+      "title": "Into the Woods",
+      "authorCredit": "John Yorke",
+      "isbn": "9780141978109",
+      "publisher": null,
+      "publicationYear": 2014,
+      "language": "English"
+    },
+    {
+      "id": "book-0123",
+      "title": "Una Historia De La Guerra Civil Que No Va a Gustar a Nadie",
+      "authorCredit": "Juan Eslava Galán",
+      "isbn": "9788408114635",
+      "publisher": "Booket",
+      "publicationYear": 2013,
+      "language": null
+    },
+    {
+      "id": "book-0124",
+      "title": "Sedal Para Espías",
+      "authorCredit": "Len Deighton",
+      "isbn": "9788408015154",
+      "publisher": null,
+      "publicationYear": 1995,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0125",
+      "title": "Antología Poética",
+      "authorCredit": "Miguel Hernández",
+      "isbn": "9788497403818",
+      "publisher": null,
+      "publicationYear": 2010,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0126",
+      "title": "Grandes Relatos Medievales",
+      "authorCredit": "AA. VV.",
+      "isbn": "9788467028430",
+      "publisher": "Austral",
+      "publicationYear": 2013,
+      "language": null
+    },
+    {
+      "id": "book-0127",
+      "title": "The Midnight Library",
+      "authorCredit": "Matt Haig",
+      "isbn": "9781786892737",
+      "publisher": "Canongate Books",
+      "publicationYear": 2021,
+      "language": "English"
+    },
+    {
+      "id": "book-0128",
+      "title": "The Corner",
+      "authorCredit": "David Simon, Edward Burns",
+      "isbn": "9781847673176",
+      "publisher": "Canongate Books",
+      "publicationYear": 2009,
+      "language": "English"
+    },
+    {
+      "id": "book-0129",
+      "title": "All Involved",
+      "authorCredit": "Ryan Gattis",
+      "isbn": "9781447283171",
+      "publisher": "Pan Macmillan",
+      "publicationYear": 2016,
+      "language": "English"
+    },
+    {
+      "id": "book-0130",
+      "title": "Knock",
+      "authorCredit": "W. A. Harbinson, Colin Wilson, Adam Webb Inkdigital",
+      "isbn": "9781448657230",
+      "publisher": "CreateSpace",
+      "publicationYear": 2009,
+      "language": "English"
+    },
+    {
+      "id": "book-0131",
+      "title": "Journey to the Centre of the Earth",
+      "authorCredit": "Jules Verne",
+      "isbn": "9780140621396",
+      "publisher": "Penguin Books, Limited (UK)",
+      "publicationYear": 1994,
+      "language": "English"
+    },
+    {
+      "id": "book-0132",
+      "title": "Penguin Classics Homage to Catalonia",
+      "authorCredit": "George Orwell",
+      "isbn": "9780141393025",
+      "publisher": "National Geographic Books",
+      "publicationYear": 2013,
+      "language": "English"
+    },
+    {
+      "id": "book-0133",
+      "title": "Escape Book",
+      "authorCredit": null,
+      "isbn": "9788416890088",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0134",
+      "title": "Pasatiempos Modernos",
+      "authorCredit": null,
+      "isbn": "9788425233340",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0135",
+      "title": "Barraca Y Tangana",
+      "authorCredit": null,
+      "isbn": "9788416001941",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0136",
+      "title": "Trajecte Final",
+      "authorCredit": "Manuel de Pedrolo",
+      "isbn": "9788429749199",
+      "publisher": null,
+      "publicationYear": 2001,
+      "language": "Catalan"
+    },
+    {
+      "id": "book-0137",
+      "title": "Temps Al Temps",
+      "authorCredit": "Antoni Munné-Jordà",
+      "isbn": "9788474104912",
+      "publisher": null,
+      "publicationYear": 1990,
+      "language": "Catalan"
+    },
+    {
+      "id": "book-0138",
+      "title": "Spiderman. Manual De Entrenamiento Para Superhéroes",
+      "authorCredit": "Seth Grahame-Smith",
+      "isbn": "9788408075066",
+      "publisher": null,
+      "publicationYear": 2007,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0139",
+      "title": "Inés Y La Alegría",
+      "authorCredit": "Almudena Grandes",
+      "isbn": "9788483836019",
+      "publisher": "Tusquets Editores",
+      "publicationYear": 2012,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0140",
+      "title": "Ender El Xenocida",
+      "authorCredit": "Orson Scott Card",
+      "isbn": "9788498723113",
+      "publisher": "ZETA BOLSILLO",
+      "publicationYear": 2010,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0141",
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "authorCredit": "Douglas Adams",
+      "isbn": "9780330492041",
+      "publisher": "Pan MacMillan",
+      "publicationYear": 2002,
+      "language": "English"
+    },
+    {
+      "id": "book-0142",
+      "title": "Trilogía De La Fundación / the Foundation Trilogy",
+      "authorCredit": "Isaac Asimov",
+      "isbn": "9788499083209",
+      "publisher": "National Geographic Books",
+      "publicationYear": 2022,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0143",
+      "title": "El Jardín De Los Sospechosos",
+      "authorCredit": "Marina Sanmartín",
+      "isbn": "9788416223961",
+      "publisher": null,
+      "publicationYear": 2018,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0144",
+      "title": "El espía Que Surgió Del Frío",
+      "authorCredit": "John Le Carré",
+      "isbn": "9788490327791",
+      "publisher": null,
+      "publicationYear": 2014,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0145",
+      "title": "Estudio en Escarlata",
+      "authorCredit": "Arthur Conan - Sir Doyle",
+      "isbn": "9788491053507",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0146",
+      "title": "El Príncipe",
+      "authorCredit": "Niccolò Machiavelli",
+      "isbn": "9788420664231",
+      "publisher": "Alianza Editorial Sa",
+      "publicationYear": 2010,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0147",
+      "title": "Mientras Escribo",
+      "authorCredit": "Stephen King",
+      "isbn": "9788497597326",
+      "publisher": "DEBOLSILLO",
+      "publicationYear": 2003,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0148",
+      "title": "Fear and Trembling",
+      "authorCredit": "Amélie Nothomb",
+      "isbn": "9780571220489",
+      "publisher": null,
+      "publicationYear": 2004,
+      "language": "English"
+    },
+    {
+      "id": "book-0149",
+      "title": "El Resurgir De La Fuerza",
+      "authorCredit": "Dave Wolverton",
+      "isbn": "9788495070012",
+      "publisher": null,
+      "publicationYear": 2001,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0150",
+      "title": "Los Templarios",
+      "authorCredit": null,
+      "isbn": "9788491044192",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0151",
+      "title": "Pocket Atlas of Remote Islands",
+      "authorCredit": "Judith Schalansky",
+      "isbn": "9780143126676",
+      "publisher": "Penguin",
+      "publicationYear": 2014,
+      "language": "English"
+    },
+    {
+      "id": "book-0152",
+      "title": "El Silmarillion",
+      "authorCredit": "J. R. R. Tolkien",
+      "isbn": "9788445077535",
+      "publisher": null,
+      "publicationYear": 2009,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0153",
+      "title": "Narconomics",
+      "authorCredit": null,
+      "isbn": "9788499928340",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0154",
+      "title": "Napoleón",
+      "authorCredit": "Emil Ludwig",
+      "isbn": "9788426110329",
+      "publisher": null,
+      "publicationYear": 2001,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0155",
+      "title": "Z Benito Cereno",
+      "authorCredit": "Herman Melville",
+      "isbn": "9788426134707",
+      "publisher": null,
+      "publicationYear": 2005,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0156",
+      "title": "Bartleby, El Escribiente",
+      "authorCredit": "Herman Melville",
+      "isbn": "9788491053859",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0157",
+      "title": "El Corazón De Las Tinieblas",
+      "authorCredit": "Joseph Conrad",
+      "isbn": "9788497596466",
+      "publisher": "DEBOLSILLO",
+      "publicationYear": 2003,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0158",
+      "title": "La Metamorfosis",
+      "authorCredit": "Franz Kafka",
+      "isbn": "9788420633510",
+      "publisher": "Alianza Editorial Sa",
+      "publicationYear": 1998,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0159",
+      "title": "El Dr. Jekyll Y Mr. Hyde",
+      "authorCredit": "Robert Louis Stevenson",
+      "isbn": "9788420634449",
+      "publisher": "Alianza Editorial Sa",
+      "publicationYear": 1999,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0160",
+      "title": "De Ratones Y Hombres",
+      "authorCredit": "John Steinbeck",
+      "isbn": "9788435018630",
+      "publisher": null,
+      "publicationYear": 2009,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0161",
+      "title": "Pedro Páramo",
+      "authorCredit": "Juan Rulfo",
+      "isbn": "9788489669529",
+      "publisher": null,
+      "publicationYear": 2002,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0162",
+      "title": "Suave Es La Noche",
+      "authorCredit": "F. Scott Fitzgerald",
+      "isbn": "9788489669239",
+      "publisher": null,
+      "publicationYear": 2002,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0163",
+      "title": "Moby Dick",
+      "authorCredit": "Herman Melville",
+      "isbn": "9788420662688",
+      "publisher": "Alianza Editorial Sa",
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0164",
+      "title": "Los Mares Del Sur",
+      "authorCredit": "Manuel Vázquez Montalbán",
+      "isbn": "9788408165859",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0165",
+      "title": "Los Mares Del Sur",
+      "authorCredit": "Manuel Vázquez Montalbán",
+      "isbn": "9788408069966",
+      "publisher": null,
+      "publicationYear": 2006,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0166",
+      "title": "Arsenio Lupin, Caballero Ladrón",
+      "authorCredit": "Maurice Leblanc, Lorenzo Garza",
+      "isbn": "9788492005550",
+      "publisher": null,
+      "publicationYear": 2004,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0167",
+      "title": "El Talento De Mr. Ripley",
+      "authorCredit": "Patricia Highsmith",
+      "isbn": "9788496246621",
+      "publisher": null,
+      "publicationYear": 2004,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0168",
+      "title": "Cosecha Roja",
+      "authorCredit": "Dashiell Hammett, Fernando Calleja",
+      "isbn": "9788496246690",
+      "publisher": null,
+      "publicationYear": 2004,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0169",
+      "title": "La Llave De Cristal",
+      "authorCredit": "Dashiell Hammett",
+      "isbn": "9788496390041",
+      "publisher": null,
+      "publicationYear": 2004,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0170",
+      "title": "Lord of the Flies",
+      "authorCredit": "William Golding",
+      "isbn": "9780571273577",
+      "publisher": "Faber & Faber Limited",
+      "publicationYear": 2011,
+      "language": "English"
+    },
+    {
+      "id": "book-0171",
+      "title": "The Big Sleep",
+      "authorCredit": "Raymond Chandler",
+      "isbn": "9780140108927",
+      "publisher": "Penguin UK",
+      "publicationYear": 1948,
+      "language": "English"
+    },
+    {
+      "id": "book-0172",
+      "title": "Farewell, My Lovely",
+      "authorCredit": null,
+      "isbn": "9780241960967",
+      "publisher": null,
+      "publicationYear": 2000,
+      "language": null
+    },
+    {
+      "id": "book-0173",
+      "title": "Ham on Rye",
+      "authorCredit": "Charles Bukowski",
+      "isbn": "9781841951638",
+      "publisher": "Canongate Books",
+      "publicationYear": 2001,
+      "language": "English"
+    },
+    {
+      "id": "book-0174",
+      "title": "Héroes",
+      "authorCredit": "Ray Loriga",
+      "isbn": "9788466321259",
+      "publisher": null,
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0175",
+      "title": "La Voz De Los Muertos",
+      "authorCredit": "Orson Scott Card",
+      "isbn": "9788498722789",
+      "publisher": "ZETA BOLSILLO",
+      "publicationYear": 2009,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0176",
+      "title": "Guia Gramatical per a L'ús De La Llengua",
+      "authorCredit": "Ricard Calatayud, Francesc Ruiz, Rosa Sanz",
+      "isbn": "9788480250337",
+      "publisher": null,
+      "publicationYear": 1998,
+      "language": "Catalan"
+    },
+    {
+      "id": "book-0177",
+      "title": "La Escritura Árabe Es Fácil",
+      "authorCredit": "Nicolás Weber",
+      "isbn": "9788489902749",
+      "publisher": null,
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0178",
+      "title": "Notes on Shakespeare's \"Winter's Tale\".",
+      "authorCredit": "Alexander Norman Jeffares",
+      "isbn": "9780582023239",
+      "publisher": null,
+      "publicationYear": 1988,
+      "language": "English"
+    },
+    {
+      "id": "book-0179",
+      "title": "Psicología Del Color",
+      "authorCredit": "Eva Heller",
+      "isbn": "9788425219771",
+      "publisher": null,
+      "publicationYear": 2004,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0180",
+      "title": "Getting Things Done",
+      "authorCredit": "David Allen",
+      "isbn": "9780349408941",
+      "publisher": "Piatkus Books",
+      "publicationYear": 2015,
+      "language": "English"
+    },
+    {
+      "id": "book-0181",
+      "title": "Finis Mundi",
+      "authorCredit": "Laura Gallego García",
+      "isbn": "9788434870116",
+      "publisher": "Ediciones Sm",
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0182",
+      "title": "Narraciones De Sherlock Holmes",
+      "authorCredit": "Sir Arthur Conan Doyle",
+      "isbn": "9788476520550",
+      "publisher": null,
+      "publicationYear": 1989,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0183",
+      "title": "El Signo De Los Cuatro",
+      "authorCredit": "Arthur Conan Doyle, Alfonso Espinet",
+      "isbn": "9788476520529",
+      "publisher": null,
+      "publicationYear": 1990,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0184",
+      "title": "Guía De Supervivencia Zombie",
+      "authorCredit": "Max Brooks",
+      "isbn": "9788496756625",
+      "publisher": null,
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0185",
+      "title": "Star Wars. filosofía Rebelde Para Una Saga De Culto",
+      "authorCredit": null,
+      "isbn": "9788416544035",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0186",
+      "title": "El Principito",
+      "authorCredit": "Antoine De Saint-Exupery",
+      "isbn": "9789707780385",
+      "publisher": null,
+      "publicationYear": 2012,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0187",
+      "title": "Bradshaw’s Continental Railway Guide (Full Edition)",
+      "authorCredit": null,
+      "isbn": "9781908402479",
+      "publisher": "Old House Books",
+      "publicationYear": 2012,
+      "language": "English"
+    },
+    {
+      "id": "book-0188",
+      "title": "El Asesino Hipocondríaco",
+      "authorCredit": "Juan Jacinto Muñoz Rengel",
+      "isbn": "9788490321249",
+      "publisher": null,
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0189",
+      "title": "El Tiempo Es El Que Es (El Ministerio Del Tiempo)",
+      "authorCredit": "Anaïs Schaaff, Javier Pascual",
+      "isbn": "9788466339575",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0190",
+      "title": "El Salón De Ámbar",
+      "authorCredit": "Matilde Asensi",
+      "isbn": "9788408143703",
+      "publisher": null,
+      "publicationYear": 2015,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0191",
+      "title": "Matemagia: Los Mejores Trucos Para Entender Los Números",
+      "authorCredit": null,
+      "isbn": "9788434422643",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0192",
+      "title": "Alma Mater",
+      "authorCredit": "Ana Muela Pareja",
+      "isbn": "9788491890416",
+      "publisher": null,
+      "publicationYear": 2018,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0193",
+      "title": "Nuestra Propia Sangre",
+      "authorCredit": "Mariano Sánchez Soler",
+      "isbn": "9788492403325",
+      "publisher": null,
+      "publicationYear": 2009,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0194",
+      "title": "Coltan",
+      "authorCredit": "Alberto Vázquez-Figueroa",
+      "isbn": "9788466633529",
+      "publisher": "EDB FICCION",
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0195",
+      "title": "Todos Somos Culpables",
+      "authorCredit": "Alberto Vázquez-Figueroa",
+      "isbn": "9788422691570",
+      "publisher": null,
+      "publicationYear": 2001,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0196",
+      "title": "El Temblor Del Héroe",
+      "authorCredit": "Alvaro Pombo",
+      "isbn": "9788423324910",
+      "publisher": "Destino Ediciones",
+      "publicationYear": 2012,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0197",
+      "title": "El Rey De Bengala",
+      "authorCredit": "Fahim, Fahim Mohammad",
+      "isbn": "9788425352898",
+      "publisher": null,
+      "publicationYear": 2016,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0198",
+      "title": "Versos De Amor",
+      "authorCredit": "Rosa Navarro Durán",
+      "isbn": "9788491818458",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0199",
+      "title": "Guerra Mundial Z",
+      "authorCredit": "Max Brooks",
+      "isbn": "9788492516087",
+      "publisher": null,
+      "publicationYear": 2009,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0200",
+      "title": "Un día De Cólera",
+      "authorCredit": "Arturo Pérez-Reverte",
+      "isbn": "9788420472805",
+      "publisher": null,
+      "publicationYear": 2007,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0201",
+      "title": "El Chino",
+      "authorCredit": "Henning Mankell",
+      "isbn": "9788483830956",
+      "publisher": "Tusquets Editores, S.A.",
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0202",
+      "title": "El Grupo",
+      "authorCredit": "Mary McCarthy",
+      "isbn": "9788483102787",
+      "publisher": "TusQuets",
+      "publicationYear": 2004,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0203",
+      "title": "La Città Dei Vivi",
+      "authorCredit": "Nicola Lagioia",
+      "isbn": "9788806233334",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Italian"
+    },
+    {
+      "id": "book-0204",
+      "title": "Oculto Sendero",
+      "authorCredit": null,
+      "isbn": "9788416685776",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0205",
+      "title": "El Vuelo De La Reina",
+      "authorCredit": "Tomás Eloy Martínez",
+      "isbn": "9788420464237",
+      "publisher": null,
+      "publicationYear": 2002,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0206",
+      "title": "Jardín",
+      "authorCredit": "Dulce María Loynaz",
+      "isbn": "9788432206764",
+      "publisher": "Editorial Seix Barral",
+      "publicationYear": 1993,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0207",
+      "title": "El Último Encuentro",
+      "authorCredit": "Sándor Márai",
+      "isbn": "9788478886012",
+      "publisher": "Salamandra Publicacions Y Edicions",
+      "publicationYear": 2006,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0208",
+      "title": "Bichos Y Demás Parientes",
+      "authorCredit": "Gerald Durrell",
+      "isbn": "9788420630625",
+      "publisher": null,
+      "publicationYear": 1997,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0209",
+      "title": "La Batalla De Los Arapiles",
+      "authorCredit": "Benito Pérez Galdós",
+      "isbn": "9788420672687",
+      "publisher": null,
+      "publicationYear": 2001,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0210",
+      "title": "Mediohombre",
+      "authorCredit": "Álber Vázquez",
+      "isbn": "9788491644811",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0211",
+      "title": "El Hombre Del Traje Blanco (El Accidente)",
+      "authorCredit": "Herikberto Muela Quesada",
+      "isbn": "9788466785006",
+      "publisher": "Anaya Infantil",
+      "publicationYear": 2009,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0212",
+      "title": "La Sociedad Del Cansancio",
+      "authorCredit": "Byung-Chul Han",
+      "isbn": "9788425438547",
+      "publisher": "Herder & Herder",
+      "publicationYear": 2021,
+      "language": "Catalan"
+    },
+    {
+      "id": "book-0213",
+      "title": "Memorias De Un Soldado Cubano",
+      "authorCredit": "Dariel Alarcón Ramírez",
+      "isbn": "9788483108949",
+      "publisher": "Tusquets Editores, S.A.",
+      "publicationYear": 2003,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0214",
+      "title": "Espejos",
+      "authorCredit": "Eduardo Galeano",
+      "isbn": "9788432313141",
+      "publisher": "Siglo Xxi De Espana Editores S.A.",
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0215",
+      "title": "España 1929: Memoria De Un Viaje",
+      "authorCredit": null,
+      "isbn": "9786077242277",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0216",
+      "title": "Para Nacer He Nacido",
+      "authorCredit": "Pablo Neruda",
+      "isbn": "9788402070104",
+      "publisher": null,
+      "publicationYear": 1980,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0217",
+      "title": "La Ciudad De Las Bestias",
+      "authorCredit": "Isabel Allende",
+      "isbn": "9788497935692",
+      "publisher": "DEBOLSILLO",
+      "publicationYear": 2005,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0218",
+      "title": "Cien Horas Con Fidel",
+      "authorCredit": "Fidel Castro, Ignacio Ramonet",
+      "isbn": "9789592740389",
+      "publisher": null,
+      "publicationYear": 2006,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0219",
+      "title": "Momentos Estelares De La Humanidad",
+      "authorCredit": "Stefan Zweig",
+      "isbn": "9788426101020",
+      "publisher": null,
+      "publicationYear": 1987,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0220",
+      "title": "La Frontera",
+      "authorCredit": "Don Winslow",
+      "isbn": "9788417216832",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0221",
+      "title": "El Asesinato De Socrates",
+      "authorCredit": "Marcos Chicot",
+      "isbn": "9788408234470",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0222",
+      "title": "Quien Pierde Paga",
+      "authorCredit": "Stephen King",
+      "isbn": "9788401017377",
+      "publisher": null,
+      "publicationYear": 2016,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0223",
+      "title": "Bondrée : La Frontera Del Bosque",
+      "authorCredit": "Andrée A. Michaud",
+      "isbn": "9788491814030",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0224",
+      "title": "Madrid",
+      "authorCredit": "Andrés Trapiello",
+      "isbn": "9788423358199",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0225",
+      "title": "Ejercicios De Estilo (Critica Y Estudios Literarios)",
+      "authorCredit": "Raymond Queneau",
+      "isbn": "9788437606750",
+      "publisher": "Ediciones Catedra S.A.",
+      "publicationYear": 2004,
+      "language": null
+    },
+    {
+      "id": "book-0226",
+      "title": "Save the Cat! Writes a Novel",
+      "authorCredit": "Jessica Brody",
+      "isbn": "9780399579745",
+      "publisher": "Ten Speed Press",
+      "publicationYear": 2018,
+      "language": "English"
+    },
+    {
+      "id": "book-0227",
+      "title": "The Anatomy of Story",
+      "authorCredit": "John Truby",
+      "isbn": "9780865479937",
+      "publisher": "Farrar, Straus and Giroux",
+      "publicationYear": 2008,
+      "language": "English"
+    },
+    {
+      "id": "book-0228",
+      "title": "Catching the Big Fish",
+      "authorCredit": "David Lynch",
+      "isbn": "9780143130147",
+      "publisher": "Penguin",
+      "publicationYear": 2016,
+      "language": "English"
+    },
+    {
+      "id": "book-0229",
+      "title": "La montaña Magíca",
+      "authorCredit": null,
+      "isbn": "9788435018388",
+      "publisher": "Edhasa",
+      "publicationYear": 2009,
+      "language": null
+    },
+    {
+      "id": "book-0230",
+      "title": "Star Wars: a Scanimation Book",
+      "authorCredit": "Rufus Butler Seder",
+      "isbn": "9780761158462",
+      "publisher": "Workman Publishing Company",
+      "publicationYear": 2010,
+      "language": "English"
+    },
+    {
+      "id": "book-0231",
+      "title": "Traición",
+      "authorCredit": "Timothy Zahn",
+      "isbn": "9788413411798",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0232",
+      "title": "El Perfume",
+      "authorCredit": "Patrick Süskind",
+      "isbn": "9788432233807",
+      "publisher": null,
+      "publicationYear": 2018,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0233",
+      "title": "Long Walk to Freedom",
+      "authorCredit": "Nelson Mandela",
+      "isbn": "9780349106533",
+      "publisher": null,
+      "publicationYear": 1995,
+      "language": "English"
+    },
+    {
+      "id": "book-0234",
+      "title": "Norte Contra Sur",
+      "authorCredit": "Jesús Hernández",
+      "isbn": "9788492516070",
+      "publisher": null,
+      "publicationYear": 2008,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0235",
+      "title": "La Carretera",
+      "authorCredit": "Cormac McCarthy",
+      "isbn": "9788499083469",
+      "publisher": null,
+      "publicationYear": 2009,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0236",
+      "title": "La Ferocia",
+      "authorCredit": "Nicola Lagioia",
+      "isbn": "9788806229597",
+      "publisher": null,
+      "publicationYear": 2016,
+      "language": "Italian"
+    },
+    {
+      "id": "book-0237",
+      "title": "Poesía Completa, 1993-2018",
+      "authorCredit": "Karmelo C. Iribarren",
+      "isbn": "9788498953602",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0238",
+      "title": "De Vuelta Del Mar",
+      "authorCredit": null,
+      "isbn": "9788491054016",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0239",
+      "title": "Tom Sawyer and Huckleberry Finn",
+      "authorCredit": "Mark Twain",
+      "isbn": "9781853260117",
+      "publisher": "Wordsworth Editions",
+      "publicationYear": 1992,
+      "language": "English"
+    },
+    {
+      "id": "book-0240",
+      "title": "The Great Gatsby",
+      "authorCredit": "Francis Scott Fitzgerald",
+      "isbn": "9781853260414",
+      "publisher": "Wordsworth Editions",
+      "publicationYear": 1993,
+      "language": "English"
+    },
+    {
+      "id": "book-0241",
+      "title": "Las Palmeras Salvajes",
+      "authorCredit": "William Faulkner, Jorge Luis Borges",
+      "isbn": "9788435017145",
+      "publisher": null,
+      "publicationYear": 2004,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0242",
+      "title": "Ropa De Calle",
+      "authorCredit": "Luis García Montero",
+      "isbn": "9788437628486",
+      "publisher": "Ediciones Catedra S.A.",
+      "publicationYear": 2011,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0243",
+      "title": "Antología Poética",
+      "authorCredit": null,
+      "isbn": "9788498959185",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0244",
+      "title": "Azulejo Padrão - Lisboa",
+      "authorCredit": null,
+      "isbn": "9789892069661",
+      "publisher": null,
+      "publicationYear": 2000,
+      "language": null
+    },
+    {
+      "id": "book-0245",
+      "title": "El Libro Del Autocuidado",
+      "authorCredit": "Jennifer Ashton, Sarah Toland",
+      "isbn": "9788418118067",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0246",
+      "title": "Nadie Dentro De Ti (Colección #Blackbirds)",
+      "authorCredit": null,
+      "isbn": "9788420487267",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0247",
+      "title": "A La Conquista Del Cuerpo Equivocado",
+      "authorCredit": null,
+      "isbn": "9788417319366",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0248",
+      "title": "La Cámara Oscura",
+      "authorCredit": "Georges Perec",
+      "isbn": "9788415130017",
+      "publisher": null,
+      "publicationYear": 2010,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0249",
+      "title": "Las niñas Prodigio",
+      "authorCredit": "Sabina Urraca",
+      "isbn": "9788416167623",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0250",
+      "title": "Panza De Burro",
+      "authorCredit": "Andrea Abreu",
+      "isbn": "9788412135336",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0251",
+      "title": "La Última Noche",
+      "authorCredit": "James Salter",
+      "isbn": "9788498380705",
+      "publisher": null,
+      "publicationYear": 2006,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0252",
+      "title": "El Infinito en Un Junco",
+      "authorCredit": "Irene Vallejo",
+      "isbn": "9788417860790",
+      "publisher": null,
+      "publicationYear": 2019,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0253",
+      "title": "Mapas Del Crimen",
+      "authorCredit": "Drew Gray",
+      "isbn": "9788418245770",
+      "publisher": "Siruela",
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0254",
+      "title": "Una Nueva Generación Dicta Las Reglas",
+      "authorCredit": "Noam Chomsky",
+      "isbn": "9788484323228",
+      "publisher": "Critica",
+      "publicationYear": 2002,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0255",
+      "title": "La Ciudad Solitaria",
+      "authorCredit": "Olivia Laing",
+      "isbn": "9788494740701",
+      "publisher": null,
+      "publicationYear": 2017,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0256",
+      "title": "Guía De Lugares Imaginarios",
+      "authorCredit": "Alberto Manguel, Gianni Guadalupi",
+      "isbn": "9788420691435",
+      "publisher": null,
+      "publicationYear": 2014,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0257",
+      "title": "Basilisco",
+      "authorCredit": "Jon Bilbao",
+      "isbn": "9788417553685",
+      "publisher": null,
+      "publicationYear": 2020,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0258",
+      "title": "El Falso Techo",
+      "authorCredit": "Erika Martínez Cabrera",
+      "isbn": "9788415576716",
+      "publisher": null,
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0259",
+      "title": "On the Map",
+      "authorCredit": "Simon Garfield",
+      "isbn": "9781846685101",
+      "publisher": null,
+      "publicationYear": 2013,
+      "language": "English"
+    },
+    {
+      "id": "book-0260",
+      "title": "La Ciudad De Los Ricos Y La Ciudad De Los Pobres",
+      "authorCredit": "Bernardo Secchi",
+      "isbn": "9788483199756",
+      "publisher": null,
+      "publicationYear": 2014,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0261",
+      "title": "Sentir Madrid Como Si Existiera Un Todo",
+      "authorCredit": "Emilio Santiago Muíño",
+      "isbn": "9788494469602",
+      "publisher": null,
+      "publicationYear": 2016,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0262",
+      "title": "Cartas De Una Pionera",
+      "authorCredit": "Elinore Pruitt Stewart",
+      "isbn": "9788494115318",
+      "publisher": null,
+      "publicationYear": 2013,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0263",
+      "title": "El Príncipe: Entre El Yihadismo Y La Marginación",
+      "authorCredit": null,
+      "isbn": "9788499425382",
+      "publisher": null,
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0264",
+      "title": "Manual De Planificación Territorial",
+      "authorCredit": "Manuel Benabent Fernández de Córdoba",
+      "isbn": "9788418970986",
+      "publisher": null,
+      "publicationYear": 2022,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0265",
+      "title": "El Universo Cuántico : Y Por Qué Todo Lo Que Puede Suceder, Sucede",
+      "authorCredit": "Brian Cox, J. R. Forshaw",
+      "isbn": "9788499923697",
+      "publisher": null,
+      "publicationYear": 2014,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0266",
+      "title": "Obras Completas I",
+      "authorCredit": "Franz Kafka",
+      "isbn": null,
+      "publisher": "Aguilar",
+      "publicationYear": null,
+      "language": "Spanish"
+    },
+    {
+      "id": "book-0267",
+      "title": "La Tabla de Flandes",
+      "authorCredit": "Arturo Pérez-Reverte",
+      "isbn": null,
+      "publisher": "Biblioteca El Mundo",
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0268",
+      "title": "Misericordia",
+      "authorCredit": "Benito Pérez Galdós",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0269",
+      "title": "Extraños en un tren",
+      "authorCredit": "Patricia Highsmith",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0270",
+      "title": "Los helechos arboescentes",
+      "authorCredit": "Francisco Umbral",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0271",
+      "title": "Por quién doblan las campanas",
+      "authorCredit": "Ernest Hemingway",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0272",
+      "title": "The Dark Tower I",
+      "authorCredit": "Stephen King",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0273",
+      "title": "Misery",
+      "authorCredit": "Stephen King",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": "English"
+    },
+    {
+      "id": "book-0274",
+      "title": "El papa del mar",
+      "authorCredit": "Blasco Ibáñez",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0275",
+      "title": "El Club Dumas",
+      "authorCredit": "Arturo Pérez-Reverte",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0276",
+      "title": "El extranjero",
+      "authorCredit": "Albert Camus",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0277",
+      "title": "Una Habitación Propia",
+      "authorCredit": "Virginia Woolf",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0278",
+      "title": "El mar blanco",
+      "authorCredit": "Yuri Kazakov",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0279",
+      "title": "Montauk",
+      "authorCredit": "Max Frisch",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0280",
+      "title": "La tertulia por excelencia",
+      "authorCredit": "Café Literario Malasaña",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0281",
+      "title": "Lucreia Borgia",
+      "authorCredit": "Cecil Saint-Laurent",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0282",
+      "title": "Cuentos del levante",
+      "authorCredit": "Rafael Altamira",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0283",
+      "title": "La ópera cotidiana",
+      "authorCredit": "Monserrat Roig",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0284",
+      "title": "El arte de la guerra",
+      "authorCredit": "Sun zi",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0285",
+      "title": "The picture of Dorian Grey",
+      "authorCredit": "Oscar Wilde",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0286",
+      "title": "Vacas, cerdos, guerras y brujas",
+      "authorCredit": "Marvin Harris",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0287",
+      "title": "La lucha por la democracia en Alicante",
+      "authorCredit": "Enrique Cerdán Tato",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0288",
+      "title": "La mujer perfecta",
+      "authorCredit": "R.P.V. Marchal",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0289",
+      "title": "Pasos y cuentos cómicos",
+      "authorCredit": "José Zahonero",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0290",
+      "title": "Antología Francesa",
+      "authorCredit": "Joaquín López Barrera",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0291",
+      "title": "El Cuerpo del delito",
+      "authorCredit": "Patricia Cornwell",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0292",
+      "title": "The Long Good-Bye",
+      "authorCredit": "Raymond Chandler",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0293",
+      "title": "L.A. Confidential",
+      "authorCredit": "James Ellroy",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0294",
+      "title": "El eco negro",
+      "authorCredit": "Michael Connelly",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0295",
+      "title": "La máquina del tiempo",
+      "authorCredit": "H.G. Wells",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0296",
+      "title": "Contact",
+      "authorCredit": "Carl Sagan",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0297",
+      "title": "El fin del mundo",
+      "authorCredit": "Holocausto Zombie",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0298",
+      "title": "En costas extrañas",
+      "authorCredit": "Tim Powers",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0299",
+      "title": "Memorias de Adriano",
+      "authorCredit": "Marguerite Yourcenar",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0300",
+      "title": "Requiem por un campesino españo / Imán",
+      "authorCredit": "Ramón J. Sender",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0301",
+      "title": "La memoria amenazada",
+      "authorCredit": null,
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0302",
+      "title": "Estrategia",
+      "authorCredit": "Lawrence Freedman",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0303",
+      "title": "Muerte en el Nilo",
+      "authorCredit": "Agatha Christie",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0304",
+      "title": "Paulina",
+      "authorCredit": "Ana Maria Matute",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0305",
+      "title": "The Complete Works of",
+      "authorCredit": "William Shakespeare",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0306",
+      "title": "Los príncipes de la prehistoria",
+      "authorCredit": "Samuel Henares",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0307",
+      "title": "Cuentos Completos",
+      "authorCredit": "Alfredo Bryce Echenique",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0308",
+      "title": "El hombre y sus símbolos",
+      "authorCredit": "Carl G. Jung",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0309",
+      "title": "Playback",
+      "authorCredit": "Raymond Chandler",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0310",
+      "title": "Primera Sangre",
+      "authorCredit": "David Morrell",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0311",
+      "title": "Civilizaciones Extraterrestres",
+      "authorCredit": "Isaac Asimov",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0312",
+      "title": "El barón rampante",
+      "authorCredit": "Italo Calvino",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0313",
+      "title": "Palabra de hombre",
+      "authorCredit": "Roger Garaudy",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0314",
+      "title": "Los egipcios",
+      "authorCredit": "Isaac Asimov",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0315",
+      "title": "Miguel Strogoff",
+      "authorCredit": "Jules Verne",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0316",
+      "title": "Los hijos del capitán Grant",
+      "authorCredit": "Jules Verne",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0317",
+      "title": "Cien años de soledad",
+      "authorCredit": "Gabriel García Márquez",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0318",
+      "title": "El amigo del desierto",
+      "authorCredit": "Pablo D'Ors",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0319",
+      "title": "La busca",
+      "authorCredit": "Pío Baroja",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0320",
+      "title": "Café de los artistas",
+      "authorCredit": "Camilo José Cela",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0321",
+      "title": "Humillados y ofendidos",
+      "authorCredit": "Fiódor Dostoievsky",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0322",
+      "title": "Almacén de antiguedades",
+      "authorCredit": "Charles Dickens",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0323",
+      "title": "Nueve Cuentos",
+      "authorCredit": "Mark Twain",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0324",
+      "title": "The Essential of Ernest Hemingway",
+      "authorCredit": "Ernest Hemingway",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0325",
+      "title": "Asesino en la lluvia",
+      "authorCredit": "Raymond Chandler",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0326",
+      "title": "Detino: La Morgue",
+      "authorCredit": "James Ellroy",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0327",
+      "title": "Pájaros de fuego",
+      "authorCredit": "Anaïs Nim",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0328",
+      "title": "Poesías completa",
+      "authorCredit": "Manuel Altolaguirre",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0329",
+      "title": "La Geografía un arma para la guerra",
+      "authorCredit": "Yves Lacoste",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0330",
+      "title": "Chines Cities",
+      "authorCredit": null,
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0331",
+      "title": "Espacio y delincuencia",
+      "authorCredit": "Felipe Hernando",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0332",
+      "title": "Fundamentals of Human Geography",
+      "authorCredit": "Blunden Hagget, Hammet and Sarre",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0333",
+      "title": "Panorama",
+      "authorCredit": "Ramon Cases",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0334",
+      "title": "Artíuclos Costumbristas",
+      "authorCredit": "Larra",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0335",
+      "title": "Tres Novelas del Siglo de Oro",
+      "authorCredit": null,
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0336",
+      "title": "Filósofos Presocráticos I",
+      "authorCredit": null,
+      "isbn": null,
+      "publisher": "Gredos",
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0337",
+      "title": "El cementario marino",
+      "authorCredit": "Paul Valéry",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0338",
+      "title": "La muerte del porvenir, la mujer de su casa",
+      "authorCredit": "Concepción Arenal",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0339",
+      "title": "The Lost World",
+      "authorCredit": "Arthur Conan Doyle",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0340",
+      "title": "¿Criminal?",
+      "authorCredit": "M. Florian",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0341",
+      "title": "Gog",
+      "authorCredit": "Giovanni Papini",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0342",
+      "title": "La madre",
+      "authorCredit": "Gorki",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0343",
+      "title": "Jacinto Benavente",
+      "authorCredit": "Jacinto Benavente",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0344",
+      "title": "Las ninfas",
+      "authorCredit": "Francisco Umbral",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0345",
+      "title": "Veinte Años después",
+      "authorCredit": "Alejandro Dumas",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0346",
+      "title": "El Padrino",
+      "authorCredit": "Mario Puzo",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0347",
+      "title": "Señas de Identidad",
+      "authorCredit": "Juan Goytisolo",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0348",
+      "title": "Residencia en la tierra",
+      "authorCredit": "Pablo Neruda",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0349",
+      "title": "El Jugador",
+      "authorCredit": "Fedor Dostoievsky",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0350",
+      "title": "Los ojos de la oscuridad",
+      "authorCredit": "Dean R. Koontz",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0351",
+      "title": "Sonetos completos",
+      "authorCredit": "Bocángel",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0352",
+      "title": "La Isla",
+      "authorCredit": "Aldous Huxley",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0353",
+      "title": "Désirée",
+      "authorCredit": "Anne Marie Selinko",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0354",
+      "title": "El tercer ojo",
+      "authorCredit": "T. Lobssang Rampa",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0355",
+      "title": "Manhatan Transfer",
+      "authorCredit": "Dos Passos",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0356",
+      "title": "Amor",
+      "authorCredit": "Luis de Armiñan",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0357",
+      "title": "Cartomagia",
+      "authorCredit": "Bernat Fábregas",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0358",
+      "title": "Obras Escogidas",
+      "authorCredit": "William Irish",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0359",
+      "title": "El Crimen de Cuenca",
+      "authorCredit": "Salvador Maldonado",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0360",
+      "title": "Drácula",
+      "authorCredit": "Bram Stoker",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0361",
+      "title": "Novelas antes de tiempo",
+      "authorCredit": "Rosa Chacel",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    },
+    {
+      "id": "book-0362",
+      "title": "La Iliada",
+      "authorCredit": "Homero",
+      "isbn": null,
+      "publisher": null,
+      "publicationYear": null,
+      "language": null
+    }
+  ]
+}

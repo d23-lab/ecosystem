@@ -1,0 +1,20 @@
+{
+  "name": "@d23/library-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "zod": "^3.25.76",
+    "papaparse": "^5.5.3"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.3.16",
+    "typescript": "~5.9.3"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  }
+}

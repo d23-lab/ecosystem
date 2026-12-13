@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  width: min(calc(100% - 32px), 1080px);
+  background: var(--d23-bg);
+  color: var(--d23-fg);
+  font: 1rem/1.55 var(--d23-font-ui);
+  overflow-wrap: anywhere;
+}
+header,
+nav {
+  display: flex;
+  align-items: center;
+  gap: var(--d23-space-16);
+  flex-wrap: wrap;
+}
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid;
+}
+main {
+  padding-bottom: 64px;
+}
+h1,
+h2 {
+  font: var(--d23-type-h1)/1 var(--d23-font-display);
+  letter-spacing: var(--d23-type-tracking-display);
+  margin: 32px 0 16px;
+}
+h2 {
+  font-size: var(--d23-type-h2);
+}
+small,
+span,
+pre {
+  font: var(--d23-type-meta)/1.6 var(--d23-font-mono);
+  color: var(--d23-muted);
+  display: block;
+  white-space: pre-wrap;
+}
+button,
+input,
+textarea,
+select {
+  background: var(--d23-bg);
+  color: inherit;
+  border: 1px solid var(--d23-border);
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 12px;
+  max-width: 100%;
+  border-radius: 0;
+}
+label {
+  display: block;
+  min-width: 0;
+  font-weight: bold;
+  margin: 12px 0;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  font-weight: 400;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  margin: 8px 8px 8px 0;
+}
+nav button:first-child,
+button:hover {
+  background: var(--d23-action);
+  color: var(--d23-action-text);
+}
+button:disabled {
+  opacity: 0.6;
+}
+.row,
+details {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--d23-rule);
+  padding: 16px 0;
+  margin: 0;
+}
+.row:hover small {
+  color: inherit;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+fieldset {
+  min-width: 0;
+  margin: 16px 0;
+  border: 1px solid var(--d23-border);
+}
+legend {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 2px solid var(--d23-focus);
+  outline-offset: 3px;
+}
+nav {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+nav button {
+  margin: 0;
+}
+.row {
+  font: 700 var(--d23-type-editorial)/1.4 var(--d23-font-editorial);
+}
+.row small {
+  margin-top: 4px;
+}
+@media (max-width: 440px) {
+  nav button {
+    padding-inline: 8px;
+  }
+  nav {
+    gap: 4px;
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D23 public library catalogue v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "entries"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "entries": {"type": "array", "items": {"$ref": "#/$defs/edition"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "text": {"type": ["string","null"], "pattern": "\\S"},
+    "list": {"type": ["array","null"], "items": {"type":"string","pattern":"\\S"}},
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","title"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "title": {"type":"string","pattern":"\\S"},
+        "isbn": {"$ref":"#/$defs/text"},
+        "authorCredit": {"$ref":"#/$defs/text"},
+        "publisher": {"$ref":"#/$defs/text"},
+        "publicationYear": {"type":["integer","null"],"minimum":1,"maximum":9999},
+        "language": {"$ref":"#/$defs/text"},
+        "workId": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "authorId": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "authorAliases": {"$ref":"#/$defs/list"},
+        "alternativeTitles": {"$ref":"#/$defs/list"},
+        "series": {"$ref":"#/$defs/text"},
+        "volume": {"type":["integer","null"],"minimum":1}
+      }
+    }
+  }
+}

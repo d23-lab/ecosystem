@@ -22,6 +22,11 @@ Dates are targets, not commitments. Prioritise usable releases over feature coun
 - [ ] Validate automatic A4/A5/A6 pagination and project save/load.
 - [ ] Produce a real printable zine; verify page order and dimensions.
 
+## Library and Librarian
+- [x] Build local import, review, private backup and public catalogue discovery.
+- [ ] Review the sanitised catalogue and interface with the owner.
+- [ ] Verify authenticated Studio replacement and publication after approval.
+
 ## Q3 — Atlas
 - [ ] Import GeoJSON and display a map.
 - [ ] Add layer styling, charts and editable layout.

@@ -126,3 +126,11 @@ attachment: /media/attachments/test.pdf
     if (/\.(html|xml|json|js|txt)$/.test(path)) assert.doesNotMatch(read(cwd+'/dist/'+path),/Hidden fixture/);
   }
 });
+
+test('Library CMS targets only the two public datasets',()=>{
+  const [catalogue,ideas]=cms.content.find(c=>c.name==='library').items
+  assert.equal(catalogue.path,'apps/library/data/catalogue.json')
+  assert.equal(ideas.path,'apps/library/data/candidates.json')
+  assert.ok(ideas.fields.find(f=>f.name==='entries').fields.some(f=>f.name==='wishlist'))
+  assert.ok(!read('../../.pages.yml').includes('apps/librarian/'))
+})

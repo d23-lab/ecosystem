@@ -21,11 +21,11 @@ Under **Website**, open a form, change the relevant fields and save. These chang
 | --- | --- |
 | General settings | Site name, short wordmark, tagline, home and skip links, navigation descriptions, index and entry labels, count label, empty message, sample badge and disclaimer, PDF link label |
 | Homepage | Notebook label, two headline lines and emphasised ending, introduction, button label and destination, drawing label, section and latest publication headings and their companion labels |
-| Navigation | Names and order of all six menu links. Drag rows to reorder and keep each page exactly once. |
+| Navigation | Names and order of all seven menu links. Drag rows to reorder and keep each page exactly once. |
 | About | Page label, two heading lines, introduction and formatted body including headings and links |
 | Footer | Closing text and labels for source code, About and Studio |
 | Section descriptions | Heading and summary for each of the five sections, also used on homepage tiles and in search metadata |
-| Tools introduction | Development heading, tool descriptions, Press button and roadmap label |
+| Tools introduction | Development heading, tool descriptions, Press and Library buttons and roadmap label |
 | SEO settings | Homepage, About and missing page browser titles, shared fallback description. The site name follows each title. |
 | Missing page | Error label, heading, explanation and return button |
 
@@ -73,3 +73,12 @@ Remove private EXIF and location data before uploading. The site does not read o
 4. In a clean checkout of the test branch run `pnpm install --frozen-lockfile`, `pnpm test`, `D23_PAGES=true pnpm build` and `pnpm --filter @d23/archive preview`. Confirm the edited introduction, header, Orbit and footer link. Check the sample is absent from the homepage, Writing and Archive and has no generated entry page.
 5. Turn Draft off in Studio and save. Stop preview, pull the branch, rebuild and preview again. Open the sample from Writing. Verify the image after the text, original colours, alt in the accessibility tree, caption, credit, identifier and metadata. Check Archive and the featured list subject to its six-entry limit.
 6. Restore Draft, save and repeat the absence checks after pulling and rebuilding. Record the tested commit and results. Return Studio to the normal editing branch. Discard the isolated test branch without merging. Uploaded files and Git history can remain public.
+
+## Library publication
+
+1. Add newly acquired books in [Librarian](../apps/librarian/README.md). Save locally and keep a separate private backup outside the repository. Review public JSON before exporting catalogue.json. Never paste the backup or the original spreadsheet into Studio. Even rejected public commits can expose sensitive information.
+2. After this release is authorised and available on GitHub, sign into Pages CMS via **Edit content**. Select d23-lab/ecosystem and the intended branch. For acceptance use a temporary branch from the release. Select **Library → Public catalogue JSON only**. This is a fixed JSON data file without form fields. Select all in the data editor, replace the contents with the complete public export and save. No application source changes are needed. Check the diff touches only apps/library/data/catalogue.json. There is no automatic upload from Librarian.
+3. Under **Library → Reviewed gifts and wishlist**, keep format version 1. Add a verified title and unique ID. Supply only known metadata and source. Mark wishlist if applicable. Supply a confirmed work ID to link translations. Flag uncertain matches. Preferred languages are optional. These entries are public.
+4. Reopen both files and verify IDs, count and a known ISBN. Review CI on the test branch. Check the assembled preview at /library/ and confirm the newly owned book is excluded from suggestions when identified by ISBN or work ID. Check /librarian/ is absent. Only an approved merge or save to main runs the publication workflow. Wait for Deploy Archive to Pages to succeed and verify the live result. To recover, restore the previous public JSON using GitHub history and repeat the checks.
+
+The [Pages CMS file configuration](https://pagescms.org/docs/configuration/content/) supports editing a fixed JSON file without fields. A media library would introduce a second file selection step and possible filename changes. The fixed path keeps the public input unambiguous. Authenticated editing requires an owner acceptance test.

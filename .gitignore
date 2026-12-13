@@ -9,3 +9,10 @@ coverage/
 *.local
 playwright-report/
 test-results/
+
+# Local library management
+*.private.json
+*.xlsx
+*.xls
+apps/librarian/*.csv
+apps/librarian/.openlibrary/

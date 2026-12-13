@@ -3,9 +3,11 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 const root = 'apps/archive/dist';
 const base = '/';
-const routes = ['', 'writing/', 'workshop/', 'experiments/', 'archive/', 'tools/', 'about/', 'design/', 'press/'];
+const routes = ['', 'writing/', 'workshop/', 'experiments/', 'archive/', 'tools/', 'about/', 'design/', 'press/', 'library/'];
 for (const route of routes) assert.ok(existsSync(join(root,route,'index.html')),route);
 assert.ok(existsSync(join(root,'404.html')));
+assert.ok(!existsSync(join(root,'librarian')));
+assert.ok(readdirSync(join(root,'library/assets')).some(name=>/^catalogue-.*\.json$/.test(name)));
 function walk(dir) {
   for (const entry of readdirSync(dir,{withFileTypes:true})) {
     const path = join(dir,entry.name);

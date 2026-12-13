@@ -174,15 +174,15 @@ content:
             type: object
             required: true
             list:
-              min: 6
-              max: 6
+              min: 7
+              max: 7
             fields:
               - name: destination
                 label: Page
                 type: select
                 required: true
                 options:
-                  values: [writing, workshop, experiments, archive, tools, about]
+                  values: [writing, workshop, experiments, archive, tools, library, about]
               - name: label
                 label: Menu label
                 type: string
@@ -321,6 +321,10 @@ content:
             required: true
           - name: press
             label: Press
+            type: string
+            required: true
+          - name: library
+            label: Library
             type: string
             required: true
           - name: roadmap
@@ -541,3 +545,39 @@ content:
             - date
             - draft
         fields: *a2
+  - name: library
+    label: Library
+    type: group
+    items:
+      - name: publicCatalogue
+        label: Public catalogue JSON only
+        type: file
+        path: apps/library/data/catalogue.json
+      - name: candidates
+        label: Reviewed gifts and wishlist
+        type: file
+        path: apps/library/data/candidates.json
+        fields:
+          - { name: schemaVersion, label: Format version (keep 1), type: number, required: true }
+          - { name: preferredLanguages, label: Preferred languages, type: string, list: true }
+          - name: entries
+            label: Reviewed books
+            type: object
+            list: true
+            fields:
+              - { name: id, label: Unique stable ID, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: authorCredit, label: Authors, type: string }
+              - { name: isbn, label: ISBN, type: string }
+              - { name: publisher, label: Publisher, type: string }
+              - { name: publicationYear, label: Publication year, type: number }
+              - { name: language, label: Language, type: string }
+              - { name: authorId, label: Author ID, type: string }
+              - { name: workId, label: Work ID, type: string }
+              - { name: authorAliases, label: Author aliases, type: string, list: true }
+              - { name: alternativeTitles, label: Alternative titles, type: string, list: true }
+              - { name: series, label: Series, type: string }
+              - { name: volume, label: Volume, type: number }
+              - { name: wishlist, label: On wishlist, type: boolean }
+              - { name: review, label: Possible translation or edition, type: boolean }
+              - { name: source, label: Public source or reference, type: string }

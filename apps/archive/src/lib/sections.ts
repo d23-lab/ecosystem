@@ -9,8 +9,8 @@ import descriptions from '../site/sections.json';
 
 export const ids = ['writing','workshop','experiments','archive','tools'] as const;
 const destinations = new Set(navigation.links.map(link => link.destination));
-if (navigation.links.length !== ids.length + 1 ||
-    ![...ids, 'about'].every(id => destinations.has(id))) {
+if (navigation.links.length !== ids.length + 2 ||
+    ![...ids, 'about', 'library'].every(id => destinations.has(id))) {
   throw new Error('Navigation must include each page exactly once.');
 }
 if (!ids.some(id => id === homepage.destination)) throw new Error('Invalid homepage destination');
