@@ -60,4 +60,4 @@ Consider an editorial review of repeated titles and a controlled subject vocabul
 
 ## Share and follow an edition
 
-Opening an edition updates the address to `/library/?book=<id>`. Copy that address to share the edition. Escape closes it. An unknown ID leaves search available. In a combined release, **In the archive** lists public articles and publications that reference the edition. Maintain those links in [Studio](../../docs/CONTENT-MANAGEMENT.md#connect-a-publication-to-other-work). Keep edition IDs stable during catalogue updates.
+Opening an edition updates the address to `/library/?book=<id>`. Copy that address to share the edition. Escape closes it. An unknown ID leaves search available. Searching, clearing or applying a filter dismisses the notice and removes only the invalid edition parameter. In a combined release, **In the archive** lists public articles and publications that reference the edition. Maintain those links in [Studio](../../docs/CONTENT-MANAGEMENT.md#connect-a-publication-to-other-work). Keep edition IDs stable during catalogue updates.

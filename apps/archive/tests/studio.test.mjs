@@ -1,4 +1,5 @@
 import { study } from '@d23/design-system/studies.mjs';
+import sharp from 'sharp';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -69,7 +70,7 @@ test('Pages fields, paths and media match the site', () => {
     assert.throws(()=>checkMedia(bad,'covers'));
 });
 
-test('production output follows editorial changes and excludes drafts', t => {
+test('production output follows editorial changes and excludes drafts', async t => {
   const tmp = mkdtempSync('./studio-test-');
   const cwd = tmp + '/archive';
   mkdirSync(tmp+'/library/data', {recursive:true});
@@ -202,6 +203,9 @@ Trial assembly
   assert.ok(html('').includes(study(1, 23)));
   assert.ok(html('').includes('https://app.pagescms.org/'));
   const reference = html('design/');
+  const {width, height} = await sharp(cwd+'/dist/lunar-study.webp').metadata();
+  const lunar = reference.match(/<img[^>]*src="\/lunar-study.webp"[^>]*>/)?.[0] ?? '';
+  assert.ok(lunar.includes('width="'+width+'"') && lunar.includes('height="'+height+'"'));
   for (let i = 0; i < 6; i++) assert.ok(reference.includes(study(i, 23)));
   assert.doesNotMatch(reference, /The Monolith|The Instrument|The Index/);
   assert.ok(!existsSync(cwd+'/dist/design/review-02'));

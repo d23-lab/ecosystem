@@ -85,6 +85,11 @@ function App({ books }: { books: Book[] }) {
     if (match) show(match);
     else setUnavailable(true);
   }, [books]);
+  function dismissMissingEdition() {
+    if (!unavailable) return;
+    setUnavailable(false);
+    setEdition();
+  }
   const count = works(same);
   const pool = useMemo(() => candidates.parse(ideas), []);
   const list = gifts ? recommend(books, pool.entries, pool.preferredLanguages) : [];
@@ -129,6 +134,7 @@ function App({ books }: { books: Book[] }) {
                   onFocus={() => toggle(false)}
                   onChange={(e) => {
                     toggle(false);
+                    dismissMissingEdition();
                     setQ(e.target.value);
                     setLimit(24);
                   }}
@@ -136,6 +142,7 @@ function App({ books }: { books: Book[] }) {
                 <button
                   type="button"
                   onClick={() => {
+                    dismissMissingEdition();
                     setFilters({});
                     setQ('');
                     setLimit(24);
@@ -192,6 +199,7 @@ function App({ books }: { books: Book[] }) {
                     {fields.map(({field, options, missing}) => (
                       <label key={field}>{labels[field]}
                         <select value={filters[field] ?? ''} onChange={e => {
+                          dismissMissingEdition();
                           setFilters({ ...filters, [field]: e.target.value });
                           setLimit(24);
                         }}>

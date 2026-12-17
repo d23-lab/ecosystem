@@ -94,3 +94,21 @@ test('edition URLs open directly, close with Escape and handle unknown IDs', asy
   await expect(page).toHaveURL(/book=/);
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
+
+test('search, clear and filters dismiss an unavailable edition without losing other URL state', async ({page}) => {
+  for (const action of ['search', 'clear', 'filter']) {
+    await page.goto('./?book=unknown-edition-test&from=archive#query');
+    await expect(page.getByRole('alert')).toBeVisible();
+    if (action === 'search') {
+      await page.getByRole('searchbox').fill(data.entries[0].title);
+      await expect(page.locator('.entry').first()).toContainText(data.entries[0].title);
+    } else if (action === 'clear') {
+      await page.getByRole('button', {name:'Clear all'}).click();
+    } else {
+      await page.locator('summary').click();
+      await page.locator('.fields select').first().selectOption({index:1});
+    }
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(page).toHaveURL(/\/library\/\?from=archive#query$/);
+  }
+});
