@@ -34,9 +34,11 @@ Under **Website settings**, open a form, change the relevant fields and save. Th
 Aim for under five minutes once signed in. Prepare the wording first. Deployment time is separate.
 
 1. Choose **Workshop and experiments → Workshop → New**. Choose **Experiments** for a test or investigation.
-2. Enter **Title**, one sentence in **Objective** and one observation in **Process, results and problems**. Check **Publication date**, which starts at today for new records. These are the only required fields.
+2. Enter **Title** and one sentence in **Objective**. Check **Publication date**, which starts at today for new records. These are the only three required fields. You can leave **Process, results and problems** empty until you have an observation.
 3. Choose **In progress** if it describes the project. Set **Language** for work written in a language other than English. Add a next step if known. Leave missing materials, results and photographs empty.
 4. Save with **Draft** enabled to review, or disable it to publish a public work in progress. Reopen the record to check the saved state. Confirm the title in Workshop and Archive after deployment.
+
+To time the quick workflow, start when selecting New and stop when the saved entry reopens. Use a test branch and keep Draft on. Check that the title, objective and date survived, then remove the test file.
 
 Project progress and editorial visibility are independent. Changing status alone never publishes anything. Status options are Planned, In progress, Paused and Complete. Leaving it blank makes no claim about progress.
 

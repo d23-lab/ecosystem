@@ -614,8 +614,8 @@ content:
           - name: body
             label: Process, results and problems
             type: rich-text
-            required: true
-            description: Start with one observation. Add headings for process, results and problems as work progresses.
+            required: false
+            description: Leave blank for a first record. Add headings for process, results and problems as work progresses.
             options:
               media: photographs
           - name: materials

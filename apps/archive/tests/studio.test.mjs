@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
 import { checkMedia } from '../media.mjs';
 
 const read = path => readFileSync(path,'utf8');
@@ -46,9 +46,11 @@ test('Pages fields, paths and media match the site', () => {
       assert.equal(item.path,'apps/archive/src/content/entries/'+item.name);
       assert.equal(item.fields.find(f => f.name==='draft').default,true);
       const expected = ['title','description','date','draft','featured','example','category','tags','cover','alt','caption','illustration','illustrationAlt','illustrationCaption','photo','photoAlt','photoCaption','photoCredit','photoCatalogue','photoMetadata','attachment','body','language','updated'];
-      if (['workshop','experiments'].includes(item.name)) expected.push('status','materials','nextStep');
+      const project = ['workshop','experiments'].includes(item.name);
+      if (project) expected.push('status','materials','nextStep');
       assert.deepEqual(item.fields.map(f=>f.name).sort(),expected.sort());
-      assert.deepEqual(item.fields.filter(f => f.required).map(f => f.name), ['title','description','date','body']);
+      assert.deepEqual(item.fields.filter(f => f.required).map(f => f.name),
+        project ? ['title','description','date'] : ['title','description','date','body']);
       assert.deepEqual(item.view.default, {sort:'date',order:'desc'});
       for (const key of [...item.view.search, ...item.view.sort, ...item.view.fields]) assert.ok(expected.includes(key));
       assert.ok(item.view.sort.includes(item.view.default.sort));
@@ -110,6 +112,13 @@ attachment: /media/attachments/test.pdf
   save(base+'writing/studio-public.md',entry('Public fixture',false)
     .replace('featured: true','language: es-ES\nupdated: 2001-02-05\ntags: ["café & tea"]') + 'palabra '.repeat(201));
   save(base+'writing/studio-draft.md',entry('Hidden fixture',true));
+  // Serialize only the required fields, then explicitly opt into public visibility.
+  for (const section of ['workshop', 'experiments']) {
+    const form = publications.find(item => item.name === section);
+    const values = { title: 'Minimal '+section, description: 'First objective', date: '1999-01-01' };
+    const fields = Object.fromEntries(form.fields.filter(f => f.required).map(f => [f.name, values[f.name]]));
+    save(base+section+'/minimal.md', '---\n'+stringify({...fields, draft:false})+'---\n');
+  }
   save(base+'workshop/prototype.md', `---
 title: Prototype fixture
 description: Check the joint
@@ -162,6 +171,12 @@ Trial assembly
   assert.doesNotMatch(project, /min read/);
   assert.match(html('entry/experiments/'), /project-layout/);
   const index = html('archive/').match(/data-index="([^"]+)"/)[1];
+  for (const section of ['workshop', 'experiments']) {
+    const minimal = html('entry/'+section+'/minimal/');
+    assert.ok(minimal.includes('First objective'));
+    assert.doesNotMatch(minimal, /class="prose"|Project status|Materials and components|Next step/);
+    assert.ok(index.includes('minimal '+section));
+  }
   assert.match(index, /trial assembly/);
   assert.match(index, /cafe/);
   assert.doesNotMatch(index, /hidden fixture|unpublished fixture|secretmarker|hiddenbodymarker/);

@@ -33,7 +33,7 @@ const language = new Intl.DisplayNames(['en'], {type:'language'}).of(d.language)
       {d.example && <p class="sample" lang="en">{general.notice}</p>}
     </header>
     {d.cover && <figure><img src={d.cover} alt={d.alt!} />{d.caption && <figcaption>{d.caption}</figcaption>}</figure>}
-    {technical ? <Project data={d}><Content /></Project> : <>
+    {technical ? <Project entry={entry}><Content /></Project> : <>
       <div class="prose"><Content /></div>
       <Photograph data={d} />
     </>}
