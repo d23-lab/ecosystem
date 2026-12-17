@@ -27,10 +27,10 @@ Only share a reviewed public JSON export. Never upload a private backup or the o
 
 ## Getting started
 
-Install Git, Node.js 24 LTS and pnpm 10. To try the release under review, clone the feature branch.
+Install Git, Node.js 24 LTS and pnpm 10. Clone the repository and build the combined website.
 
 ```sh
-git clone --branch feat/ecosystem-consolidation https://github.com/d23-lab/ecosystem.git
+git clone https://github.com/d23-lab/ecosystem.git
 cd ecosystem
 corepack enable
 pnpm install --frozen-lockfile
