@@ -59,7 +59,9 @@ export const PublicationImage=Image.extend({
           const pos=getPos();
           if(typeof pos!=='number')return;
           if(destination===undefined||destination===pos||destination===pos+node.nodeSize){
-            editor.chain().focus().setNodeSelection(pos).run();
+            // Do not queue a focus change after the user enters the width field.
+            editor.view.focus();
+            editor.commands.setNodeSelection(pos);
           }else{
             const tr=editor.state.tr.delete(pos,pos+node.nodeSize);
             const next=tr.mapping.map(destination);

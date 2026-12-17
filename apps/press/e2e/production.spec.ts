@@ -117,3 +117,18 @@ test('presets keep the manuscript and remain editable', async ({ page }) => {
   await preset.selectOption('Microessay');
   await expect(page.getByLabel('Paper size')).toHaveValue('A6');
 });
+
+test('completed pages remain stable across screen sizes and zoom', async ({page}) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const pages = proof(page).locator('.pagedjs_page');
+  const original = await pages.allTextContents();
+  for (const width of [320, 768, 390, 1440]) {
+    await page.setViewportSize({width, height: 900});
+    await page.evaluate(async () => {
+      for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
+    });
+    expect(await pages.allTextContents()).toEqual(original);
+  }
+  expect(errors).toEqual([]);
+});
