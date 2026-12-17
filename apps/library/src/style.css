@@ -46,12 +46,12 @@ small {
   color: var(--d23-muted);
 }
 .hero {
-  padding-block: clamp(32px, 5vw, 64px);
+  padding-block: var(--d23-space-24);
   position: relative;
 }
 .orbit {
   position: absolute;
-  width: 24%;
+  width: min(22%, 224px);
   right: 0;
   top: 50%;
   transform: translateY(-50%);
@@ -63,7 +63,7 @@ small {
 h1,
 h2,
 h3 {
-  font: var(--d23-type-display)/1 var(--d23-font-display);
+  font: var(--d23-type-h1)/1 var(--d23-font-display);
   letter-spacing: var(--d23-type-tracking-display);
   margin: 0;
 }
@@ -82,7 +82,7 @@ dialog p {
   max-width: 65ch;
 }
 .hero p {
-  margin: 12px 0 32px;
+  margin: 8px 0 16px;
 }
 form,
 .hero p {
@@ -155,7 +155,7 @@ nav button {
 article,
 .related {
   border-top: 1px solid var(--d23-rule);
-  padding: 20px 0;
+  padding: 12px 0;
   text-align: left;
   width: 100%;
 }
@@ -232,4 +232,50 @@ footer.wrap {
   footer span {
     margin-left: 0;
   }
+}
+.controls, .controls label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--d23-space-8);
+}
+.controls {
+  margin-block: var(--d23-space-16);
+  gap: var(--d23-space-16);
+}
+.controls select, .controls button, summary {
+  font: var(--d23-type-body)/1.4 var(--d23-font-ui);
+  color: var(--d23-fg);
+  background: var(--d23-bg);
+  border: 1px solid var(--d23-border);
+  border-radius: var(--d23-radius-default);
+  min-height: var(--d23-layout-target);
+  max-width: 100%;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.controls button:hover:enabled, summary:hover { text-decoration: underline }
+.controls button:disabled { color: var(--d23-muted); cursor: default }
+.controls button:first-of-type { margin-left: auto }
+summary { width: fit-content }
+details[open] { width: 100% }
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--d23-space-16);
+  padding-top: var(--d23-space-12);
+}
+.fields label { display: grid; min-width: 0 }
+.fields select { width: 100%; min-width: 0 }
+#results { font-size: clamp(1.25rem, 2vw, 1.75rem); margin-top: var(--d23-space-24) }
+@media (max-width: 760px) {
+  .controls { gap: var(--d23-space-8); justify-content: space-between }
+  .controls button:first-of-type { margin-left: 0 }
+  .controls button { flex: 1 1 44% }
+  .controls > label { margin-left: auto }
+  .controls select, .controls button, summary { padding-inline: var(--d23-space-8) }
+  .bar button { padding-inline: var(--d23-space-12) }
+  .hero p { display: none }
+  h1 { margin-bottom: var(--d23-space-16) }
+  .orbit { top: var(--d23-space-12); width: 56px }
 }

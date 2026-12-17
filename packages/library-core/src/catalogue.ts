@@ -11,6 +11,8 @@ export const book = z
     publisher: optional,
     publicationYear: z.number().int().min(1).max(9999).nullish(),
     language: optional,
+    category: optional,
+    tags: z.array(text).nullish(),
     authorId: id.nullish(),
     authorAliases: z.array(text).nullish(),
     workId: id.nullish(),

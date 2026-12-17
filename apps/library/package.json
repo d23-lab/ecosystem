@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "catalogue": "node scripts/catalogue.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && node scripts/catalogue.mjs",
     "test": "vitest run tests",
     "e2e": "playwright test"
   },

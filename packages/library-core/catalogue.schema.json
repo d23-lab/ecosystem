@@ -23,6 +23,8 @@
         "authorCredit": {"$ref":"#/$defs/text"},
         "publisher": {"$ref":"#/$defs/text"},
         "publicationYear": {"type":["integer","null"],"minimum":1,"maximum":9999},
+        "category": {"$ref":"#/$defs/text"},
+        "tags": {"$ref":"#/$defs/list"},
         "language": {"$ref":"#/$defs/text"},
         "workId": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
         "authorId": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},

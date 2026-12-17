@@ -1,10 +1,10 @@
 # Library core v1
 
-The two apps share TypeScript modules through @d23/library-core subpaths. Only Librarian imports private and exchange. No storage, network or React dependency in the core.
+The two apps share TypeScript modules through @d23/library-core subpaths. Only Librarian imports private and exchange. Library uses public-csv for filtered downloads. No storage, network or React dependency in the core.
 
 ## Public edition format
 
-See [JSON Schema](catalogue.schema.json) and the [runtime validators](src/catalogue.ts). The root has schemaVersion 1 and entries. Each edition has a unique stable id and a non-blank title. IDs allow letters, digits, underscores and hyphens. Optional nullable fields are authorCredit, isbn, publisher, publicationYear (integer 1–9999), language, authorId, authorAliases, workId, alternativeTitles, series and volume (positive integer). Aliases and alternative titles are lists of strings. Keep ISBNs as strings. Unknown keys fail validation. The runtime additionally enforces unique IDs and verifies ISBN checksums for matching without discarding malformed source values.
+See [JSON Schema](catalogue.schema.json) and the [runtime validators](src/catalogue.ts). The root has schemaVersion 1 and entries. Each edition has a unique stable id and a non-blank title. IDs allow letters, digits, underscores and hyphens. Optional nullable fields are authorCredit, isbn, publisher, category, tags, publicationYear (integer 1–9999), language, authorId, authorAliases, workId, alternativeTitles, series and volume (positive integer). Tags, aliases and alternative titles are lists of strings. Keep ISBNs as strings. Unknown keys fail validation. The runtime additionally enforces unique IDs and verifies ISBN checksums for matching without discarding malformed source values.
 
 A work is identified by its confirmed workId. Multiple editions can reference it. Without one, a private workRef defaults to work- plus the edition ID, isolating unconfirmed works. The edition ID remains constant through edits and imports. Generated editions use book- plus a UUID. The original book-NNNN identifiers remain unchanged. The migration assumes one provisional copy per source record until quantity is supplied. The first copy uses copy- plus the edition ID. Further copies use independent UUIDs. Work references never merge physical items.
 

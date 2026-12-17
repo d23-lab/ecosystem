@@ -5,7 +5,9 @@ import '@d23/design-system/fonts.css';
 import mark from '@d23/design-system/wordmark-positive.svg';
 import { study } from '@d23/design-system/studies.mjs';
 import { catalogue, candidates, type Book } from '@d23/library-core/catalogue';
-import { search, missing } from '@d23/library-core/search';
+import { browse, facets, labels, type Filters, type Sort } from './browse';
+import { publicCSV } from '@d23/library-core/public-csv';
+import { missing } from '@d23/library-core/search';
 import { works } from '@d23/library-core/works';
 import { sameAuthor } from '@d23/library-core/authors';
 import { recommend } from '@d23/library-core/recommend';
@@ -19,11 +21,29 @@ function info(b: Book) {
     b.publicationYear,
     b.language,
     b.isbn && 'ISBN ' + b.isbn,
+    b.category,
+    b.tags?.join(' / '),
     b.series,
     b.volume && 'Vol. ' + b.volume,
   ]
     .filter(Boolean)
     .join(' · ');
+}
+const sortKey = 'd23.library.sort';
+function initialSort(): Sort {
+  try {
+    const saved = localStorage.getItem(sortKey);
+    if (saved === 'title' || saved === 'author') return saved;
+  } catch { /* Storage is optional. */ }
+  return 'relevance';
+}
+function download(books: Book[]) {
+  const blob = new Blob(['\uFEFF', publicCSV(books)], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'd23-library.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function App({ books }: { books: Book[] }) {
   const [q, setQ] = useState(''),
@@ -32,7 +52,12 @@ function App({ books }: { books: Book[] }) {
     [gifts, toggle] = useState(false);
   const input = useRef<HTMLInputElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
-  const hits = useMemo(() => search(books, q), [books, q]);
+  const [sort, setSort] = useState<Sort>(initialSort);
+  const [filters, setFilters] = useState<Filters>({});
+  const fields = useMemo(() => facets(books), [books]);
+  const { hits, best, applied } = useMemo(
+    () => browse(books, q, filters, sort), [books, q, filters, sort],
+  );
   const same = selected ? books.filter((b) => sameAuthor(b, selected)) : [];
   function show(book: Book) {
     select(book);
@@ -43,13 +68,10 @@ function App({ books }: { books: Book[] }) {
   const count = works(same);
   const pool = useMemo(() => candidates.parse(ideas), []);
   const list = gifts ? recommend(books, pool.entries, pool.preferredLanguages) : [];
-  const status = !q.trim()
-    ? 'All books'
-    : !hits.length
-      ? missing
-      : hits[0].rank <= 1
-        ? 'Already in the library'
-        : 'Possible matching work or alternative edition';
+  const status = !books.length ? 'The catalogue is empty'
+    : !hits.length ? (applied ? 'No books match these filters' : missing)
+    : !q.trim() ? (applied ? 'Filtered books' : 'All books')
+    : best <= 1 ? 'Already in the library' : 'Possible matches';
   return (
     <>
       <a className="skip" href="#query">
@@ -67,7 +89,7 @@ function App({ books }: { books: Book[] }) {
           <div className="wrap hero">
             <div aria-hidden="true" className="orbit" dangerouslySetInnerHTML={{ __html: study(1, 23) }} />
             <h1>Library</h1>
-            <p>Check the collection before choosing a gift.</p>
+            <p>Search the collection or choose a book at random.</p>
             <form
               role="search"
               onSubmit={(e) => {
@@ -75,7 +97,7 @@ function App({ books }: { books: Book[] }) {
                 document.getElementById('results')?.focus();
               }}
             >
-              <label htmlFor="query">Search by title, author, ISBN or publisher</label>
+              <label htmlFor="query">Search by title, author, ISBN or publisher{books.some(b => b.tags?.length) && ' or tag'}</label>
               <div className="bar">
                 <input
                   ref={input}
@@ -93,12 +115,13 @@ function App({ books }: { books: Book[] }) {
                 <button
                   type="button"
                   onClick={() => {
+                    setFilters({});
                     setQ('');
                     setLimit(24);
                     input.current?.focus();
                   }}
                 >
-                  Clear
+                  Clear all
                 </button>
               </div>
             </form>
@@ -141,17 +164,59 @@ function App({ books }: { books: Book[] }) {
             </section>
           ) : (
             <section>
+              <div className="controls">
+                <details>
+                  <summary>Filters{applied ? ' (' + applied + ')' : ''}</summary>
+                  <div className="fields">
+                    {fields.map(({field, options, missing}) => (
+                      <label key={field}>{labels[field]}
+                        <select value={filters[field] ?? ''} onChange={e => {
+                          setFilters({ ...filters, [field]: e.target.value });
+                          setLimit(24);
+                        }}>
+                          <option value="">All</option>
+                          {options.map(value => <option key={value} value={'value:' + value}>{value}</option>)}
+                          {missing && <option value="missing">Not recorded</option>}
+                        </select>
+                      </label>
+                    ))}
+                  </div>
+                </details>
+                <label>Sort by
+                  <select value={sort} onChange={e => {
+                    const value = e.target.value as Sort;
+                    setSort(value);
+                    setLimit(24);
+                    try { localStorage.setItem(sortKey, value); } catch { /* Session only. */ }
+                  }}>
+                    <option value="relevance">Relevance</option>
+                    <option value="title">Title</option>
+                    <option value="author">Author</option>
+                  </select>
+                </label>
+                <button disabled={!hits.length} onClick={() => show(hits[Math.floor(Math.random() * hits.length)].book)}>
+                  Random book
+                </button>
+                <button disabled={!hits.length} onClick={() => download(hits.map(h => h.book))}>
+                  Export CSV
+                </button>
+              </div>
               <div role="status">
                 <h2 tabIndex={-1} id="results">
                   {status}
-                  {q.trim() && hits.length > 0 ? ' · ' + hits.length : ''}
+                  {' · ' + hits.length}
                 </h2>
               </div>
+              {applied > 0 && !hits.length && (
+                <button className="more" onClick={() => { setFilters({}); setLimit(24); }}>
+                  Reset filters
+                </button>
+              )}
               {q.trim() && hits.length > 0 && (
                 <p>
-                  {hits[0].rank === 0
+                  {best === 0
                     ? 'An ISBN matches a recorded edition.'
-                    : hits[0].rank === 1
+                    : best === 1
                       ? 'A title matches. Check the author and edition.'
                       : 'These records may be related. Check the details before buying.'}
                 </p>

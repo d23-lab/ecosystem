@@ -25,7 +25,7 @@ export function search(books: Book[], input: string) {
     const names = titles(book),
       author = credits(book),
       pub = normal(book.publisher);
-    const fields = [...names, ...author, pub];
+    const fields = [...names, ...author, pub, normal(book.category), ...(book.tags ?? []).map(normal)];
     if (!input.trim()) rank = 8;
     else if (key && isbnKey(book.isbn) === key) rank = 0;
     else if (q && normal(book.title) === q) rank = 1;

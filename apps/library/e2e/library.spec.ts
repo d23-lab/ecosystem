@@ -49,3 +49,33 @@ test('explores a shared credit and navigates to another edition', async ({ page 
   await page.locator('.related').first().click();
   await expect(page.locator('#book')).not.toHaveText(before!);
 });
+
+test('filters, picks and exports matching editions offline on mobile', async ({page}) => {
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('./');
+  await page.locator('.entry').first().waitFor();
+  const book = data.entries.find(b => b.language && b.publicationYear)!;
+  await page.getByText('Filters', {exact:true}).click();
+  await page.getByLabel('Language').selectOption({label:book.language!});
+  await page.getByLabel('Year').selectOption({label:String(book.publicationYear)});
+  await page.getByLabel('Sort by').selectOption('author');
+  const matches = data.entries.filter(b => b.language === book.language && b.publicationYear === book.publicationYear);
+  await expect(page.getByRole('status')).toContainText('· ' + matches.length);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.context().setOffline(true);
+  await page.getByText('Random book').click();
+  expect(matches.map(b => b.title)).toContain(await page.locator('#book').textContent());
+  await page.keyboard.press('Escape');
+  const waiting = page.waitForEvent('download');
+  await page.getByText('Export CSV').click();
+  const {readFileSync} = await import('node:fs');
+  const csv = readFileSync(await (await waiting).path(), 'utf8');
+  for (const b of matches) expect(csv).toContain(b.id);
+  await page.getByRole('searchbox').fill('zzzzzzzzzzzzzzzz');
+  await expect(page.getByText('Random book')).toBeDisabled();
+  await page.getByText('Clear all').click();
+  await expect(page.getByRole('status')).toContainText('All books · ' + data.entries.length);
+  await page.context().setOffline(false);
+  await page.reload();
+  await expect(page.getByLabel('Sort by')).toHaveValue('author');
+});
