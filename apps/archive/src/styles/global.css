@@ -28,11 +28,11 @@ a:hover { text-decoration-thickness: 2px }
 }
 .site-header, .section-heading { justify-content: space-between }
 .site-header { padding-block: 20px; row-gap: 8px }
-.wordmark, nav a, .section-tile, .entry-card a { text-decoration: none }
+.wordmark, nav a, .entry-card a { text-decoration: none }
 .wordmark { font: 2rem var(--d23-font-display); min-height: var(--d23-layout-target) }
 nav, .site-footer { row-gap: 0 }
 nav a, .site-footer a, .back { display: inline-flex; align-items: center; min-height: var(--d23-layout-target) }
-nav a:hover, [aria-current], .section-tile:hover h3, .entry-card a:hover { text-decoration: underline }
+nav a:hover, [aria-current], .entry-card a:hover { text-decoration: underline }
 .site-footer { padding-block: var(--d23-space-32) }
 .site-footer span { margin-right: auto }
 small, .meta, .tags, .sample, .eyebrow, figcaption, .site-footer, .section-heading span, code {
@@ -49,17 +49,6 @@ h1, h2 {
 }
 h2 { font-size: var(--d23-type-h2); letter-spacing: -.035em }
 h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.025em }
-.hero {
-  display: grid;
-  grid-template-columns: repeat(12,minmax(0,1fr));
-  align-items: center;
-  gap: var(--gap);
-  padding-block: var(--section);
-}
-.hero > div { grid-column: span 7 }
-.hero figure { grid-column: span 5; text-align: right }
-.hero h1 { font-size: min(var(--d23-type-display), max(3rem, 7vw), 6.5rem) }
-.hero svg { width: 100% }
 .intro, .prose, .entry-card p {
   font: var(--d23-type-editorial)/var(--d23-type-leading-editorial) var(--d23-font-editorial);
   max-width: var(--d23-layout-measure);
@@ -89,16 +78,8 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.025em }
 .button:hover, button:hover { text-decoration: underline }
 .section-block, .page-head, .article { padding-block: var(--section) }
 .section-heading { padding-bottom: var(--d23-space-32); align-items: baseline }
-.section-tile, .entry-card { border-top: 1px solid var(--d23-rule); padding-block: var(--gap) }
-.section-tile {
-  display: grid;
-  grid-template-columns: 1fr 4fr 6fr 1fr;
-  gap: var(--gap);
-  align-items: center;
-}
-.section-tile p { margin: 0; color: var(--d23-muted) }
-.section-tile > :last-child { text-align: right; font-size: 1.5rem }
-.recent, .tool-list, pre { background: var(--d23-surface) }
+.entry-card { border-top: 1px solid var(--d23-rule); padding-block: var(--gap) }
+.tool-list, pre { background: var(--d23-surface) }
 .entry-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: var(--gap) }
 .entry-card p { margin: 12px 0 16px }
 .sample { display: inline-block; padding-inline: 8px; border-left: 3px solid; margin-left: 12px }
@@ -112,26 +93,68 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.025em }
 pre, .prose table { display: block; overflow: auto }
 blockquote { border-left: var(--d23-border-emphasis) solid; margin-inline: 0; padding-left: var(--gap) }
 @media (max-width: 960px) {
-  .hero { grid-template-columns: repeat(8,minmax(0,1fr)) }
-  .hero > div { grid-column: span 5 }
-  .hero figure { grid-column: span 3 }
   .wordmark { gap: 12px }
 }
 @media (max-width: 760px) {
   body { --gap: var(--d23-layout-gutter-mobile) }
   .site-header { display: block; padding-block: 12px }
   .wordmark { width: fit-content }
-  .site-header nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 4px; font-size: .9375rem }
-  .hero { grid-template-columns: repeat(4,minmax(0,1fr)) }
-  .hero > div, .hero figure { grid-column: 1/-1 }
-  .hero figure { width: min(80%, 320px); justify-self: end }
-  .hero h1 { font-size: clamp(2.5rem, 11vw, 4rem) }
-  .section-tile { grid-template-columns: auto 1fr auto; row-gap: 4px }
-  .section-tile p { grid-column: 2; grid-row: 2 }
   .entry-grid { grid-template-columns: 1fr }
   .section-heading { display: grid; gap: 8px }
 }
 @media (max-width: 360px) {
   body { --margin: var(--d23-space-16) }
-  .site-header nav { grid-template-columns: 1fr 1fr }
+  .site-header nav { display: grid; grid-template-columns: repeat(3, 1fr) }
+}
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: var(--d23-space-16);
+  padding-block: var(--d23-space-32);
+}
+.hero h1, .hero .intro { grid-column: 1 / 9 }
+.hero h1 { align-self: end; max-width: 16ch; text-wrap: balance }
+.hero .intro { margin: 0 }
+.hero figure { grid-area: 1 / 9 / 3 / -1; width: min(100%, 256px); place-self: center end }
+.hero svg { width: 100% }
+.shortcuts, .feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  padding-block: var(--d23-space-32);
+  border-bottom: var(--d23-border-normal) solid var(--d23-rule);
+}
+.shortcuts { border-bottom: var(--d23-border-emphasis) solid }
+.shortcuts h2 a, .feed h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--d23-layout-target);
+  gap: var(--d23-space-12);
+  text-decoration: none;
+}
+.home h2 a:hover { text-decoration: underline }
+.shortcuts section:first-child { padding-right: var(--gap); border-right: 1px solid var(--d23-rule) }
+.home p { margin: var(--d23-space-8) 0 0; color: var(--d23-muted) }
+.feed h2 { font-size: clamp(1.5rem, 2vw, 2rem) }
+.feed h2 a { justify-content: start }
+.feed img { margin-block: var(--gap); max-height: 24rem; object-fit: contain }
+.feed .entry-card { padding-top: var(--d23-space-16) }
+.feed > div > :first-child .entry-card { border: 0; padding-top: 0 }
+.home > .back { margin-block: var(--gap); font-size: 1.125rem }
+@media (max-width: 960px) {
+  .hero { grid-template-columns: repeat(8, minmax(0, 1fr)) }
+  .hero h1, .hero .intro { grid-column: 1 / 6 }
+  .hero figure { grid-column: 6 / -1 }
+}
+@media (max-width: 760px) {
+  .site-header nav { column-gap: var(--gap) }
+  .hero { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: var(--d23-space-24) }
+  .hero h1 { grid-column: 1 / -1 }
+  .hero .intro { grid-column: 1 / 4; font-size: 1rem; line-height: 1.55 }
+  .hero figure { grid-area: 2 / 4 / 3 / -1 }
+  .shortcuts, .feed { grid-template-columns: 1fr; gap: var(--d23-space-8); padding-block: var(--gap) }
+  .shortcuts section:first-child { padding: 0 0 var(--gap); border: 0; border-bottom: 1px solid var(--d23-rule) }
+  .shortcuts p { margin: 0 }
 }

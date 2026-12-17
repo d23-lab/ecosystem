@@ -30,3 +30,7 @@ Run `pnpm --filter @d23/archive dev` and open /design/review-02/. Astro injects 
 Compare A and B independently using the wordmark and drawing menus. Each frame loads the real homepage. Changes affect only its local header image and hero SVG. Print the review at actual size for the A4 mark sheet. Check the calibration line with a ruler. The 16 and 32 pixel squares are legibility trials below the normal 64 pixel minimum.
 
 The experimental SVGs use outlined glyphs from the shared licensed fonts. Monolith and Anomaly use Archivo Black, Index uses Source Serif 4 Bold and Instrument uses IBM Plex Mono. The geometry generator takes a zero-based plate number and integer seed. Seed 23 chooses one exception by its remainder modulo each plate's element count. No runtime randomness or animation is used.
+
+## Home and navigation
+
+Home links directly to the built Library and Press apps. Use the combined preview above to open them. Archive alone serves neither application. Writing and Workshop each show up to three recent non-sample entries on Home. Workshop includes Experiments without moving publications or changing URLs. The active menu location follows the publication directory, including legacy single-segment paths. See the [editorial guide](../../docs/CONTENT-MANAGEMENT.md) for the corresponding Studio fields.

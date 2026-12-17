@@ -1,0 +1,13 @@
+---
+import type { publishedEntries } from '../lib/entries';
+interface Props { data: Awaited<ReturnType<typeof publishedEntries>>[number]['data'] }
+const { data: d } = Astro.props;
+---
+{d.photo && <figure>
+  <img src={d.photo} alt={d.photoAlt!} loading="lazy" />
+  {(d.photoCaption || d.photoCredit || d.photoCatalogue || d.photoMetadata) &&
+    <figcaption>
+      {d.photoCaption && <div>{d.photoCaption}</div>}
+      {[d.photoCredit, d.photoCatalogue, d.photoMetadata].filter(Boolean).join(' · ')}
+    </figcaption>}
+</figure>}

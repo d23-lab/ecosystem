@@ -113,54 +113,56 @@ content:
         type: file
         path: apps/archive/src/site/homepage.json
         fields:
-          - name: label
-            label: Label
-            type: string
-            required: true
           - name: first
-            label: Headline · first line
+            label: Headline start
             type: string
             required: true
           - name: second
-            label: Headline · second line
+            label: Headline connector
             type: string
             required: true
           - name: accent
-            label: Emphasised ending
+            label: Headline end
             type: string
             required: true
           - name: intro
-            label: Intro
-            type: text
-            required: true
-          - name: destination
-            label: Button destination
-            type: select
-            required: true
-            options:
-              values: [writing, workshop, experiments, archive, tools]
-          - name: button
-            label: Archive button
+            label: Introduction
             type: string
             required: true
-          - name: figure
-            label: Illustration label
+          - name: library
+            label: Library link
             type: string
             required: true
-          - name: fields
-            label: Sections heading
+          - name: books
+            label: Library description
             type: string
             required: true
-          - name: range
-            label: Sections label
+          - name: press
+            label: Press link
+            type: string
+            required: true
+          - name: layout
+            label: Press description
+            type: string
+            required: true
+          - name: projects
+            label: Workshop heading
             type: string
             required: true
           - name: latest
-            label: Publications heading
+            label: Writing heading
             type: string
             required: true
-          - name: notebook
-            label: Publications label
+          - name: noProjects
+            label: Empty workshop
+            type: string
+            required: true
+          - name: noWriting
+            label: Empty writing
+            type: string
+            required: true
+          - name: button
+            label: Archive link
             type: string
             required: true
       - name: navigation
@@ -174,15 +176,15 @@ content:
             type: object
             required: true
             list:
-              min: 7
-              max: 7
+              min: 5
+              max: 5
             fields:
               - name: destination
                 label: Page
                 type: select
                 required: true
                 options:
-                  values: [writing, workshop, experiments, archive, tools, library, about]
+                  values: [writing, workshop, library, tools, archive]
               - name: label
                 label: Menu label
                 type: string
@@ -414,11 +416,10 @@ content:
             description: Switch off to publish. Repository files are public even while
               drafting.
           - name: featured
-            label: Feature on homepage
+            label: Featured (legacy)
             type: boolean
             default: false
-            description: Featured entries come first in the six homepage places, newest
-              first.
+            description: Retained for compatibility. Recent lists use publication date.
           - name: example
             label: Show sample disclaimer
             type: boolean

@@ -71,6 +71,7 @@ test('production output follows editorial changes and excludes drafts', t => {
   change('homepage', d=>d.intro='Edited introduction');
   change('navigation', d=>{ d.links.reverse(); d.links[0].label='Edited navigation'; });
   change('sections', d=>d.writing.description='Edited section');
+  save('src/content/entries/workshop/sample-test.md', '---\ntitle: Sample fixture\ndescription: Example\ndate: 2030-01-01\ndraft: false\nexample: true\n---\n');
   const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
   for (const dir of ['covers','photographs','illustrations']) save('public/media/'+dir+'/test.png',image);
   save('public/media/attachments/test.pdf','%PDF-1.4');
@@ -102,7 +103,23 @@ attachment: /media/attachments/test.pdf
   execFileSync(process.execPath,['../node_modules/astro/astro.js','build'],{cwd,env:{...process.env,D23_PAGES:'true'}});
   const html = route => read(cwd+'/dist/'+route+'index.html');
   for (const id of sections) assert.ok(html('entry/'+id+'/').includes('<h1>'+id+'</h1>'));
-  assert.match(html(''),/Edited introduction/);
+  const home = html('');
+  assert.match(home,/Edited introduction/);
+  assert.match(home, /class="shortcuts".*href="\/library\/".*href="\/press\/"/s);
+  assert.match(home, /href="\/entry\/experiments\/"/);
+  assert.match(home, /Credit fixture/);
+  assert.doesNotMatch(home, /Sample fixture|href="\/entry\/(tools|archive)\/"/);
+  assert.match(html('workshop/'), /Sample fixture/);
+  assert.match(html('workshop/'), /href="\/entry\/experiments\/"/);
+  for (const id of sections) {
+    const parent = id === 'experiments' ? 'workshop' : id;
+    const nav = html('entry/'+id+'/').match(/<nav.*?<\/nav>/s)[0];
+    assert.equal(nav.match(/aria-current/g)?.length, 1);
+    assert.ok(nav.includes('href="/'+parent+'/" aria-current="location"'));
+  }
+  assert.ok(html('entry/writing/studio-public/').includes('href="/writing/" aria-current="location"'));
+  assert.ok(html('writing/').includes('href="/writing/" aria-current="page"'));
+  assert.ok(html('experiments/').includes('href="/workshop/" aria-current="location"'));
   assert.match(html('about/'), /<nav[^>]*>\s*<a[^>]*>Edited navigation/);
   assert.match(html('writing/'),/Edited section/);
   for (const route of ['','writing/','archive/']) assert.match(html(route),/Public fixture/);

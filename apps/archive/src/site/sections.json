@@ -5,7 +5,7 @@
   },
   "workshop": {
     "title": "Workshop",
-    "description": "Objects, materials and making processes."
+    "description": "Projects and experiments with materials, electronics and software."
   },
   "experiments": {
     "title": "Experiments",
@@ -13,7 +13,7 @@
   },
   "archive": {
     "title": "Archive",
-    "description": "References, collections and documents."
+    "description": "Browse all writing, workshop projects, experiments and tool notes."
   },
   "tools": {
     "title": "Tools",

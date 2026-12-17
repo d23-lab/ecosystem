@@ -4,10 +4,10 @@ import '@d23/design-system/fonts.css';
 import reverse from '@d23/design-system/wordmark-negative.svg?url';
 import mark from '@d23/design-system/wordmark-positive.svg?url';
 import '../styles/global.css';
-import { url, general, navigation, seo, footer } from '../lib/sections';
-interface Props { title: string; full?: boolean; description?: string; }
+import { url, general, navigation, parentSection, seo, footer } from '../lib/sections';
+interface Props { title: string; section?: string; full?: boolean; description?: string; }
 const { title, description = seo.description } = Astro.props;
-const current = Astro.url.pathname;
+const current = Astro.props.section && parentSection(Astro.props.section);
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +25,7 @@ const current = Astro.url.pathname;
     <a class="wordmark" href={url()} aria-label={general.name + ", " + general.tagline + ", " + general.home}>{general.mark === 'D23' ? <img src={mark} width="96" height="31" alt="D23 Lab" /> : general.mark + '.'}<small>{general.tagline}</small></a>
     <nav aria-label={general.menu}>
       {navigation.links.map(({destination, label}) =>
-        <a href={url(destination+'/')} aria-current={current === url(destination+'/') ? 'page' : undefined}>{label}</a>
+        <a href={url(destination+'/')} aria-current={current === destination ? (Astro.url.pathname === url(destination+'/') ? 'page' : 'location') : undefined}>{label}</a>
       )}
     </nav>
   </header>

@@ -20,11 +20,11 @@ Under **Website**, open a form, change the relevant fields and save. These chang
 | Form | Editable content |
 | --- | --- |
 | General settings | Site name, short wordmark, tagline, home and skip links, navigation descriptions, index and entry labels, count label, empty message, sample badge and disclaimer, PDF link label |
-| Homepage | Notebook label, two headline lines and emphasised ending, introduction, button label and destination, drawing label, section and latest publication headings and their companion labels |
-| Navigation | Names and order of all seven menu links. Drag rows to reorder and keep each page exactly once. |
+| Homepage | Headline, introduction, Library and Press links and descriptions, recent headings, empty states and archive link label |
+| Navigation | Names and order of the five menu links (Writing, Workshop, Library, Tools, Archive). Drag rows to reorder and keep each page exactly once. |
 | About | Page label, two heading lines, introduction and formatted body including headings and links |
 | Footer | Closing text and labels for source code, About and Studio |
-| Section descriptions | Heading and summary for each of the five sections, also used on homepage tiles and in search metadata |
+| Section descriptions | Heading and summary for each of the five sections, also used in page metadata |
 | Tools introduction | Development heading, tool descriptions, Press and Library buttons and roadmap label |
 | SEO settings | Homepage, About and missing page browser titles, shared fallback description. The site name follows each title. |
 | Missing page | Error label, heading, explanation and return button |
@@ -33,7 +33,7 @@ Under **Website**, open a form, change the relevant fields and save. These chang
 
 1. Under **Publications**, choose **Writing**, **Workshop**, **Experiments**, **Archive** or **Tools**. Open an existing entry or create one. Choose the section carefully as it forms part of new web addresses. The public Archive lists every published section. Its editing folder holds only Archive records.
 2. Enter a distinctive title, short summary and publication date. The title and summary also supply search metadata. Write in the formatted text editor. Add a category and individual tags if useful. Keep **Show sample disclaimer** on for illustrative examples.
-3. Add media if needed. Enable **Feature on homepage** to give an entry priority. The homepage shows up to six entries, featured first and then other entries. Each group runs newest to oldest. Section pages always use date order.
+3. Add media if needed. Home shows the three newest non-sample publications per list, combining Workshop with Experiments and listing Writing separately. The legacy featured field is preserved but does not affect order. Samples remain in section views and Archive. Keep Experiments files in their original directory. About, GitHub and Pages CMS are in the footer.
 4. Save with **Draft** on to keep the entry off the generated pages. To publish, switch **Draft** off and save. A future date does not schedule publication. To withdraw, switch **Draft** back on and save. Remove links from other pages to withdrawn work in advance.
 5. Check the deployed page, its images and links. Editing the title of an existing entry keeps its address. If a new title conflicts with another created the same day, choose a distinct title.
 
@@ -69,9 +69,9 @@ Remove private EXIF and location data before uploading. The site does not read o
 
 1. Once the release branch is on GitHub, create a temporary branch called studio-acceptance from that revision. For a post-release check use the merged main revision as the starting point. Use **Edit content ↗**, authenticate with GitHub and complete the repository access steps above. Select **studio-acceptance** in Pages CMS before any save. Stop if that branch is unavailable.
 2. Open Homepage, record the introduction and add a recognisable test phrase. Save and reopen. Check GitHub shows the change in apps/archive/src/site/homepage.json on the test branch only. Leave General settings → wordmark as D23 to retain The Anomaly.
-3. In Publications → Writing create a uniquely titled sample. Supply summary, date and body. Enable Draft and Feature on homepage. Choose a cleared public photograph from Photographs. Fill in alt text, caption, credit, catalogue identifier and public metadata. Save and reopen. Confirm all six photograph fields and both switches survived.
+3. In Publications → Writing create a uniquely titled sample. Supply summary, date and body. Enable Draft and the legacy Featured switch. Choose a cleared public photograph from Photographs. Fill in alt text, caption, credit, catalogue identifier and public metadata. Save and reopen. Confirm all six photograph fields and both switches survived.
 4. In a clean checkout of the test branch run `pnpm install --frozen-lockfile`, `pnpm test`, `D23_PAGES=true pnpm build` and `pnpm --filter @d23/archive preview`. Confirm the edited introduction, header, Orbit and footer link. Check the sample is absent from the homepage, Writing and Archive and has no generated entry page.
-5. Turn Draft off in Studio and save. Stop preview, pull the branch, rebuild and preview again. Open the sample from Writing. Verify the image after the text, original colours, alt in the accessibility tree, caption, credit, identifier and metadata. Check Archive and the featured list subject to its six-entry limit.
+5. Turn Draft off in Studio and save. Stop preview, pull the branch, rebuild and preview again. Open the sample from Writing. Verify the image after the text, original colours, alt in the accessibility tree, caption, credit, identifier and metadata. Check Archive. Only non-sample publications qualify for the three latest writing slots.
 6. Restore Draft, save and repeat the absence checks after pulling and rebuilding. Record the tested commit and results. Return Studio to the normal editing branch. Discard the isolated test branch without merging. Uploaded files and Git history can remain public.
 
 ## Library publication
