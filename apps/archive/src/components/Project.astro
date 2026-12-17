@@ -1,0 +1,27 @@
+---
+import type { publishedEntries } from '../lib/entries';
+import { general } from '../lib/sections';
+import Photograph from './Photograph.astro';
+interface Props { entry: Awaited<ReturnType<typeof publishedEntries>>[number] }
+const { data, body } = Astro.props.entry;
+const hasNotes = Boolean(body?.trim());
+---
+<div class="project-layout">
+  <div class="facts">
+    {data.status && <p class="meta" lang="en">{general.status} · <strong>{data.status}</strong></p>}
+    <h2 lang="en">{general.objective}</h2>
+    <p>{data.description}</p>
+    {!!data.materials?.length && <>
+      <h2 lang="en">{general.materials}</h2>
+      <ul>{data.materials.map(item => <li>{item}</li>)}</ul>
+    </>}
+    {data.nextStep && <>
+      <h2 lang="en">{general.nextStep}</h2>
+      <p>{data.nextStep}</p>
+    </>}
+  </div>
+  {(data.photo || hasNotes) && <div>
+    <Photograph data={data} />
+    {hasNotes && <div class="prose"><slot /></div>}
+  </div>}
+</div>

@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { statSync } from 'node:fs';
 
 export function checkMedia(path, library) {
@@ -9,13 +10,23 @@ export function checkMedia(path, library) {
   }
 }
 
+export async function dimensions(path) {
+  checkMedia(path);
+  const { width, height } = (await sharp('public' + path).metadata()).autoOrient;
+  return { width, height };
+}
+
 // Check Markdown images before Astro rewrites image sources.
 export function validateMarkdown() {
-  return function visit(node) {
+  return async function visit(node) {
     if (node.type === 'image' || (node.url?.startsWith('/media/'))) {
       checkMedia(node.url, node.type === 'image' ? 'photographs' : undefined);
       if (node.type === 'image' && !node.alt?.trim()) throw new Error('Add alternative text for ' + node.url);
     }
-    node.children?.forEach(visit);
+    if (node.type === 'image') {
+      node.data ??= {};
+      node.data.hProperties = { ...node.data.hProperties, ...await dimensions(node.url), loading:'lazy' };
+    }
+    for (const child of node.children ?? []) await visit(child);
   };
 }

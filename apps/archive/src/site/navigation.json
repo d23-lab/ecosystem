@@ -9,20 +9,16 @@
       "label": "Workshop"
     },
     {
-      "destination": "experiments",
-      "label": "Experiments"
-    },
-    {
-      "destination": "archive",
-      "label": "Archive"
+      "destination": "library",
+      "label": "Library"
     },
     {
       "destination": "tools",
       "label": "Tools"
     },
     {
-      "destination": "about",
-      "label": "About"
+      "destination": "archive",
+      "label": "Archive"
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { pageCSS, type Layout } from './model';
-import { clean } from './imports';
+import { cleanContent } from './imports';
 import pagedScript from '@paged-polyfill?url';
 
 // Run Paged.js in a fresh document for every revision. Its CSS, internal
@@ -8,9 +8,12 @@ export async function paginate(frame: HTMLIFrameElement, html: string, layout: L
  const doc=frame.contentDocument;
  if(!doc) throw Error('Preview unavailable.');
  doc.open();
- doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{margin:0;background:#d9dbd5}.pagedjs_page{background:white;margin:16px auto;box-shadow:0 2px 8px #0002}@media print{body{background:white}.pagedjs_page{margin:0;box-shadow:none}}</style></head><body></body></html>');
+ const theme=getComputedStyle(frame);
+ const surface=theme.getPropertyValue('--d23-surface').trim() || 'white';
+ const rule=theme.getPropertyValue('--d23-rule').trim() || 'currentColor';
+ doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{margin:0;background:'+surface+'}.pagedjs_page{background:white;margin:16px auto;outline:1px solid '+rule+'}@media screen{#pages{zoom:var(--proof-scale,1)}}@media print{html:not([data-current]) #pages{display:none}body{background:white}.pagedjs_page{margin:0;outline:none;box-shadow:none}}</style></head><body></body></html>');
  doc.close();
- const win=frame.contentWindow as (Window & {PagedConfig?:{auto:boolean};PagedPolyfill?:{preview:(content:HTMLElement,stylesheets:Array<Record<string,string>>,target:HTMLElement)=>Promise<{total:number}>}})|null;
+ const win=frame.contentWindow as (Window & {PagedConfig?:{auto:boolean};PagedPolyfill?:{preview:(content:HTMLElement,stylesheets:Array<Record<string,string>>,target:HTMLElement)=>Promise<{total:number;pages:Array<{removeListeners():void}>}>}})|null;
  if(!win) throw Error('Preview window unavailable.');
  win.PagedConfig={auto:false};
  // Paged.js flows the children of its input. Keep the styled article among them.
@@ -18,7 +21,8 @@ export async function paginate(frame: HTMLIFrameElement, html: string, layout: L
  const source=doc.createElement('article');
  content.append(source);
  source.className='publication';
- source.innerHTML=clean(html);
+ const safe=cleanContent(html);
+ while(safe.firstChild)source.append(safe.firstChild);
  for(const img of source.querySelectorAll('img')){
    const figure=doc.createElement('figure');
    img.replaceWith(figure);
@@ -43,6 +47,9 @@ export async function paginate(frame: HTMLIFrameElement, html: string, layout: L
  await new Promise<void>((resolve,reject)=>{script.onload=()=>resolve();script.onerror=()=>reject(Error('Paged.js failed to load'));doc.head.append(script);});
  if(!win.PagedPolyfill)throw Error('Paged.js unavailable.');
  const result=await win.PagedPolyfill.preview(content,[{'press-layout.css':pageCSS(layout)}],target);
+ // The finished proof has fixed physical dimensions. Only a new manuscript
+ // revision may reflow it. Screen zoom and imposition move the rendered nodes.
+ for (const page of result.pages) page.removeListeners();
  const count=target.querySelectorAll('.pagedjs_page').length;
  if(!count)throw Error('No pages generated.');
  return count || result.total;

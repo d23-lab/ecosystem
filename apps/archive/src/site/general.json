@@ -1,7 +1,7 @@
 {
   "name": "D23 Lab",
   "mark": "D23",
-  "tagline": "LAB / ARCHIVE",
+  "tagline": "LAB",
   "home": "home",
   "skip": "Skip to content",
   "menu": "Main navigation",
@@ -12,5 +12,20 @@
   "empty": "No entries have been published yet.",
   "sample": "Sample",
   "notice": "Sample content · not a published work by the author.",
-  "pdf": "Download PDF"
+  "pdf": "Download PDF",
+  "search": "Search the archive",
+  "section": "Section",
+  "tag": "Tag",
+  "year": "Year",
+  "all": "All",
+  "clear": "Clear filters",
+  "noResults": "No publications match these filters.",
+  "updated": "Updated",
+  "minutes": "min read",
+  "objective": "Objective",
+  "materials": "Materials and components",
+  "nextStep": "Next step",
+  "related": "Related reading",
+  "topics": "Topics",
+  "status": "Project status"
 }

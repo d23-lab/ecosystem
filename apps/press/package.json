@@ -12,6 +12,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@d23/design-system": "workspace:*",
     "@tiptap/react": "^2.27.0",
     "@tiptap/starter-kit": "^2.27.0",
     "@tiptap/extension-image": "^2.27.0",

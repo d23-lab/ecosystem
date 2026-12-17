@@ -9,11 +9,12 @@ import descriptions from '../site/sections.json';
 
 export const ids = ['writing','workshop','experiments','archive','tools'] as const;
 const destinations = new Set(navigation.links.map(link => link.destination));
-if (navigation.links.length !== ids.length + 1 ||
-    ![...ids, 'about'].every(id => destinations.has(id))) {
+const menu = ['writing', 'workshop', 'library', 'tools', 'archive'];
+if (navigation.links.length !== menu.length ||
+    !menu.every(id => destinations.has(id))) {
   throw new Error('Navigation must include each page exactly once.');
 }
-if (!ids.some(id => id === homepage.destination)) throw new Error('Invalid homepage destination');
+export const parentSection = (id: string) => id === 'experiments' ? 'workshop' : id;
 export type Section = typeof ids[number];
 export const sections = ids.map((id,i) => ({
   id, number: String(i+1).padStart(2,'0'), ...descriptions[id]

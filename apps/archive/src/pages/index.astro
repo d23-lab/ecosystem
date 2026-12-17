@@ -1,16 +1,54 @@
 ---
+import Photograph from '../components/Photograph.astro';
 import Study from '../components/Study.astro';
 import Base from '../layouts/Base.astro';
 import EntryCard from '../components/EntryCard.astro';
-import { sections, homepage as home, seo, general, url } from '../lib/sections';
+import { homepage as home, parentSection, seo, url } from '../lib/sections';
 import { publishedEntries } from '../lib/entries';
-const entries = (await publishedEntries()).sort((a,b) => Number(b.data.featured) - Number(a.data.featured));
+
+const entries = (await publishedEntries()).filter(entry => !entry.data.example);
+const tools = [
+  { path: 'library/', title: home.library, description: home.books },
+  { path: 'press/', title: home.press, description: home.layout },
+];
+const lists = [
+  { section: 'workshop', title: home.projects, empty: home.noProjects },
+  { section: 'writing', title: home.latest, empty: home.noWriting },
+];
 ---
-<Base full title={seo.home}>
-  <section data-d23-theme="dark"><div class="wrap hero">
-    <div><p class="eyebrow"><span class="dot"></span> {home.label}</p><h1>{home.first}  {home.second} {home.accent}</h1><p class="intro">{home.intro}</p><a class="button" href={url(home.destination+'/')}>{home.button} <span aria-hidden="true">↗</span></a></div>
-    <figure><Study /><figcaption>{home.figure}</figcaption></figure>
-  </div></section>
-  <section class="wrap section-block"><div class="section-heading"><h2>{home.fields}</h2><span>{home.range}</span></div><div class="section-grid">{sections.map(s => <a class="section-tile" href={url(s.id+'/')}><span class="meta">{s.number}</span><h3>{s.title}</h3><p>{s.description}</p><span aria-hidden="true">↗</span></a>)}</div></section>
-  <section class="recent"><div class="wrap section-block"><div class="section-heading"><h2>{home.latest}</h2><span>{home.notebook}</span></div>{!entries.length && <p>{general.empty}</p>}<div class="entry-grid">{entries.slice(0,6).map(entry => <EntryCard entry={entry} />)}</div></div></section>
+<Base full title={seo.home} description={home.intro}>
+  <div data-d23-theme="dark">
+    <div class="wrap hero">
+      <h1>{home.first} {home.second} {home.accent}</h1>
+      <p class="intro">{home.intro}</p>
+      <figure aria-hidden="true"><Study /></figure>
+    </div>
+  </div>
+  <div class="wrap home">
+    <div class="shortcuts">
+      {tools.map(tool => (
+        <section>
+          <h2><a href={url(tool.path)}>{tool.title} <span aria-hidden="true">↗</span></a></h2>
+          <p>{tool.description}</p>
+        </section>
+      ))}
+    </div>
+    {lists.map(list => {
+      const latest = entries.filter(entry => parentSection(entry.data.section) === list.section).slice(0, 3);
+      return (
+        <section class="feed">
+          <h2><a href={url(list.section + '/')}>{list.title} <span aria-hidden="true">→</span></a></h2>
+          <div>
+            {latest.length ? latest.map(entry => (
+              <div>
+                <Photograph data={entry.data} />
+                <EntryCard entry={entry} />
+              </div>
+            )) : <p>{list.empty}</p>}
+          </div>
+        </section>
+      );
+    })}
+    <a class="back" href={url('archive/')}>{home.button} →</a>
+  </div>
 </Base>

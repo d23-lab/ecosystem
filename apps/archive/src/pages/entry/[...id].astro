@@ -1,32 +1,50 @@
 ---
+import { dimensions } from '../../../media.mjs';
+import Photograph from '../../components/Photograph.astro';
+import Project from '../../components/Project.astro';
+import Tags from '../../components/Tags.astro';
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
-import { publishedEntries, formatDate } from '../../lib/entries';
+import { publicationLinks, formatDate } from '../../lib/entries';
 import { sections, url, general } from '../../lib/sections';
+import { proseText, readingMinutes } from '../../lib/editorial';
+
 export async function getStaticPaths() {
-  return (await publishedEntries()).map(entry => ({params:{id:entry.path},props:{entry}}));
+  const { entries, links } = await publicationLinks();
+  return entries.map(entry => ({params:{id:entry.path},props:{entry, links:links(entry.id)}}));
 }
-const { entry } = Astro.props;
+const { entry, links } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
-const section = sections.find(s=>s.id===entry.data.section);
+const section = sections.find(s => s.id === d.section);
+const technical = d.section === 'workshop' || d.section === 'experiments';
+const writing = d.section === 'writing';
+const language = new Intl.DisplayNames(['en'], {type:'language'}).of(d.language);
 ---
-<Base title={entry.data.title} description={entry.data.description}>
-  <article class="article">
-    <a class="back" href={url(entry.data.section+'/')}>← {section?.title}</a>
-    <header class="page-head"><p class="eyebrow">{section?.title} / <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time></p><h1>{entry.data.title}</h1><p class="intro">{entry.data.description}</p>{entry.data.example && <p class="sample">{general.notice}</p>}</header>
-    {d.cover && <figure><img src={d.cover} alt={d.alt!} />{d.caption && <figcaption>{d.caption}</figcaption>}</figure>}
-    <div class="prose"><Content /></div>
-    {d.photo && <figure>
-      <img src={d.photo} alt={d.photoAlt!} loading="lazy" />
-      {(d.photoCaption || d.photoCredit || d.photoCatalogue || d.photoMetadata) &&
-        <figcaption>
-          {d.photoCaption && <div>{d.photoCaption}</div>}
-          {[d.photoCredit, d.photoCatalogue, d.photoMetadata].filter(Boolean).join(' · ')}
-        </figcaption>}
-    </figure>}
-    {d.illustration && <figure><img src={d.illustration} alt={d.illustrationAlt!} />{d.illustrationCaption && <figcaption>{d.illustrationCaption}</figcaption>}</figure>}
-    {d.attachment && <a href={d.attachment}>{general.pdf}</a>}
-    <div class="tags">{d.category && <span>{d.category}</span>}{entry.data.tags.map(tag=><span>#{tag}</span>)}</div>
+<Base section={d.section} title={d.title} description={d.description} language={d.language}>
+  <article class:list={['article', { technical, writing }]}>
+    <a class="back" lang="en" href={url(d.section+'/')}>← {section?.title}</a>
+    <header class="page-head">
+      <p class="eyebrow" lang="en">
+        <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {language}
+        {writing && <span> · {readingMinutes(proseText(entry.rendered?.html ?? entry.body ?? ''), d.language)} {general.minutes}</span>}
+        {d.updated && <span> · {general.updated} <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></span>}
+      </p>
+      <h1>{d.title}</h1>
+      {!technical && <p class="intro">{d.description}</p>}
+      {d.example && <p class="sample" lang="en">{general.notice}</p>}
+    </header>
+    {d.cover && <figure><img src={d.cover} {...await dimensions(d.cover)} alt={d.alt!} />{d.caption && <figcaption>{d.caption}</figcaption>}</figure>}
+    {technical ? <Project entry={entry}><Content /></Project> : <>
+      <div class="prose"><Content /></div>
+      <Photograph data={d} />
+    </>}
+    {d.illustration && <figure><img src={d.illustration} {...await dimensions(d.illustration)} loading="lazy" alt={d.illustrationAlt!} />{d.illustrationCaption && <figcaption>{d.illustrationCaption}</figcaption>}</figure>}
+    {d.attachment && <a lang="en" href={d.attachment}>{general.pdf}</a>}
+    <Tags category={d.category} tags={d.tags} />
+    {links.length > 0 && <section lang="en">
+      <h2>{general.related}</h2>
+      <ul>{links.map(link => <li><a href={link.href}>{link.title}</a></li>)}</ul>
+    </section>}
   </article>
 </Base>

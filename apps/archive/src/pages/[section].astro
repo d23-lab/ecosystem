@@ -1,18 +1,27 @@
 ---
+import ArchiveSearch from '../components/ArchiveSearch.astro';
 import Base from '../layouts/Base.astro';
 import EntryCard from '../components/EntryCard.astro';
-import { sections, general, tools, url } from '../lib/sections';
+import { sections, parentSection, general, tools, url } from '../lib/sections';
 import { publishedEntries } from '../lib/entries';
 export async function getStaticPaths() {
   return sections.map(section => ({ params: { section: section.id }, props: { section } }));
 }
 const { section } = Astro.props;
 const all = await publishedEntries();
-const entries = section.id === 'archive' ? all : all.filter(entry => entry.data.section === section.id);
+const entries = section.id === 'archive' ? all : all.filter(entry => entry.data.section === section.id || parentSection(entry.data.section) === section.id);
 ---
-<Base title={section.title} description={section.description}>
+<Base section={section.id} title={section.title} description={section.description}>
   <header class="page-head"><p class="eyebrow">{general.index} / {section.number}</p><h1>{section.title}<span>.</span></h1><p class="intro">{section.description}</p></header>
-  {section.id === 'archive' && <nav class="filter-links" aria-label={general.browse}>{sections.filter(s=>s.id!=='archive').map(s=><a href={url(s.id+'/')}>{s.title} ↗</a>)}</nav>}
-  {section.id === 'tools' && <div class="tool-list"><h2>{tools.heading}</h2><p>{tools.description}</p><a class="button" href={url("press/")}>{tools.press}</a> <a href="https://github.com/d23-lab/ecosystem/blob/main/ROADMAP.md">{tools.roadmap}</a></div>}
-  <section class="section-block"><div class="section-heading"><h2>{general.entries}</h2><span>{entries.length} {general.count}</span></div>{entries.length ? <div class="entry-grid">{entries.map(entry=><EntryCard entry={entry}/>)}</div> : <p>{general.empty}</p>}</section>
+  {section.id === 'workshop' && <a class="back" href={url('experiments/')}>{sections.find(s => s.id === 'experiments')?.title} →</a>}
+  {section.id === 'archive' && entries.length > 0 && <ArchiveSearch entries={entries} />}
+  {section.id === 'tools' && <div class="tool-list"><h2>{tools.heading}</h2><p>{tools.description}</p><a class="button" href={url("press/")}>{tools.press}</a> <a class="button" href={url("library/")}>{tools.library}</a> <a href="https://github.com/d23-lab/ecosystem/blob/main/ROADMAP.md">{tools.roadmap}</a></div>}
+  <section class="section-block" id="entries">
+    <div class="section-heading">
+      <h2>{general.entries}</h2>
+      <span role="status"><span id="entry-count">{entries.length}</span> {general.count}</span>
+    </div>
+    {entries.length ? <div class="entry-grid">{entries.map(entry=><EntryCard entry={entry}/>)}</div> : <p>{general.empty}</p>}
+    {section.id === 'archive' && <p id="no-results" hidden>{general.noResults}</p>}
+  </section>
 </Base>

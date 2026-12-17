@@ -44,7 +44,7 @@ media:
       - pdf
 content:
   - name: website
-    label: Website
+    label: Website settings
     type: group
     items:
       - name: general
@@ -108,59 +108,121 @@ content:
             label: Attachment link
             type: string
             required: true
+          - name: search
+            label: Search the archive
+            type: string
+            required: true
+          - name: section
+            label: Section
+            type: string
+            required: true
+          - name: tag
+            label: Tag
+            type: string
+            required: true
+          - name: year
+            label: Year
+            type: string
+            required: true
+          - name: all
+            label: All
+            type: string
+            required: true
+          - name: clear
+            label: Clear filters
+            type: string
+            required: true
+          - name: noResults
+            label: No publications match these filters.
+            type: string
+            required: true
+          - name: updated
+            label: Updated
+            type: string
+            required: true
+          - name: minutes
+            label: min read
+            type: string
+            required: true
+          - name: objective
+            label: Objective
+            type: string
+            required: true
+          - name: materials
+            label: Materials and components
+            type: string
+            required: true
+          - name: nextStep
+            label: Next step
+            type: string
+            required: true
+          - name: related
+            label: Related reading heading
+            type: string
+            required: true
+          - name: topics
+            label: Topics heading
+            type: string
+            required: true
+          - name: status
+            label: Project status
+            type: string
+            required: true
       - name: homepage
         label: Homepage
         type: file
         path: apps/archive/src/site/homepage.json
         fields:
-          - name: label
-            label: Label
-            type: string
-            required: true
           - name: first
-            label: Headline · first line
+            label: Headline start
             type: string
             required: true
           - name: second
-            label: Headline · second line
+            label: Headline connector
             type: string
             required: true
           - name: accent
-            label: Emphasised ending
+            label: Headline end
             type: string
             required: true
           - name: intro
-            label: Intro
-            type: text
-            required: true
-          - name: destination
-            label: Button destination
-            type: select
-            required: true
-            options:
-              values: [writing, workshop, experiments, archive, tools]
-          - name: button
-            label: Archive button
+            label: Introduction
             type: string
             required: true
-          - name: figure
-            label: Illustration label
+          - name: library
+            label: Library link
             type: string
             required: true
-          - name: fields
-            label: Sections heading
+          - name: books
+            label: Library description
             type: string
             required: true
-          - name: range
-            label: Sections label
+          - name: press
+            label: Press link
+            type: string
+            required: true
+          - name: layout
+            label: Press description
+            type: string
+            required: true
+          - name: projects
+            label: Workshop heading
             type: string
             required: true
           - name: latest
-            label: Publications heading
+            label: Writing heading
             type: string
             required: true
-          - name: notebook
-            label: Publications label
+          - name: noProjects
+            label: Empty workshop
+            type: string
+            required: true
+          - name: noWriting
+            label: Empty writing
+            type: string
+            required: true
+          - name: button
+            label: Archive link
             type: string
             required: true
       - name: navigation
@@ -174,15 +236,15 @@ content:
             type: object
             required: true
             list:
-              min: 6
-              max: 6
+              min: 5
+              max: 5
             fields:
               - name: destination
                 label: Page
                 type: select
                 required: true
                 options:
-                  values: [writing, workshop, experiments, archive, tools, about]
+                  values: [writing, workshop, library, tools, archive]
               - name: label
                 label: Menu label
                 type: string
@@ -208,8 +270,7 @@ content:
             label: Introduction
             type: text
             required: true
-          - &a1
-            name: body
+          - name: body
             label: Main text
             type: rich-text
             required: true
@@ -323,6 +384,10 @@ content:
             label: Press
             type: string
             required: true
+          - name: library
+            label: Library
+            type: string
+            required: true
           - name: roadmap
             label: Roadmap
             type: string
@@ -369,114 +434,161 @@ content:
             label: Button
             type: string
             required: true
-  - name: publications
-    label: Publications
+  - name: writing
+    label: Writing
+    type: collection
+    path: apps/archive/src/content/entries/writing
+    subfolders: false
+    filename:
+      template: "{year}-{month}-{day}-{primary}.md"
+      field: false
+    operations:
+      rename: false
+    view:
+      fields: [title, date, draft]
+      sort: [date, title, updated]
+      search: [title, description, tags, category]
+      default:
+        sort: date
+        order: desc
+    fields: &editorial
+      - &field_title
+        name: title
+        label: Title
+        type: string
+        required: true
+      - &field_description
+        name: description
+        label: Summary
+        type: text
+        required: true
+        description: Shown on cards and in search results.
+      - &field_date
+        name: date
+        label: Publication date
+        type: date
+        required: true
+        description: Sets display order. Future dates do not delay publication.
+      - &field_draft
+        name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: Switch off to publish. Repository files are public even while
+          drafting.
+      - &field_language
+        name: language
+        label: Language
+        type: string
+        description: BCP 47 code such as en, es or ca. Leave blank for English.
+      - &field_updated
+        name: updated
+        label: Last updated
+        type: date
+        default: ""
+        description: Optional revision date. Publication order uses the original date.
+      - &field_tags
+        name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Reuse existing spellings for archive filters.
+      - &field_related
+        name: related
+        label: Related entries and editions
+        type: string
+        list: true
+        description: "Use section/filename without .md or book: followed by the public edition ID. Only published targets are allowed."
+      - &field_category
+        name: category
+        label: Category
+        type: string
+      - &field_body
+        name: body
+        label: Markdown body
+        type: rich-text
+        required: true
+        description: Start with the text. Use heading level two for sections.
+        options:
+          media: photographs
+      - &field_cover
+        name: cover
+        label: Cover image
+        type: image
+        options:
+          media: covers
+        description: Include alternative text below.
+      - &field_alt
+        name: alt
+        label: Cover alternative text
+        type: string
+      - &field_caption
+        name: caption
+        label: Cover caption
+        type: text
+      - &field_illustration
+        name: illustration
+        label: Illustration
+        type: image
+        options:
+          media: illustrations
+        description: Appears after the text. Include alternative text below.
+      - &field_illustrationAlt
+        name: illustrationAlt
+        label: Illustration alternative text
+        type: string
+      - &field_illustrationCaption
+        name: illustrationCaption
+        label: Illustration caption
+        type: text
+      - &field_photo
+        name: photo
+        label: Documentary photograph
+        type: image
+        options:
+          media: photographs
+        description: Optional. Supply alternative text and remove private metadata before upload.
+      - &field_photoAlt
+        name: photoAlt
+        label: Photograph alternative text
+        type: string
+      - &field_photoCaption
+        name: photoCaption
+        label: Photograph caption
+        type: text
+      - &field_photoCredit
+        name: photoCredit
+        label: Photographer or credit
+        type: string
+      - &field_photoCatalogue
+        name: photoCatalogue
+        label: Catalogue identifier
+        type: string
+      - &field_photoMetadata
+        name: photoMetadata
+        label: Public metadata (date, materials or process)
+        type: text
+      - &field_attachment
+        name: attachment
+        label: PDF attachment
+        type: file
+        options:
+          media: attachments
+      - &field_example
+        name: example
+        label: Show sample disclaimer
+        type: boolean
+        default: false
+      - &field_featured
+        name: featured
+        label: Featured (legacy)
+        type: boolean
+        default: false
+        description: Retained for compatibility. Recent lists use publication date.
+  - name: projects
+    label: Workshop and experiments
     type: group
     items:
-      - name: writing
-        label: Writing
-        type: collection
-        path: apps/archive/src/content/entries/writing
-        subfolders: false
-        filename:
-          template: "{year}-{month}-{day}-{primary}.md"
-          field: false
-        operations:
-          rename: false
-        view:
-          fields:
-            - title
-            - date
-            - draft
-        fields: &a2
-          - name: title
-            label: Title
-            type: string
-            required: true
-          - name: description
-            label: Summary
-            type: text
-            required: true
-            description: Shown on cards and in search results.
-          - name: date
-            label: Publication date
-            type: date
-            required: true
-            description: Sets display order. Future dates do not delay publication.
-          - name: draft
-            label: Draft
-            type: boolean
-            default: true
-            description: Switch off to publish. Repository files are public even while
-              drafting.
-          - name: featured
-            label: Feature on homepage
-            type: boolean
-            default: false
-            description: Featured entries come first in the six homepage places, newest
-              first.
-          - name: example
-            label: Show sample disclaimer
-            type: boolean
-            default: false
-          - name: category
-            label: Category
-            type: string
-          - name: tags
-            label: Tags
-            type: string
-            list: true
-          - name: cover
-            label: Cover image
-            type: image
-            options:
-              media: covers
-            description: Include alternative text below.
-          - name: alt
-            label: Cover alternative text
-            type: string
-          - name: caption
-            label: Cover caption
-            type: text
-          - name: illustration
-            label: Illustration
-            type: image
-            options:
-              media: illustrations
-            description: Appears after the text. Include alternative text below.
-          - name: illustrationAlt
-            label: Illustration alternative text
-            type: string
-          - name: illustrationCaption
-            label: Illustration caption
-            type: text
-          - name: photo
-            label: Documentary photograph
-            type: image
-            options:
-              media: photographs
-            description: Optional. Supply alternative text and remove private metadata before upload.
-          - name: photoAlt
-            label: Photograph alternative text
-            type: string
-          - name: photoCaption
-            label: Photograph caption
-            type: text
-          - name: photoCredit
-            label: Photographer or credit
-            type: string
-          - name: photoCatalogue
-            label: Catalogue identifier
-            type: string
-          - name: photoMetadata
-            label: Public metadata (date, materials or process)
-            type: text
-          - name: attachment
-            label: PDF attachment
-            type: file
-            options:
-              media: attachments
-          - *a1
       - name: workshop
         label: Workshop
         type: collection
@@ -488,11 +600,62 @@ content:
         operations:
           rename: false
         view:
-          fields:
-            - title
-            - date
-            - draft
-        fields: *a2
+          fields: [title, date, status, draft]
+          sort: [date, title, updated]
+          search: [title, description, tags, category]
+          default:
+            sort: date
+            order: desc
+        fields: &technical
+          - *field_title
+          - name: description
+            label: Objective
+            type: text
+            required: true
+            description: One sentence on what you are trying to make or test. Also used as the summary.
+          - *field_date
+          - *field_draft
+          - name: status
+            label: Project status
+            type: select
+            options:
+              values: [Planned, In progress, Paused, Complete]
+            description: A project in progress can be public. Draft controls publication.
+          - *field_language
+          - *field_updated
+          - *field_tags
+          - *field_related
+          - *field_category
+          - name: body
+            label: Process, results and problems
+            type: rich-text
+            required: false
+            description: Leave blank for a first record. Add headings for process, results and problems as work progresses.
+            options:
+              media: photographs
+          - name: materials
+            label: Materials and components
+            type: string
+            list: true
+          - name: nextStep
+            label: Next step
+            type: text
+            description: Optional. What will you try next?
+          - *field_cover
+          - *field_alt
+          - *field_caption
+          - *field_illustration
+          - *field_illustrationAlt
+          - *field_illustrationCaption
+          - *field_photo
+          - *field_photoAlt
+          - *field_photoCaption
+          - *field_photoCredit
+          - *field_photoCatalogue
+          - *field_photoMetadata
+          - *field_attachment
+          - *field_example
+          - *field_featured
       - name: experiments
         label: Experiments
         type: collection
@@ -504,11 +667,17 @@ content:
         operations:
           rename: false
         view:
-          fields:
-            - title
-            - date
-            - draft
-        fields: *a2
+          fields: [title, date, status, draft]
+          sort: [date, title, updated]
+          search: [title, description, tags, category]
+          default:
+            sort: date
+            order: desc
+        fields: *technical
+  - name: publications
+    label: Publications and documents
+    type: group
+    items:
       - name: archive
         label: Archive
         type: collection
@@ -520,11 +689,13 @@ content:
         operations:
           rename: false
         view:
-          fields:
-            - title
-            - date
-            - draft
-        fields: *a2
+          fields: [title, date, draft]
+          sort: [date, title, updated]
+          search: [title, description, tags, category]
+          default:
+            sort: date
+            order: desc
+        fields: *editorial
       - name: tools
         label: Tools
         type: collection
@@ -536,8 +707,46 @@ content:
         operations:
           rename: false
         view:
-          fields:
-            - title
-            - date
-            - draft
-        fields: *a2
+          fields: [title, date, draft]
+          sort: [date, title, updated]
+          search: [title, description, tags, category]
+          default:
+            sort: date
+            order: desc
+        fields: *editorial
+  - name: library
+    label: Library
+    type: group
+    items:
+      - name: publicCatalogue
+        label: Public catalogue JSON only
+        type: file
+        path: apps/library/data/catalogue.json
+      - name: candidates
+        label: Reviewed gifts and wishlist
+        type: file
+        path: apps/library/data/candidates.json
+        fields:
+          - { name: schemaVersion, label: Format version (keep 1), type: number, required: true }
+          - { name: preferredLanguages, label: Preferred languages, type: string, list: true }
+          - name: entries
+            label: Reviewed books
+            type: object
+            list: true
+            fields:
+              - { name: id, label: Unique stable ID, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: authorCredit, label: Authors, type: string }
+              - { name: isbn, label: ISBN, type: string }
+              - { name: publisher, label: Publisher, type: string }
+              - { name: publicationYear, label: Publication year, type: number }
+              - { name: language, label: Language, type: string }
+              - { name: authorId, label: Author ID, type: string }
+              - { name: workId, label: Work ID, type: string }
+              - { name: authorAliases, label: Author aliases, type: string, list: true }
+              - { name: alternativeTitles, label: Alternative titles, type: string, list: true }
+              - { name: series, label: Series, type: string }
+              - { name: volume, label: Volume, type: number }
+              - { name: wishlist, label: On wishlist, type: boolean }
+              - { name: review, label: Possible translation or edition, type: boolean }
+              - { name: source, label: Public source or reference, type: string }

@@ -145,6 +145,8 @@ test('move, resize and reopen an illustrated manuscript',async ({page},info)=>{
   await expect(editor.locator('p + figure')).toHaveCount(1);
   await editor.locator('figure').click();
   await page.getByLabel('Width (%)').fill('80');
+  await expect(page.getByLabel('Width (%)')).toHaveValue('80');
+  await editor.locator('.se').hover();
   const before=await picture.boundingBox();
   const handle=await editor.locator('.se').boundingBox();
   const x=handle!.x+7,y=handle!.y+7;

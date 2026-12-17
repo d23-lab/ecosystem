@@ -1,14 +1,15 @@
 {
-  "label": "OPEN NOTEBOOK / VOL. 01",
   "first": "Ideas, objects",
   "second": "and",
   "accent": "territories.",
-  "intro": "An independent laboratory for writing, making, experimenting and sharing. An archive that grows with the things we make.",
-  "destination": "archive",
-  "button": "Explore the archive",
-  "figure": "FIG. 01 / FIELD NOTES",
-  "fields": "Fields of practice",
-  "range": "INDEX / 01—05",
-  "latest": "Latest entries",
-  "notebook": "DIGITAL NOTEBOOK"
+  "intro": "Read essays and fiction, follow projects from the workshop and try the tools we build at D23 Lab.",
+  "library": "Library",
+  "books": "Search the book collection by title, author or ISBN.",
+  "press": "D23 Press",
+  "layout": "Lay out a zine and print it from your browser.",
+  "projects": "Recent workshop projects",
+  "latest": "Latest writing",
+  "noProjects": "No projects published yet.",
+  "noWriting": "No texts published yet.",
+  "button": "Browse the full archive"
 }
