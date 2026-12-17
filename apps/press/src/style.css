@@ -109,3 +109,10 @@ input[type=range],input[type=checkbox] { accent-color:var(--d23-fg); padding:0; 
 .nw,.se{cursor:nwse-resize}.ne,.sw{cursor:nesw-resize}
 .tiptap .drop-before{box-shadow:0 -3px var(--d23-fg)}
 .tiptap .drop-after{box-shadow:0 3px var(--d23-fg)}
+.inspector .check { display:flex; align-items:center; gap:8px; margin-bottom:4px }
+.inspector .check input { width:auto }
+.production { font:var(--d23-type-meta)/1.5 var(--d23-font-mono); margin-bottom:var(--d23-space-12) }
+.production p { margin:4px 0 }
+.production svg { display:block; width:min(100%, 300px); margin:16px auto }
+.production summary { display:list-item; padding:12px 0 }
+.proof-actions label { flex-wrap:wrap; min-width:0 }

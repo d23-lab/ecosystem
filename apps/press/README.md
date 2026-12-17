@@ -24,14 +24,45 @@ Use one tab. A conflicting tab cannot silently replace a newer snapshot. Export 
 
 ## Project format
 
-[Press project format](../../docs/project-format.md) documents the unchanged version 1 contract. Only embedded raster images are retained. External image URLs are removed. A document or individual image may be up to 20 MiB. The complete JSON file must fit within 30,000,000 UTF-8 bytes, including base64 expansion. If the combined project grows too large, keep the editor open, undo the last insertion, use smaller images or split the manuscript. Local saving and export cannot complete over that limit. Keep the original assets separately.
+[Press project format](../../docs/project-format.md) documents the backwards-compatible version 1 contract. Only embedded raster images are retained. External image URLs are removed. A document or individual image may be up to 20 MiB. The complete JSON file must fit within 30,000,000 UTF-8 bytes, including base64 expansion. If the combined project grows too large, keep the editor open, undo the last insertion, use smaller images or split the manuscript. Local saving and export cannot complete over that limit. Keep the original assets separately.
 
 ## Preview and print
 
 **Auto preview** waits for a pause in editing. Turn it off when working on long or illustrated publications and choose **Update preview** when ready. Changes still save locally in manual mode. An older proof may remain visible with an out-of-date notice. **Print / PDF** is available only for the current completed proof. On narrow screens the finished proof fits the frame. Print uses the chosen physical page size. Disable headers, footers and page scaling in the browser print dialogue.
 
+## Make a publication
+
+Export a backup, then choose **Editorial preset** and confirm the layout change. The manuscript stays editable. Microessay starts with Georgia on A5 for longer reading. Field notes uses compact A6 pages for notes and inline images. One-sheet minizine starts a fresh panel at each Heading 1. Adjust **New page at H1**, **Page numbers**, margins and type as needed. Long sections can span panels.
+
+Use **Output → Reading order** to check every page, then select the imposed output to inspect the actual sheet faces. Blank panels are labelled on screen only. Choose **Print imposed sheets** and use the browser dialogue to print or save as PDF. Reopen the project JSON to edit again.
+
+| Reading page | Landscape stock in mm | Printing |
+| --- | --- | --- |
+| Mini 74.25 × 105 | A4 297 × 210 | Single-sided |
+| A6 | A5 210 × 148 | Duplex |
+| A5 | A4 297 × 210 | Duplex |
+| A4 | A3 420 × 297 | Duplex |
+
+Choose actual size (100%), one page per side, zero added margins and no headers or footers. Disable fit, booklet and multiple-page modes in the driver. Check for clipping around the printer's unprintable edges.
+
+### Single sheet
+
+Open the [synthetic eight-page proof](../../examples/press/fold-test.press.json). Check pages 01–08 in reading order. Shorter manuscripts gain trailing blank panels for printing. A ninth page blocks single-sheet printing until you shorten the text or change format.
+
+1. Print one imposed A4 face. With page 01 at bottom right, the top row reads 5, 4, 3, 2 upside down and the bottom row 6, 7, 8, 1 upright.
+2. Follow **Fold and cut guide** on screen. Crease at 74.25, 148.5 and 222.75 mm from the left and 105 mm from the top (dashes). Unfold. Cut only the solid horizontal segment between the first and third vertical creases at mid-height.
+3. Fold lengthwise with ink outside. Push the short ends together until the slit opens into a diamond, collapse into a cross and wrap page 01 around as the front cover. See the [San Diego Public Library folding guide](https://www.sandiego.gov/sites/default/files/2024-05/2024_handout_how-to-make-a-zine.pdf).
+
+### Nested booklet
+
+In the same proof change **Paper size** to A5, keep H1 breaks and enable page numbers. Select imposed booklet. Press pads to a multiple of four with blank pages after the text. Check the last page if you want a printed back cover.
+
+Print landscape duplex, flipping on the short edge. Check the first sheet front (8, 1) and back (2, 7) before printing the inner sheet (6, 3 and 4, 5). If the back is inverted, change the driver's flip setting and retest. Fold each sheet down the vertical centre with the front outside. Nest sheet two inside sheet one and repeat in ascending sheet order.
+
+**Physical validation pending.** Measure stock and folds with a ruler. A folded A4 half is 148.5 × 210 mm, with a 148 mm A5 page centred on each half. Check the printed panel spacing against the PDF at actual size, duplex registration, margins, upright TOP arrows, uninterrupted 01–08 order and cover positions before a print run. Automated Chromium PDF checks cannot verify printer scaling, feed direction or folding.
+
 ## Limitations
-Semantic DOCX conversion, not fidelity to Word layout. Complex tables, equations, footnotes, tracked changes and floating objects are not faithfully supported; review imported text. Continuous editor, not direct editing on paginated sheets. Two-column pagination experimental. Browser print dialog creates PDF, not direct PDF generation. No booklet imposition, bleed, crop marks, custom fonts, cover designer, undo across imports or manual page positioning yet. Physical print dimensions and cross-browser behaviour need manual verification. No backend, accounts, telemetry or paid AI APIs.
+Semantic DOCX conversion, not fidelity to Word layout. Complex tables, equations, footnotes, tracked changes and floating objects are not faithfully supported; review imported text. Continuous editor, not direct editing on paginated sheets. Two-column pagination experimental. Browser print dialog creates PDF, not direct PDF generation. No creep compensation, bleed, crop marks, custom fonts, cover designer, undo across imports or manual page positioning yet. Physical print dimensions and cross-browser behaviour need manual verification. No backend, accounts, telemetry or paid AI APIs.
 
 Deployment: Vite build uses relative assets and can run independently. Initial public route /press/ is assembled into the Archive Pages artifact; no additional DNS or hosting needed.
 

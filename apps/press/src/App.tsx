@@ -10,6 +10,7 @@ import {
   fontStack,
   fonts,
   paper,
+  presets,
   parseProject,
   sample,
   type Layout,
@@ -42,7 +43,7 @@ export default function App({ session }: { session: Session }) {
     cached.current ??= active.current.getHTML();
     return { type: 'd23-press', schemaVersion: 1, ...meta.current, html: cached.current };
   }
-  const proof = useProof(snapshot);
+  const proof = useProof(snapshot, layoutValue.size);
   const recovery = useRecovery(session, snapshot);
   function change(hasFile: FileState = null) {
     version.current++;
@@ -71,6 +72,7 @@ export default function App({ session }: { session: Session }) {
   function replace(p: Project, hasFile = false) {
     if (!editor) return;
     encode(p);
+    proof.setProduction(false);
     editor.commands.setContent(p.html, false);
     // Start a new undo history so undo cannot restore another publication.
     const { doc, plugins } = editor.state;
@@ -190,8 +192,8 @@ export default function App({ session }: { session: Session }) {
           <button disabled={reading} onClick={save}>
             Save project
           </button>
-          <button className="primary" disabled={reading || !proof.count} onClick={proof.print}>
-            Print / PDF
+          <button className="primary" disabled={reading || !proof.printable} onClick={proof.print}>
+            {proof.production ? 'Print imposed sheets' : 'Print / PDF'}
           </button>
         </div>
       </header>
@@ -316,13 +318,39 @@ export default function App({ session }: { session: Session }) {
         <aside className="inspector">
           <h2>02 / Layout</h2>
           <label>
+            Editorial preset
+            <select
+              value=""
+              disabled={reading}
+              onChange={(event) => {
+                const name = event.target.value;
+                if (
+                  name &&
+                  window.confirm(
+                    'Apply ' + name + ' settings? This replaces the layout and keeps your manuscript.',
+                  )
+                ) {
+                  proof.setProduction(false);
+                  layout({ ...presets[name] });
+                }
+              }}
+            >
+              <option value="">Apply preset…</option>
+              {Object.keys(presets).map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
             Paper size
             <select
               value={layoutValue.size}
               onChange={(e) => layout({ ...layoutValue, size: e.target.value as Layout['size'] })}
             >
               {Object.keys(paper).map((x) => (
-                <option key={x}>{x}</option>
+                <option key={x} value={x}>
+                  {x === 'Mini' ? 'Mini · ⅛ A4' : x}
+                </option>
               ))}
             </select>
           </label>
@@ -379,6 +407,22 @@ export default function App({ session }: { session: Session }) {
               <option value="2">Two (experimental)</option>
             </select>
           </label>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={layoutValue.numbering !== false}
+              onChange={(e) => layout({ ...layoutValue, numbering: e.target.checked })}
+            />{' '}
+            Page numbers
+          </label>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={!!layoutValue.headingBreaks}
+              onChange={(e) => layout({ ...layoutValue, headingBreaks: e.target.checked })}
+            />{' '}
+            New page at H1
+          </label>
           <button onClick={() => layout({ ...defaultLayout })}>Reset layout</button>
           <p>Print at actual size with browser headers and footers disabled.</p>
         </aside>
@@ -386,13 +430,93 @@ export default function App({ session }: { session: Session }) {
           <h2>03 / Page proof</h2>
           <div className="proof-actions">
             <label>
+              Output
+              <select
+                value={proof.production ? 'production' : 'reading'}
+                onChange={(e) => proof.setProduction(e.target.value === 'production')}
+              >
+                <option value="reading">Reading order</option>
+                <option value="production">
+                  {layoutValue.size === 'Mini' ? 'Imposed · one sheet' : 'Imposed · booklet'}
+                </option>
+              </select>
+            </label>
+            <label>
               <input type="checkbox" checked={!proof.manual} onChange={proof.toggle} /> Auto preview
             </label>
             {(proof.manual || proof.error) && <button onClick={proof.refresh}>Update preview</button>}
           </div>
           <p role="status">
-            {proof.status} · {layoutValue.size} · {proof.count} {proof.count === 1 ? 'page' : 'pages'}
+            {proof.overflow ? 'Reading order only' : proof.status} · {layoutValue.size} · {proof.count}{' '}
+            {proof.count === 1 ? 'page' : 'pages'}
           </p>
+          {proof.overflow && (
+            <p role="alert">
+              One A4 sheet holds eight pages. Shorten the manuscript or change size. No pages have been
+              discarded.
+            </p>
+          )}
+          {proof.plan && (
+            <div className="production">
+              <p>
+                {proof.plan.stock.name} · {proof.plan.stock.width} × {proof.plan.stock.height} mm · Landscape
+                · 100% · {proof.plan.mini ? 'Single-sided' : 'Duplex, flip on short edge'}
+              </p>
+              <p>
+                {proof.plan.blanks} blank {proof.plan.blanks === 1 ? 'page' : 'pages'} added at the end for
+                printing only.
+              </p>
+              {!proof.plan.mini && (
+                <details>
+                  <summary>Sheet order and fold</summary>
+                  <p>Stack in sheet order with the first front outside. Fold at the centre.</p>
+                  {proof.plan.sides.map((side) => (
+                    <p key={side.sheet + side.face}>
+                      Sheet {side.sheet} · {side.face} ·{' '}
+                      {side.panels.map((p) => p.page ?? 'Blank').join(' | ')}
+                    </p>
+                  ))}
+                </details>
+              )}
+            </div>
+          )}
+          {layoutValue.size === 'Mini' && (
+            <details className="production">
+              <summary>Fold and cut guide</summary>
+              <svg
+                viewBox="0 0 300 212"
+                role="img"
+                aria-label="Top row upside down 5, 4, 3, 2. Bottom row upright 6, 7, 8, 1. Cut horizontally between the first and third vertical folds."
+              >
+                <g fill="none" stroke="currentColor">
+                  <rect x="2" y="2" width="296" height="208" />
+                  <path strokeDasharray="4 4" d="M76 2V210 M150 2V210 M224 2V210 M2 106H298" />
+                  <path strokeWidth="3" d="M76 106H224" />
+                </g>
+                {[5, 4, 3, 2, 6, 7, 8, 1].map((n, i) => {
+                  const x = 39 + (i % 4) * 74,
+                    y = i < 4 ? 54 : 158;
+                  return (
+                    <text
+                      key={n}
+                      x={x}
+                      y={y}
+                      textAnchor="middle"
+                      fill="currentColor"
+                      transform={i < 4 ? 'rotate(180 ' + x + ' ' + y + ')' : undefined}
+                    >
+                      {n} ↑
+                    </text>
+                  );
+                })}
+              </svg>
+              <p>
+                Crease the dashed lines. Unfold and cut only the solid centre line. Fold lengthwise, ink out.
+                Push the ends together to open the slit into a diamond. Collapse and wrap page 1 around the
+                front.
+              </p>
+            </details>
+          )}
           <iframe title="Paginated publication preview" ref={proof.frame} />
         </section>
       </main>
