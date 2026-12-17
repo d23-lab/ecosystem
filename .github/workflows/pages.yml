@@ -28,6 +28,7 @@ jobs:
           D23_PAGES: 'true'
       - run: node scripts/assemble-pages.mjs
       - run: node scripts/check-archive-routes.mjs
+      - run: python3 scripts/check-rss.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -39,6 +40,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
@@ -47,9 +49,9 @@ jobs:
           SITE: https://d23-lab.es
         run: |
           set -eu
-          for route in '' writing/ workshop/ experiments/ archive/ tools/ about/ favicon.svg press/ library/ librarian/ design/; do
+          for route in '' writing/ workshop/ experiments/ archive/ tools/ about/ rss.xml favicon.svg press/ library/ librarian/ design/; do
             effective=$(curl --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --retry 3 --retry-all-errors --max-time 30 --write-out "%{url_effective}" "${SITE%/}/$route" -o /tmp/d23-response)
             test "$effective" = "${SITE%/}/$route" || { echo "Unexpected final URL: $effective"; exit 1; }
             test -s /tmp/d23-response
-            if test "$route" = favicon.svg; then grep -q '<svg' /tmp/d23-response; elif test "$route" = librarian/; then grep -q 'Librarian · D23 Lab' /tmp/d23-response; elif test "$route" = library/; then grep -q 'Library · D23 Lab' /tmp/d23-response; elif test "$route" = press/; then grep -q 'D23 Press' /tmp/d23-response; else grep -q '<main ' /tmp/d23-response; fi
+            if test "$route" = rss.xml; then python3 scripts/check-rss.py /tmp/d23-response; elif test "$route" = favicon.svg; then grep -q '<svg' /tmp/d23-response; elif test "$route" = librarian/; then grep -q 'Librarian · D23 Lab' /tmp/d23-response; elif test "$route" = library/; then grep -q 'Library · D23 Lab' /tmp/d23-response; elif test "$route" = press/; then grep -q 'D23 Press' /tmp/d23-response; else grep -q '<main ' /tmp/d23-response; fi
           done

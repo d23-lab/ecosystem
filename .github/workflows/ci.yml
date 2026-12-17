@@ -21,6 +21,7 @@ jobs:
           D23_PAGES: 'true'
       - run: node scripts/assemble-pages.mjs
       - run: node scripts/check-archive-routes.mjs
+      - run: python3 scripts/check-rss.py
       - run: pnpm --filter @d23/press exec playwright install --with-deps chromium
       - run: pnpm --filter @d23/press e2e
       - run: pnpm --filter @d23/library e2e
