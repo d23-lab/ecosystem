@@ -1,10 +1,11 @@
 ---
+import { dimensions } from '../../media.mjs';
 import type { publishedEntries } from '../lib/entries';
 interface Props { data: Awaited<ReturnType<typeof publishedEntries>>[number]['data'] }
 const { data: d } = Astro.props;
 ---
 {d.photo && <figure>
-  <img src={d.photo} alt={d.photoAlt!} loading="lazy" />
+  <img src={d.photo} {...await dimensions(d.photo)} alt={d.photoAlt!} loading="lazy" />
   {(d.photoCaption || d.photoCredit || d.photoCatalogue || d.photoMetadata) &&
     <figcaption>
       {d.photoCaption && <div>{d.photoCaption}</div>}

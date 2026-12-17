@@ -79,3 +79,18 @@ test('filters, picks and exports matching editions offline on mobile', async ({p
   await page.reload();
   await expect(page.getByLabel('Sort by')).toHaveValue('author');
 });
+
+test('edition URLs open directly, close with Escape and handle unknown IDs', async ({page}) => {
+  const book = data.entries[0];
+  await page.goto('./?book=' + encodeURIComponent(book.id));
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.locator('#book')).toHaveText(book.title);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  await expect(page).not.toHaveURL(/book=/);
+  await page.goto('./?book=unknown-edition-test');
+  await expect(page.getByRole('alert')).toContainText('unavailable');
+  await page.locator('.entry').first().click();
+  await expect(page).toHaveURL(/book=/);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});

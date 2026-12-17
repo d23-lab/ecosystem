@@ -1,17 +1,19 @@
 ---
+import { dimensions } from '../../../media.mjs';
 import Photograph from '../../components/Photograph.astro';
 import Project from '../../components/Project.astro';
 import Tags from '../../components/Tags.astro';
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
-import { publishedEntries, formatDate } from '../../lib/entries';
+import { publicationLinks, formatDate } from '../../lib/entries';
 import { sections, url, general } from '../../lib/sections';
 import { proseText, readingMinutes } from '../../lib/editorial';
 
 export async function getStaticPaths() {
-  return (await publishedEntries()).map(entry => ({params:{id:entry.path},props:{entry}}));
+  const { entries, links } = await publicationLinks();
+  return entries.map(entry => ({params:{id:entry.path},props:{entry, links:links(entry.id)}}));
 }
-const { entry } = Astro.props;
+const { entry, links } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const section = sections.find(s => s.id === d.section);
@@ -32,13 +34,17 @@ const language = new Intl.DisplayNames(['en'], {type:'language'}).of(d.language)
       {!technical && <p class="intro">{d.description}</p>}
       {d.example && <p class="sample" lang="en">{general.notice}</p>}
     </header>
-    {d.cover && <figure><img src={d.cover} alt={d.alt!} />{d.caption && <figcaption>{d.caption}</figcaption>}</figure>}
+    {d.cover && <figure><img src={d.cover} {...await dimensions(d.cover)} alt={d.alt!} />{d.caption && <figcaption>{d.caption}</figcaption>}</figure>}
     {technical ? <Project entry={entry}><Content /></Project> : <>
       <div class="prose"><Content /></div>
       <Photograph data={d} />
     </>}
-    {d.illustration && <figure><img src={d.illustration} alt={d.illustrationAlt!} />{d.illustrationCaption && <figcaption>{d.illustrationCaption}</figcaption>}</figure>}
+    {d.illustration && <figure><img src={d.illustration} {...await dimensions(d.illustration)} loading="lazy" alt={d.illustrationAlt!} />{d.illustrationCaption && <figcaption>{d.illustrationCaption}</figcaption>}</figure>}
     {d.attachment && <a lang="en" href={d.attachment}>{general.pdf}</a>}
     <Tags category={d.category} tags={d.tags} />
+    {links.length > 0 && <section lang="en">
+      <h2>{general.related}</h2>
+      <ul>{links.map(link => <li><a href={link.href}>{link.title}</a></li>)}</ul>
+    </section>}
   </article>
 </Base>

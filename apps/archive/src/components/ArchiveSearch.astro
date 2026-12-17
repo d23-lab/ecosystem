@@ -1,5 +1,6 @@
 ---
 import type { publishedEntries } from '../lib/entries';
+import Tags from './Tags.astro';
 import { general, sections } from '../lib/sections';
 import { normalise, proseText } from '../lib/editorial';
 
@@ -9,12 +10,13 @@ const index = entries.map(({ data: d, rendered }) => ({
   section: d.section,
   year: String(d.date.getUTCFullYear()),
   tags: d.tags,
-  text: normalise([d.title, d.description, d.category, ...d.tags, d.status,
+  text: normalise([d.title, d.description, d.category, d.section, ...d.tags, d.status,
     ...(d.materials ?? []), d.nextStep, proseText(rendered?.html ?? '')].join(' ')),
 }));
 const years = [...new Set(index.map(item => item.year))];
 const tags = [...new Set(index.flatMap(item => item.tags))].sort((a,b) => a.localeCompare(b));
 ---
+{tags.length > 0 && <details><summary>{general.topics} ({tags.length})</summary><Tags tags={tags} /></details>}
 <form id="archive-search" role="search" data-index={JSON.stringify(index)} hidden>
   <label>{general.search}<input name="q" type="search" /></label>
   <label>{general.section}<select name="section">

@@ -159,6 +159,7 @@ blockquote { border-left: var(--d23-border-emphasis) solid; margin-inline: 0; pa
   .shortcuts p { margin: 0 }
 }
 
+details summary { cursor: pointer; padding-block: 12px }
 .tags a { display: inline-flex; align-items: center; min-height: 32px }
 .writing .prose { line-height: var(--d23-type-leading-editorial) }
 .writing .prose h2 { margin-top: var(--d23-space-48); font-size: clamp(1.625rem, 3vw, 2rem) }

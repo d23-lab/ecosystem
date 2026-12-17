@@ -34,3 +34,7 @@ The experimental SVGs use outlined glyphs from the shared licensed fonts. Monoli
 ## Home and navigation
 
 Home links directly to the built Library and Press apps. Use the combined preview above to open them. Archive alone serves neither application. Writing and Workshop each show up to three recent non-sample entries on Home. Workshop includes Experiments without moving publications or changing URLs. The active menu location follows the publication directory, including legacy single-segment paths. See the [editorial guide](../../docs/CONTENT-MANAGEMENT.md) for the corresponding Studio fields.
+
+## Topics, links and subscriptions
+
+Expand **Topics** on /archive/ to browse the public tag vocabulary. Topic links use the same search form and index as text, section and year. With JavaScript disabled the complete list and ordinary related links remain available. Subscribe via /rss.xml for non-example publications. Keep the adjacent Library public catalogue available when building Archive. See [reference maintenance](../../docs/CONTENT-MANAGEMENT.md#connect-a-publication-to-other-work).

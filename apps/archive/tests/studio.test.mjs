@@ -1,7 +1,7 @@
 import { study } from '@d23/design-system/studies.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parse, stringify } from 'yaml';
 import { checkMedia } from '../media.mjs';
@@ -45,7 +45,7 @@ test('Pages fields, paths and media match the site', () => {
     if (item.type === 'collection') {
       assert.equal(item.path,'apps/archive/src/content/entries/'+item.name);
       assert.equal(item.fields.find(f => f.name==='draft').default,true);
-      const expected = ['title','description','date','draft','featured','example','category','tags','cover','alt','caption','illustration','illustrationAlt','illustrationCaption','photo','photoAlt','photoCaption','photoCredit','photoCatalogue','photoMetadata','attachment','body','language','updated'];
+      const expected = ['title','description','date','draft','featured','example','category','related','tags','cover','alt','caption','illustration','illustrationAlt','illustrationCaption','photo','photoAlt','photoCaption','photoCredit','photoCatalogue','photoMetadata','attachment','body','language','updated'];
       const project = ['workshop','experiments'].includes(item.name);
       if (project) expected.push('status','materials','nextStep');
       assert.deepEqual(item.fields.map(f=>f.name).sort(),expected.sort());
@@ -70,8 +70,11 @@ test('Pages fields, paths and media match the site', () => {
 });
 
 test('production output follows editorial changes and excludes drafts', t => {
-  const cwd = mkdtempSync('./studio-test-');
-  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  const tmp = mkdtempSync('./studio-test-');
+  const cwd = tmp + '/archive';
+  mkdirSync(tmp+'/library/data', {recursive:true});
+  writeFileSync(tmp+'/library/data/catalogue.json',JSON.stringify({entries:[{id:'test-id',title:'Test edition'}]}));
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}));
   for (const file of ['src','public','astro.config.mjs','media.mjs','package.json','tsconfig.json'])
     cpSync(file,cwd+'/'+file,{recursive:true});
   const save = (path,value) => writeFileSync(cwd+'/'+path,value);
@@ -125,6 +128,7 @@ description: Check the joint
 date: 2002-04-03
 draft: false
 status: In progress
+related: [writing/studio-public, "book:test-id"]
 materials: [Pine, Glue]
 nextStep: Adjust the fit
 ---
@@ -136,7 +140,7 @@ Trial assembly
     .replace('draft: true','tags: [secretmarker]') + 'hiddenbodymarker');
   // Exercise the legacy filenames even after the owner withdraws the samples.
   for (const id of sections) save(base+id+'/'+id+'.md',entry(id,false));
-  execFileSync(process.execPath,['../node_modules/astro/astro.js','build'],{cwd,env:{...process.env,D23_PAGES:'true'}});
+  execFileSync(process.execPath,['../../node_modules/astro/astro.js','build'],{cwd,env:{...process.env,D23_PAGES:'true'}});
   const html = route => read(cwd+'/dist/'+route+'index.html');
   for (const id of sections) assert.ok(html('entry/'+id+'/').includes('<h1>'+id+'</h1>'));
   const home = html('');
@@ -162,12 +166,25 @@ Trial assembly
   assert.doesNotMatch(html('tools/'),/Public fixture/);
   const article = html('entry/writing/studio-public/');
   assert.match(article, /<html lang="es-ES"/);
+  for (const alt of ['Test cover','Documentary fixture','Test illustration','Test photograph']) {
+    const tag = article.match(new RegExp('<img[^>]*alt="'+alt+'"[^>]*>'))?.[0] ?? '';
+    assert.match(tag, /width="1"/);
+    assert.match(tag, /height="1"/);
+    if (alt !== 'Test cover') assert.match(tag, /loading="lazy"/);
+  }
   assert.match(article, /2 min read/);
   assert.match(article, /Updated.*5 Feb 2001/s);
   assert.ok(article.includes('/archive/?tag=caf%C3%A9%20%26%20tea'));
   const project = html('entry/workshop/prototype/');
   for (const text of ['project-layout','Check the joint','In progress','Pine','Adjust the fit','Trial assembly'])
     assert.ok(project.includes(text), text);
+  assert.ok(project.includes('/library/?book=test-id'));
+  assert.ok(article.includes('/entry/workshop/prototype/'));
+  assert.equal(JSON.parse(read(cwd+'/dist/mentions.json'))['test-id'][0].href,'/entry/workshop/prototype/');
+  const feed = read(cwd+'/dist/rss.xml');
+  assert.match(feed,/https:\/\/d23-lab.es\/entry\/writing\/studio-public\//);
+  assert.match(feed,/café &amp; tea/);
+  assert.doesNotMatch(feed,/Sample fixture/);
   assert.doesNotMatch(project, /min read/);
   assert.match(html('entry/experiments/'), /project-layout/);
   const index = html('archive/').match(/data-index="([^"]+)"/)[1];

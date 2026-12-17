@@ -9,6 +9,7 @@ const entries = defineCollection({
   schema: z.object({
     title: text, description: text, date: z.coerce.date(),
     tags: z.array(text).nullish().transform(tags => tags ?? []),
+    related: z.array(text).nullish(),
     category: optional,
     language: z.string().trim().nullish().transform((value, ctx) => {
       try { return Intl.getCanonicalLocales(value || 'en')[0]; }

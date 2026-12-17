@@ -17,9 +17,15 @@ assert.match(readFileSync(join(root, 'favicon.svg'), 'utf8'), /<svg\b/);
 assert.ok(!existsSync(join(root, 'design/review-02')));
 assert.ok(readdirSync(join(root, 'press/assets')).some(name => /^paged\.polyfill-.*\.js$/.test(name)));
 
+const catalogue = readdirSync(join(root,'library/assets')).find(name => /^catalogue-.*\.json$/.test(name));
+const editions = new Set(JSON.parse(readFileSync(join(root,'library/assets',catalogue),'utf8')).entries.map(b => b.id));
+
 function verify(source, href) {
   const url = new URL(href, new URL('/' + source, site));
   if (url.hostname !== new URL(site).hostname) return;
+  if (url.pathname === '/library/' && url.searchParams.has('book')) {
+    assert.ok(editions.has(url.searchParams.get('book')), href);
+  }
   const message = source + ': ' + href;
   assert.equal(url.origin, site, message);
   const path = decodeURIComponent(url.pathname);
@@ -50,3 +56,17 @@ for (const source of readdirSync(root, {recursive: true})) {
   for (const [, , href] of content.matchAll(/\s(?:href|src)=(["'])(.*?)\1/g)) verify(source, href);
 }
 console.log('Pages routes, metadata, HTML links and CSS assets verified.');
+
+const feed = readFileSync(join(root, 'rss.xml'), 'utf8');
+assert.match(feed, /<rss version="2.0"><channel>/);
+for (const [, target] of feed.matchAll(/<link>([^<]+)<\/link>/g)) {
+  assert.equal(new URL(target).origin, site);
+  verify('rss.xml', target);
+}
+const mentions = JSON.parse(readFileSync(join(root,'mentions.json'),'utf8'));
+for (const [id, links] of Object.entries(mentions)) {
+  assert.ok(editions.has(id),id);
+  for (const link of links) verify('library/index.html',link.href);
+}
+assert.match(readFileSync(join(root,'library/index.html'),'utf8'), /id="mentions"/);
+console.log('RSS links and Library references verified.');

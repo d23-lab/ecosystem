@@ -19,3 +19,13 @@ test('reading estimates count visible words, ignoring markup, comments and link 
   assert.equal(readingMinutes('word '.repeat(200), 'en'), 1);
   assert.equal(readingMinutes('palabra '.repeat(201), 'es'), 2);
 });
+
+import { relations } from '../src/lib/relations.ts';
+
+test('relations reject missing, draft and self references and deduplicate reciprocal links', () => {
+  const a = {id:'writing/a',path:'writing/a',data:{title:'A',related:['workshop/b','workshop/b']}};
+  const b = {id:'workshop/b',path:'workshop/b',data:{title:'B',related:['writing/a']}};
+  assert.deepEqual(relations([a,b],[]).links(a.id),[{title:'B',href:'/entry/workshop/b/'}]);
+  for (const ref of [a.id,'writing/unpublished','book:unknown','https://invalid.example'])
+    assert.throws(()=>relations([{...a,data:{title:'A',related:[ref]}}],[]),/Invalid public reference/);
+});

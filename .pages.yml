@@ -156,6 +156,14 @@ content:
             label: Next step
             type: string
             required: true
+          - name: related
+            label: Related reading heading
+            type: string
+            required: true
+          - name: topics
+            label: Topics heading
+            type: string
+            required: true
           - name: status
             label: Project status
             type: string
@@ -485,6 +493,12 @@ content:
         type: string
         list: true
         description: Reuse existing spellings for archive filters.
+      - &field_related
+        name: related
+        label: Related entries and editions
+        type: string
+        list: true
+        description: "Use section/filename without .md or book: followed by the public edition ID. Only published targets are allowed."
       - &field_category
         name: category
         label: Category
@@ -610,6 +624,7 @@ content:
           - *field_language
           - *field_updated
           - *field_tags
+          - *field_related
           - *field_category
           - name: body
             label: Process, results and problems

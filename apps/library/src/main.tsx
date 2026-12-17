@@ -1,4 +1,4 @@
-import { useRef, useState, useMemo } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@d23/design-system/tokens.css';
 import '@d23/design-system/fonts.css';
@@ -45,6 +45,17 @@ function download(books: Book[]) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+const mentions: Record<string, {title:string; href:string}[]> =
+  JSON.parse(document.getElementById('mentions')?.textContent || '{}');
+const initialBook = new URLSearchParams(location.search).get('book');
+
+function setEdition(id?: string) {
+  const url = new URL(location.href);
+  if (id) url.searchParams.set('book', id);
+  else url.searchParams.delete('book');
+  history.replaceState(null, '', url);
+}
+
 function App({ books }: { books: Book[] }) {
   const [q, setQ] = useState(''),
     [limit, setLimit] = useState(24),
@@ -60,11 +71,20 @@ function App({ books }: { books: Book[] }) {
   );
   const same = selected ? books.filter((b) => sameAuthor(b, selected)) : [];
   function show(book: Book) {
+    setUnavailable(false);
+    setEdition(book.id);
     select(book);
     dialog.current?.showModal();
     if (dialog.current) dialog.current.scrollTop = 0;
     dialog.current?.querySelector('button')?.focus();
   }
+  const [unavailable, setUnavailable] = useState(false);
+  useEffect(() => {
+    if (!initialBook) return;
+    const match = books.find(b => b.id === initialBook);
+    if (match) show(match);
+    else setUnavailable(true);
+  }, [books]);
   const count = works(same);
   const pool = useMemo(() => candidates.parse(ideas), []);
   const list = gifts ? recommend(books, pool.entries, pool.preferredLanguages) : [];
@@ -79,12 +99,13 @@ function App({ books }: { books: Book[] }) {
       </a>
       <header className="wrap">
         <a href="/" aria-label="D23 Lab, home">
-          <img src={mark} width="96" alt="D23 Lab" />
+          <img src={mark} width="96" height="31" alt="D23 Lab" />
         </a>
         <span>LAB / LIBRARY</span>
         <a href="/archive/">Archive ↗</a>
       </header>
       <main>
+        {unavailable && <p className="wrap" role="alert">This edition is unavailable. Try searching by title.</p>}
         <section data-d23-theme="dark">
           <div className="wrap hero">
             <div aria-hidden="true" className="orbit" dangerouslySetInnerHTML={{ __html: study(1, 23) }} />
@@ -240,7 +261,11 @@ function App({ books }: { books: Book[] }) {
             </section>
           )}
         </div>
-        <dialog ref={dialog} onClose={() => select(undefined)} aria-labelledby="book">
+        <dialog ref={dialog} onClose={() => {
+          select(undefined);
+          setEdition();
+          if (document.activeElement === document.body) input.current?.focus();
+        }} aria-labelledby="book">
           <button className="close" onClick={() => dialog.current?.close()}>
             Close ×
           </button>
@@ -252,6 +277,10 @@ function App({ books }: { books: Book[] }) {
               </h2>
               <p>{selected.authorCredit || 'Author not recorded'}</p>
               <p>{info(selected)}</p>
+              {Object.hasOwn(mentions, selected.id) && <>
+                <h3>In the archive</h3>
+                <ul>{mentions[selected.id].map(link => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}</ul>
+              </>}
               {selected.alternativeTitles?.length ? (
                 <p>Alternative titles · {selected.alternativeTitles.join(' / ')}</p>
               ) : null}
