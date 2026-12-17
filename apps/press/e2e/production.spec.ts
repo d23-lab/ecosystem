@@ -123,12 +123,15 @@ test('completed pages remain stable across screen sizes and zoom', async ({page}
   page.on('pageerror', error => errors.push(error.message));
   const pages = proof(page).locator('.pagedjs_page');
   const original = await pages.allTextContents();
-  for (const width of [320, 768, 390, 1440]) {
+  for (const [width, zoom] of [[320, 1], [768, 1], [390, 1], [1440, 2], [1440, 1]]) {
+    await page.evaluate(factor => document.documentElement.style.zoom = String(factor), zoom);
     await page.setViewportSize({width, height: 900});
     await page.evaluate(async () => {
       for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
     });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     expect(await pages.allTextContents()).toEqual(original);
+    await expect(page.getByRole('button', {name:'Print / PDF'})).toBeEnabled();
   }
   expect(errors).toEqual([]);
 });

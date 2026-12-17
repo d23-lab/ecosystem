@@ -1,16 +1,75 @@
 // Run against the assembled Pages directory on loopback. No external requests.
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const { build } = createRequire(new URL('../apps/library/package.json', import.meta.url))('vite');
 const { chromium } = createRequire(new URL('../apps/press/package.json', import.meta.url))('@playwright/test');
 const origin = 'http://127.0.0.1:4699';
+// Compile the actual search function into memory for timing in the same engine.
+// Never ship a benchmark API in the Library bundle.
+const [benchmark] = await build({
+  configFile:false, logLevel:'error',
+  build:{write:false, lib:{entry:'apps/library/src/browse.ts', name:'D23Benchmark', formats:['iife']}},
+});
 const browser = await chromium.launch();
 const books = JSON.parse(readFileSync('apps/library/data/catalogue.json')).entries;
 const article = readFileSync('apps/archive/dist/archive/index.html','utf8').match(/href="(\/entry\/[^"]+)"/)?.[1];
 const errors = [];
+const routes = ['/', '/archive/', article, '/writing/', '/workshop/', '/tools/', '/library/', '/press/'].filter(Boolean);
+
+async function keyboard(page, route) {
+  const selector = 'a[href],button,input,select,textarea,summary,[contenteditable=true]';
+  const targets = await page.evaluateHandle(selector => Array.from(document.querySelectorAll(selector))
+    .filter(el => !el.matches(':disabled') && el.tabIndex >= 0 && el.checkVisibility({visibilityProperty:true})), selector);
+  const count = await targets.evaluate(list => list.length);
+  assert.ok(count > 0,route);
+  for (let i=0; i<count; i++) {
+    await page.keyboard.press('Tab');
+    const result = await targets.evaluate((list,i) => {
+      const current = document.activeElement;
+      return current === list[i] && current.matches(':focus-visible') ? null :
+        [i, list[i].outerHTML.slice(0,100), current.outerHTML.slice(0,100)];
+    },i);
+    assert.equal(result,null,route+' keyboard '+JSON.stringify(result));
+  }
+  await targets.dispose();
+  console.log(route, count, 'keyboard stops');
+}
+
+async function nativeZoom() {
+  // A fresh profile keeps the user's browser settings untouched.
+  const profile = mkdtempSync(join(tmpdir(),'d23-zoom-'));
+  mkdirSync(join(profile,'Default'));
+  writeFileSync(join(profile,'Default','Preferences'), JSON.stringify({
+    partition:{default_zoom_level:{x:Math.log(2)/Math.log(1.2)}},
+  }));
+  let context;
+  try {
+    context = await chromium.launchPersistentContext(profile, {
+      channel:'chromium',headless:true,viewport:null,args:['--window-size=1440,900'],
+    });
+    await context.route('**/*', req => new URL(req.request().url()).origin === origin ? req.continue() : req.abort());
+    const page = context.pages()[0];
+    page.on('pageerror', e => errors.push(e.message));
+    for (const route of routes) {
+      await page.goto(origin+route);
+      await page.locator('h1:not(.tiptap *)').waitFor();
+      if (route === '/press/') await page.getByText(/Preview ready/).first().waitFor();
+      await page.evaluate(()=>document.fonts.ready);
+      const metrics = await page.evaluate(()=>[innerWidth,devicePixelRatio,document.documentElement.scrollWidth]);
+      assert.deepEqual(metrics,[720,2,720],route+' native zoom '+metrics);
+    }
+    console.log('Chromium native zoom 200% verified', routes.length);
+  } finally {
+    await context?.close();
+    rmSync(profile,{recursive:true,force:true});
+  }
+}
 console.log(browser.version(), process.platform, process.arch);
 try {
-  for (const route of ['/', '/archive/', article, '/writing/', '/workshop/', '/tools/', '/library/', '/press/'].filter(Boolean)) {
+  for (const route of routes) {
     const page = await browser.newPage({viewport:{width:1440,height:900}});
     page.on('pageerror', e => errors.push([route,e.stack]));
     page.on('response', r => { if (!r.ok()) errors.push(r.url()); });
@@ -33,7 +92,7 @@ try {
     });
     const startNavigation = Date.now();
     await page.goto(origin+route);
-    if (route === '/library/') await page.locator('.entry').first().waitFor();
+    if (route === '/library/') await page.getByRole('searchbox').waitFor();
     if (route === '/press/') await page.getByText(/Preview ready/).first().waitFor();
     if (route === '/press/') console.log('Press initial proof ms',Date.now()-startNavigation);
     await page.evaluate(() => document.fonts.ready);
@@ -63,8 +122,7 @@ try {
     if (await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth+1))
       errors.push({route,zoom:2});
     await page.evaluate(()=>document.documentElement.style.zoom='');
-    await page.keyboard.press('Tab');
-    assert.ok(await page.evaluate(()=>document.activeElement !== document.body),route);
+    await keyboard(page,route);
     if (route === '/archive/' && article) {
       if (await page.locator('details .tags a').count()) {
         await page.locator('details summary').focus();
@@ -82,21 +140,33 @@ try {
       assert.ok(await q.evaluate(el=>document.activeElement===el));
     }
     if (route === '/library/' && books.length) {
-      const times = await page.evaluate(async titles => {
+      const titles = books.slice(0,30).map(book=>book.title);
+      await page.addScriptTag({content:benchmark.output[0].code});
+      const samples = await page.evaluate(async ({books,titles}) => {
         const input = document.getElementById('query');
         const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
-        const times = [];
+        const compute = [], dom = [], frame = [];
         for (const title of titles) {
           const start = performance.now();
+          const result = window.D23Benchmark.browse(books,title,{},'relevance');
+          compute.push(performance.now()-start);
+          if (!result.hits.length) throw Error('Missing search result');
           setter.call(input,title);
+          const dispatch = performance.now();
           input.dispatchEvent(new Event('input',{bubbles:true}));
+          await Promise.resolve();
+          const rows = Array.from(document.querySelectorAll('.entry strong'));
+          if (!rows.some(el => el.firstChild.textContent === title)) throw Error('Missing rendered title');
+          dom.push(performance.now()-dispatch);
           await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-          if (!Array.from(document.querySelectorAll('.entry strong')).some(el=>el.textContent.includes(title))) throw Error('Missing edition');
-          times.push(performance.now()-start);
+          frame.push(performance.now()-dispatch);
         }
-        return times.sort((a,b)=>a-b);
-      },Array.from({length:30},(_,i)=>books[i%books.length].title));
-      console.log('Library ms, median/p95/max',times[14],times[28],times[29]);
+        return {compute,dom,frame};
+      },{books,titles});
+      for (const [label,times] of Object.entries(samples)) {
+        times.sort((a,b)=>a-b);
+        console.log('Library',label,'ms, median/p95/max', ...[.5,.95,1].map(q => times[Math.ceil(q*times.length)-1].toFixed(2)));
+      }
     }
     if (route === '/press/') {
       const start = Date.now();
@@ -108,5 +178,6 @@ try {
     }
     await page.close();
   }
+  await nativeZoom();
   assert.deepEqual(errors,[]);
 } finally { await browser.close(); }
