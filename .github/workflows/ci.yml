@@ -19,9 +19,7 @@ jobs:
       - run: pnpm build
         env:
           D23_PAGES: 'true'
-      - run: mkdir -p apps/archive/dist/press && cp -a apps/press/dist/. apps/archive/dist/press/
-      - run: mkdir -p apps/archive/dist/library && cp -a apps/library/dist/. apps/archive/dist/library/
-      - run: mkdir -p apps/archive/dist/librarian && cp -a apps/librarian/dist/. apps/archive/dist/librarian/
+      - run: node scripts/assemble-pages.mjs
       - run: node scripts/check-archive-routes.mjs
       - run: pnpm --filter @d23/press exec playwright install --with-deps chromium
       - run: pnpm --filter @d23/press e2e

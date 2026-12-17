@@ -1,8 +1,8 @@
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, statSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 const root = 'apps/archive/dist';
-const base = '/';
+const site = 'https://d23-lab.es';
 const routes = ['', 'writing/', 'workshop/', 'experiments/', 'archive/', 'tools/', 'about/', 'design/', 'press/', 'library/', 'librarian/'];
 for (const route of routes) assert.ok(existsSync(join(root,route,'index.html')),route);
 assert.ok(existsSync(join(root,'404.html')));
@@ -13,21 +13,38 @@ for (const name of readdirSync(manager, {recursive:true})) {
 }
 assert.match(readFileSync(join(manager,'index.html'),'utf8'), /connect-src (?:'|&#39;)none(?:'|&#39;)/);
 assert.ok(readdirSync(join(root,'library/assets')).some(name=>/^catalogue-.*\.json$/.test(name)));
-function walk(dir) {
-  for (const entry of readdirSync(dir,{withFileTypes:true})) {
-    const path = join(dir,entry.name);
-    if (entry.isDirectory()) walk(path);
-    else if (path.endsWith('.html')) {
-      const html = readFileSync(path,'utf8');
-      assert.match(html, /<html\s+lang="en"/, path + ': document language');
-      for (const [,href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-        if (href.startsWith('//')) continue;
-        assert.ok(href.startsWith(base) && !/^\/ecosystem(?:\/|$)/.test(href),path+': '+href);
-        const relative = decodeURIComponent(href.slice(base.length).split(/[?#]/)[0]);
-        assert.ok(existsSync(join(root,relative.endsWith('/') || !relative ? relative+'index.html' : relative)),path+': '+href);
-      }
-    }
+assert.match(readFileSync(join(root, 'favicon.svg'), 'utf8'), /<svg\b/);
+assert.ok(!existsSync(join(root, 'design/review-02')));
+assert.ok(readdirSync(join(root, 'press/assets')).some(name => /^paged\.polyfill-.*\.js$/.test(name)));
+
+function verify(source, href) {
+  const url = new URL(href, new URL('/' + source, site));
+  if (url.hostname !== new URL(site).hostname) return;
+  const message = source + ': ' + href;
+  assert.equal(url.origin, site, message);
+  const path = decodeURIComponent(url.pathname);
+  assert.doesNotMatch(path, /^\/ecosystem(?:\/|$)|(?:^|\/)\.\.(?:\/|$)/, message);
+  let file = join(root, path);
+  if (statSync(file).isDirectory()) file = join(file, 'index.html');
+  assert.ok(statSync(file).isFile() && statSync(file).size, message);
+  if (url.hash && file.endsWith('.html')) {
+    const id = decodeURIComponent(url.hash.slice(1));
+    assert.ok(readFileSync(file, 'utf8').includes('id="' + id + '"'), message);
   }
 }
-walk(root);
-console.log('Pages routes and absolute internal links verified.');
+
+for (const source of readdirSync(root, {recursive: true})) {
+  if (!/\.(html|css)$/.test(source)) continue;
+  const content = readFileSync(join(root, source), 'utf8');
+  if (source.endsWith('.css')) {
+    for (const [, href] of content.matchAll(/url\(["']?([^"')]+)["']?\)/g)) verify(source, href);
+    continue;
+  }
+  assert.match(content, /<html\s+lang="en"/, source);
+  assert.match(content, /<title>[^<]+<\/title>/, source);
+  assert.match(content, /<meta name="description" content="[^"]+"/, source);
+  assert.match(content, /<meta name="viewport"/, source);
+  assert.match(content, /<link rel="icon"/, source);
+  for (const [, , href] of content.matchAll(/\s(?:href|src)=(["'])(.*?)\1/g)) verify(source, href);
+}
+console.log('Pages routes, metadata, HTML links and CSS assets verified.');

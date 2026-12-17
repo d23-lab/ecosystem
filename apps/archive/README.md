@@ -18,12 +18,7 @@ Review at 320, 390, 768, 1280 and 1440 CSS pixels and at double zoom. Check Tab,
 
 ```sh
 D23_PAGES=true pnpm build
-mkdir -p apps/archive/dist/press
-cp -a apps/press/dist/. apps/archive/dist/press/
-mkdir -p apps/archive/dist/library
-cp -a apps/library/dist/. apps/archive/dist/library/
-mkdir -p apps/archive/dist/librarian
-cp -a apps/librarian/dist/. apps/archive/dist/librarian/
+node scripts/assemble-pages.mjs
 node scripts/check-archive-routes.mjs
 pnpm --filter @d23/archive preview
 ```
