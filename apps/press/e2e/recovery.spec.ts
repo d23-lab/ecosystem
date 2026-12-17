@@ -81,6 +81,12 @@ test('a blocked database still allows editing and export', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('unavailable');
   await write(page, 'Keep this');
   expect((await download(page)).html).toContain('Keep this');
+  // Simulate leaving without closing the browser context. A request is not a confirmed backup.
+  expect(await page.evaluate(() => {
+    const event = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  })).toBe(true);
   await expect(page.getByRole('alert')).toContainText('unavailable');
 });
 
@@ -117,6 +123,18 @@ test('two tabs cannot silently replace one another', async ({ page, context }) =
   expect((await download(other)).html).toContain('Conflict');
   await page.reload();
   await expect(editor(page)).toHaveText('Original');
+});
+
+test('cancelling replacement retains the current manuscript and recovery copy', async ({page}) => {
+  await start(page);
+  await write(page, 'Keep my manuscript');
+  await saved(page);
+  page.removeAllListeners('dialog');
+  page.once('dialog', dialog => dialog.dismiss());
+  await page.getByRole('button', {name:'New project'}).click();
+  await expect(editor(page)).toHaveText('Keep my manuscript');
+  await page.reload();
+  await expect(editor(page)).toHaveText('Keep my manuscript');
 });
 
 test('invalid project leaves the current document intact', async ({ page }) => {

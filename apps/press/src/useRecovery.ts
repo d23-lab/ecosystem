@@ -16,14 +16,14 @@ export function useRecovery(session: Session, snapshot: () => Project) {
   const timer = useRef<number | undefined>(undefined);
 
   // At most one write and one coalesced pending revision, even during long edits.
-  async function flush() {
+  async function flush(encoded?: string) {
     clearTimeout(timer.current);
     timer.current = undefined;
     if (!pending.current || writing.current || !session.write) return;
     writing.current = true;
     pending.current = false;
     try {
-      await session.write(encode(snapshot()), fileState.current);
+      await session.write(encoded ?? encode(snapshot()), fileState.current);
       if (!pending.current) {
         setMessage('Saved locally');
         setError(false);
@@ -52,23 +52,25 @@ export function useRecovery(session: Session, snapshot: () => Project) {
   }
 
   useEffect(() => {
+    const savePending = () => void flush();
     const hide = () => {
       if (document.hidden) void flush();
     };
     const leave = (e: BeforeUnloadEvent) => {
-      if ((pending.current || writing.current) && !fileState.current) {
+      // Requesting a download does not tell us whether the user kept the file.
+      if ((pending.current || writing.current) && fileState.current !== 'opened') {
         void flush();
         e.preventDefault();
         e.returnValue = true;
       }
     };
     document.addEventListener('visibilitychange', hide);
-    window.addEventListener('pagehide', flush);
+    window.addEventListener('pagehide', savePending);
     window.addEventListener('beforeunload', leave);
     return () => {
       clearTimeout(timer.current);
       document.removeEventListener('visibilitychange', hide);
-      window.removeEventListener('pagehide', flush);
+      window.removeEventListener('pagehide', savePending);
       window.removeEventListener('beforeunload', leave);
     };
   }, []);

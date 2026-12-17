@@ -131,7 +131,8 @@ export default function App({ session }: { session: Session }) {
   function save() {
     try {
       const project = snapshot();
-      const data = new Blob([encode(project)], { type: 'application/json' });
+      const encoded = encode(project);
+      const data = new Blob([encoded], { type: 'application/json' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(data);
       link.download = (project.title.replace(/[^a-z0-9_-]+/gi, '-') || 'publication') + '.press.json';
@@ -139,7 +140,7 @@ export default function App({ session }: { session: Session }) {
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
       setNotice('');
       recovery.changed('requested');
-      void recovery.flush();
+      void recovery.flush(encoded);
     } catch (error) {
       setNotice(String(error));
     }
