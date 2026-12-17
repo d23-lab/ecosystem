@@ -1,0 +1,9 @@
+---
+import { url } from '../lib/sections';
+interface Props { category?: string | null; tags: string[] }
+const { category, tags } = Astro.props;
+---
+{(category || tags.length > 0) && <div class="tags">
+  {category && <span>{category}</span>}
+  {tags.map(tag => <a href={url('archive/') + '?tag=' + encodeURIComponent(tag)}>#{tag}</a>)}
+</div>}

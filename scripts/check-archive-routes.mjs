@@ -40,7 +40,9 @@ for (const source of readdirSync(root, {recursive: true})) {
     for (const [, href] of content.matchAll(/url\(["']?([^"')]+)["']?\)/g)) verify(source, href);
     continue;
   }
-  assert.match(content, /<html\s+lang="en"/, source);
+  const language = content.match(/<html\s+lang="([^"]+)"/)?.[1];
+  assert.ok(language && Intl.getCanonicalLocales(language).length, source);
+  if (!source.startsWith('entry/')) assert.equal(language, 'en', source);
   assert.match(content, /<title>[^<]+<\/title>/, source);
   assert.match(content, /<meta name="description" content="[^"]+"/, source);
   assert.match(content, /<meta name="viewport"/, source);

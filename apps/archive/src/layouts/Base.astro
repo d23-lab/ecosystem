@@ -5,12 +5,12 @@ import reverse from '@d23/design-system/wordmark-negative.svg?url';
 import mark from '@d23/design-system/wordmark-positive.svg?url';
 import '../styles/global.css';
 import { url, general, navigation, parentSection, seo, footer } from '../lib/sections';
-interface Props { title: string; section?: string; full?: boolean; description?: string; }
+interface Props { title: string; language?: string; section?: string; full?: boolean; description?: string; }
 const { title, description = seo.description } = Astro.props;
 const current = Astro.props.section && parentSection(Astro.props.section);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={Astro.props.language ?? 'en'}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,8 +20,8 @@ const current = Astro.props.section && parentSection(Astro.props.section);
   <title>{title} · {general.name}</title>
 </head>
 <body>
-  <a class="skip" href="#main">{general.skip}</a>
-  <header class="site-header wrap">
+  <a lang="en" class="skip" href="#main">{general.skip}</a>
+  <header lang="en" class="site-header wrap">
     <a class="wordmark" href={url()} aria-label={general.name + ", " + general.tagline + ", " + general.home}>{general.mark === 'D23' ? <img src={mark} width="96" height="31" alt="D23 Lab" /> : general.mark + '.'}<small>{general.tagline}</small></a>
     <nav aria-label={general.menu}>
       {navigation.links.map(({destination, label}) =>
@@ -30,6 +30,6 @@ const current = Astro.props.section && parentSection(Astro.props.section);
     </nav>
   </header>
   <main id="main" tabindex="-1" class={Astro.props.full ? undefined : "wrap"}><slot /></main>
-  <footer data-d23-theme="dark"><div class="wrap site-footer">{general.mark === 'D23' && <a href={url()} aria-label={general.name + ', ' + general.home}><img src={reverse} width="64" height="21" alt="D23 Lab" /></a>}<span>{footer.text}</span><a href="https://github.com/d23-lab/ecosystem">{footer.source}</a><a href={url('about/')}>{footer.about}</a><a href="https://app.pagescms.org/">{footer.studio}</a></div></footer>
+  <footer lang="en" data-d23-theme="dark"><div class="wrap site-footer">{general.mark === 'D23' && <a href={url()} aria-label={general.name + ', ' + general.home}><img src={reverse} width="64" height="21" alt="D23 Lab" /></a>}<span>{footer.text}</span><a href="https://github.com/d23-lab/ecosystem">{footer.source}</a><a href={url('about/')}>{footer.about}</a><a href="https://app.pagescms.org/">{footer.studio}</a></div></footer>
 </body>
 </html>

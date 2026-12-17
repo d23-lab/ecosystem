@@ -1,0 +1,73 @@
+---
+import type { publishedEntries } from '../lib/entries';
+import { general, sections } from '../lib/sections';
+import { normalise, proseText } from '../lib/editorial';
+
+interface Props { entries: Awaited<ReturnType<typeof publishedEntries>> }
+const { entries } = Astro.props;
+const index = entries.map(({ data: d, rendered }) => ({
+  section: d.section,
+  year: String(d.date.getUTCFullYear()),
+  tags: d.tags,
+  text: normalise([d.title, d.description, d.category, ...d.tags, d.status,
+    ...(d.materials ?? []), d.nextStep, proseText(rendered?.html ?? '')].join(' ')),
+}));
+const years = [...new Set(index.map(item => item.year))];
+const tags = [...new Set(index.flatMap(item => item.tags))].sort((a,b) => a.localeCompare(b));
+---
+<form id="archive-search" role="search" data-index={JSON.stringify(index)} hidden>
+  <label>{general.search}<input name="q" type="search" /></label>
+  <label>{general.section}<select name="section">
+    <option value="">{general.all}</option>
+    {sections.map(s => <option value={s.id}>{s.title}</option>)}
+  </select></label>
+  <label>{general.tag}<select name="tag">
+    <option value="">{general.all}</option>
+    {tags.map(tag => <option value={tag}>{tag}</option>)}
+  </select></label>
+  <label>{general.year}<select name="year">
+    <option value="">{general.all}</option>
+    {years.map(year => <option>{year}</option>)}
+  </select></label>
+  <button type="reset" class="secondary">{general.clear}</button>
+</form>
+<script>
+  import { archiveFilter, type IndexItem } from '../lib/editorial';
+  const form = document.querySelector<HTMLFormElement>('#archive-search');
+  if (form) {
+    const index: IndexItem[] = JSON.parse(form.dataset.index!);
+    const cards = document.querySelectorAll<HTMLElement>('#entries .entry-card');
+    const count = document.querySelector('#entry-count')!;
+    const empty = document.querySelector<HTMLElement>('#no-results')!;
+    const fields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select');
+    function update() {
+      const params = new URLSearchParams(location.search);
+      for (const field of fields) {
+        if (field.value) params.set(field.name, field.value);
+        else params.delete(field.name);
+      }
+      const matches = archiveFilter(params);
+      let total = 0;
+      index.forEach((item, i) => {
+        const match = matches(item);
+        cards[i].hidden = !match;
+        if (match) total++;
+      });
+      count.textContent = String(total);
+      empty.hidden = total !== 0;
+      const url = new URL(location.href);
+      url.search = params.toString();
+      if (url.href !== location.href) history.replaceState(null, '', url);
+    }
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) field.value = params.get(field.name) ?? '';
+    form.hidden = false;
+    form.addEventListener('input', update);
+    form.addEventListener('submit', event => { event.preventDefault(); update(); });
+    form.addEventListener('reset', () => {
+      requestAnimationFrame(update);
+      fields[0].focus();
+    });
+    update();
+  }
+</script>

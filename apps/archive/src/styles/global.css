@@ -158,3 +158,57 @@ blockquote { border-left: var(--d23-border-emphasis) solid; margin-inline: 0; pa
   .shortcuts section:first-child { padding: 0 0 var(--gap); border: 0; border-bottom: 1px solid var(--d23-rule) }
   .shortcuts p { margin: 0 }
 }
+
+.tags a { display: inline-flex; align-items: center; min-height: 32px }
+.writing .prose { line-height: var(--d23-type-leading-editorial) }
+.writing .prose h2 { margin-top: var(--d23-space-48); font-size: clamp(1.625rem, 3vw, 2rem) }
+.technical { max-width: none }
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--gap);
+  align-items: start;
+  border-top: var(--d23-border-emphasis) solid;
+  padding-top: var(--d23-space-24);
+}
+.project-layout figure, .project-layout .prose > :first-child { margin-top: 0 }
+.facts { font: var(--d23-type-body)/var(--d23-type-leading-body) var(--d23-font-ui); padding-right: var(--gap) }
+.facts h2 { font: 700 1.25rem/1.3 var(--d23-font-ui); letter-spacing: normal }
+.facts p, .facts ul { margin: 8px 0 24px }
+.facts ul { padding-left: 1.25em }
+.facts .meta { border-bottom: 1px solid var(--d23-rule); padding-bottom: 16px; margin-top: 0 }
+#archive-search:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: var(--gap);
+}
+#archive-search label { display: grid; min-width: 0; gap: 8px }
+#archive-search :is(input, select) {
+  font: inherit;
+  color: var(--d23-fg);
+  background: var(--d23-bg);
+  min-height: var(--d23-layout-target);
+  min-width: 0;
+  width: 100%;
+  border-radius: var(--d23-radius-default);
+  border: 1px solid var(--d23-border);
+  padding: 8px;
+}
+@media (max-width: 960px) {
+  #archive-search:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  #archive-search label:first-child { grid-column: 1/-1 }
+}
+@media (max-width: 760px) {
+  .project-layout { grid-template-columns: minmax(0, 1fr) }
+  .facts { padding: 0; border-bottom: 1px solid var(--d23-rule) }
+}
+@media print {
+  .site-header, footer, .skip, .article .back, .article .tags { display: none }
+  .article { padding: 0; color: black; background: white; font-size: 12pt }
+  main.wrap { width: 100% }
+  .article :is(h1,h2,h3) { break-after: avoid }
+  .article figure { break-inside: avoid }
+  .article p { orphans: 3; widows: 3 }
+  .project-layout { display: block }
+}

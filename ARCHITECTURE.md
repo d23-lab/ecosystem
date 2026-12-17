@@ -29,6 +29,12 @@ Validate inputs, sanitise untrusted rich text, constrain ZIP extraction, avoid u
 
 Only explicit draft: false entries pass publishedEntries(). All public listings and generated entry pages use this boundary. Media under public/media is always copied, including files used by drafts. The build validates selected files and Markdown photographs. Only trusted repository editors should have write access. See [the editorial guide](docs/CONTENT-MANAGEMENT.md).
 
+## Editorial rendering and discovery
+
+The directory selects the template. Writing uses a reading column with a language-aware word estimate. Workshop and Experiments reuse the summary as the objective and keep process notes in Markdown. Project status is independent of draft visibility. No migration or parallel document store is needed.
+
+At build time Archive embeds a normalised search index in the HTML of /archive/ from the same ordered publishedEntries() result as the visible cards. The index includes rendered prose and selected public fields. It adds no requests or runtime service. With scripts disabled the full list remains available. Review page weight as the corpus grows. Search parameters appear in the address bar and may be saved in browser history or shared links.
+
 ## Visual identity v1.1
 
 All owned interfaces follow [Quiet Radicalism](brand/BRANDBOOK.md), the [implementation standards](brand/DESIGN-SYSTEM.md) and [agent rules](brand/AGENT-DESIGN-RULES.md). The private workspace package @d23/design-system owns tokens.json, its tested CSS mirror, self-hosted fonts and The Anomaly outlines and the deterministic study generator. Import tokens.css and fonts.css once in the application shell. Set data-d23-theme on sections and apply both semantic foreground and background. Keep app-specific layout in the app. Archive renders the living reference at /design/. Press remains on its existing styles pending separate review. Keep publication styles isolated from brand UI.
