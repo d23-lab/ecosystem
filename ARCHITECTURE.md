@@ -37,9 +37,15 @@ At build time Archive embeds a normalised search index in the HTML of /archive/ 
 
 ## Visual identity v1.1
 
-All owned interfaces follow [Quiet Radicalism](brand/BRANDBOOK.md), the [implementation standards](brand/DESIGN-SYSTEM.md) and [agent rules](brand/AGENT-DESIGN-RULES.md). The private workspace package @d23/design-system owns tokens.json, its tested CSS mirror, self-hosted fonts and The Anomaly outlines and the deterministic study generator. Import tokens.css and fonts.css once in the application shell. Set data-d23-theme on sections and apply both semantic foreground and background. Keep app-specific layout in the app. Archive renders the living reference at /design/. Press remains on its existing styles pending separate review. Keep publication styles isolated from brand UI.
+All owned interfaces follow [Quiet Radicalism](brand/BRANDBOOK.md), the [implementation standards](brand/DESIGN-SYSTEM.md) and [agent rules](brand/AGENT-DESIGN-RULES.md). The private workspace package @d23/design-system owns tokens.json, its tested CSS mirror, self-hosted fonts and The Anomaly outlines and the deterministic study generator. Import tokens.css and fonts.css once in the application shell. Set data-d23-theme on sections and apply both semantic foreground and background. Keep app-specific layout in the app. Archive renders the living reference at /design/. Press uses the shared wordmark, fonts and semantic tokens in its workspace. Its Tiptap manuscript and separate Paged.js document retain the publication layout. Keep publication styles isolated from brand UI.
 
 Update tokens, CSS, reference and documentation together. Run pnpm test to check parity and contrast. Obtain owner approval before changing identity fundamentals or accepting visual baselines.
+
+## Press recovery and proof revisions
+
+Tiptap owns the current manuscript. A single IndexedDB session per origin and browser profile stores the validated version 1 project and file status. Writes are serialised and coalesced. A revision check inside the same read/write transaction prevents stale tabs from silently overwriting newer work. The previous snapshot survives an aborted transaction. The export request records user intent because browser downloads cannot confirm durable storage. See [Press](apps/press/README.md) for recovery limits.
+
+Proof revisions advance synchronously on manuscript and layout changes. Only the matching completed revision can enable printing. Manual preview changes when pagination runs without delaying recovery. The Paged.js patch remains unchanged.
 
 ## Library and Librarian v0.1
 
