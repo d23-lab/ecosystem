@@ -11,7 +11,11 @@
 | [Library](apps/library/README.md) | Search a public collection by title, author, publisher or ISBN and check possible gifts. | `/library/` |
 | [Librarian](apps/librarian/README.md) | Import Excel, CSV or JSON, review duplicates and manage editions and physical copies in your browser. | `/librarian/` |
 
-Library and Librarian v0.1 are [under review in PR #8](https://github.com/d23-lab/ecosystem/pull/8). The routes above are available in the combined local preview. [Atlas](apps/atlas/README.md), a geospatial dashboard builder, is planned.
+## Read across collections
+
+Open [Archive](apps/archive/README.md) at `/archive/` and expand **Topics** or follow a tag from an article. Combine a topic with text, section and year. Subscribe at `/rss.xml` for public writing, projects and publication records. Examples stay out of the feed.
+
+Follow **Related reading** to other entries or a Library edition. Copy the address with the edition open to share a stable link. **In the archive** lists publications that cite that edition when available. Only the combined site includes these return links.
 
 ## Books and privacy
 
@@ -26,13 +30,15 @@ Only share a reviewed public JSON export. Never upload a private backup or the o
 Install Git, Node.js 24 LTS and pnpm 10. To try the release under review, clone the feature branch.
 
 ```sh
-git clone --branch feat/library-v0.1 https://github.com/d23-lab/ecosystem.git
+git clone --branch feat/ecosystem-consolidation https://github.com/d23-lab/ecosystem.git
 cd ecosystem
 corepack enable
 pnpm install --frozen-lockfile
 pnpm check
 pnpm test
-pnpm build
+D23_PAGES=true pnpm build
+node scripts/assemble-pages.mjs
+node scripts/check-archive-routes.mjs
 ```
 
 If pnpm 10 is already installed, you can skip `corepack enable`. Run each preview in a separate terminal from the repository root.
@@ -47,6 +53,8 @@ If pnpm 10 is already installed, you can skip `corepack enable`. Run each previe
 Open [Library](http://127.0.0.1:4291/library/) or [Librarian](http://127.0.0.1:4292/librarian/). For all four applications on one server, follow the [combined preview instructions](apps/archive/README.md#design-review). Separate origins have separate browser storage.
 
 ## Documentation
+
+- [Release validation and local measurements](docs/audits/release-validation.md)
 
 - [Architecture](ARCHITECTURE.md) and [decision log](docs/decisions/0001-browser-first.md)
 - [Quiet Radicalism brandbook](brand/BRANDBOOK.md) and [design reference](https://d23-lab.es/design/)

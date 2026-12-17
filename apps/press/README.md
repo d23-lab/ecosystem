@@ -94,3 +94,7 @@ The manuscript follows the chosen typeface, point size and line spacing. The pro
 Version 1 keeps images in manuscript order as embedded img elements. Optional data-width (integer percentage), data-align (left, centre or right) and data-caption attributes survive sanitisation. Older images default to automatic width, left alignment and no caption. The editor uses a Tiptap node view and the proof builds in-flow figures from the same attributes.
 
 Paged.js flows the children of the supplied container, so Press passes a wrapper around the styled article. The pnpm patch for the 0.4.3 browser bundle finds the last occurrence of a remaining text suffix when calculating a page break. The first occurrence can point backwards in repetitive passages. Recheck the single-paragraph typography regression before upgrading or removing this patch.
+
+## Publish a finished zine
+
+Check the reading-order proof and save a public copy through the browser print dialogue. Check its contents and metadata before attaching it to a publication in [Archive](../../docs/CONTENT-MANAGEMENT.md#connect-a-publication-to-other-work). Keep your editable JSON and local recovery copy private. The site never reads a Press session to generate editorial links.

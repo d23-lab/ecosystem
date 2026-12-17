@@ -18,7 +18,7 @@ Apps own their UI, domain model and persistence. Packages must not depend on app
 Use local browser storage for convenience, explicit project exports for portability, and versioned JSON manifests. Large assets may be packaged in ZIP files. See docs/project-format.md. No account or cloud persistence in the initial scope.
 
 ## Delivery
-Use GitHub pull requests and automated checks. Static deployment is the default target; select hosting when the first application is ready. Python services, PostGIS and cloud storage are deferred.
+Use GitHub pull requests and automated checks. GitHub Pages serves the combined static artefact. Python services, PostGIS and cloud storage are deferred.
 
 ## Security
 Validate inputs, sanitise untrusted rich text, constrain ZIP extraction, avoid unsafe remote URL fetching, and disclose third-party map/data requests. Never publish private content or employer materials. Respect dataset and basemap attribution.
@@ -35,6 +35,12 @@ The directory selects the template. Writing uses a reading column with a languag
 
 At build time Archive embeds a normalised search index in the HTML of /archive/ from the same ordered publishedEntries() result as the visible cards. The index includes rendered prose and selected public fields. It adds no requests or runtime service. With scripts disabled the full list remains available. Review page weight as the corpus grows. Search parameters appear in the address bar and may be saved in browser history or shared links.
 
+### Public references
+
+The stable entry key is the Astro collection ID (section and filename stem). The stored public edition ID has a `book:` prefix in Markdown. The build resolves only published entries and reviewed catalogue editions. Invalid public edges fail the build. Reciprocal declarations collapse to a single link. Publication and zine records use existing Archive Markdown and optional public PDF attachments. Private Press projects never participate.
+
+The Archive build reads the public master in the adjacent Library directory. Only the linked titles and addresses go into the output. The assembler embeds the reverse edition lookup from `mentions.json` as inert JSON in the combined Library HTML. This avoids a runtime fetch and keeps standalone Library independent. Archive keeps one client search index for publications. Library retains its own ISBN and edition matching. The RSS endpoint shares the publication boundary and excludes examples.
+
 ## Visual identity v1.1
 
 All owned interfaces follow [Quiet Radicalism](brand/BRANDBOOK.md), the [implementation standards](brand/DESIGN-SYSTEM.md) and [agent rules](brand/AGENT-DESIGN-RULES.md). The private workspace package @d23/design-system owns tokens.json, its tested CSS mirror, self-hosted fonts and The Anomaly outlines and the deterministic study generator. Import tokens.css and fonts.css once in the application shell. Set data-d23-theme on sections and apply both semantic foreground and background. Keep app-specific layout in the app. Archive renders the living reference at /design/. Press uses the shared wordmark, fonts and semantic tokens in its workspace. Its Tiptap manuscript and separate Paged.js document retain the publication layout. Keep publication styles isolated from brand UI.
@@ -45,7 +51,7 @@ Update tokens, CSS, reference and documentation together. Run pnpm test to check
 
 Tiptap owns the current manuscript. A single IndexedDB session per origin and browser profile stores the validated version 1 project and file status. Writes are serialised and coalesced. A revision check inside the same read/write transaction prevents stale tabs from silently overwriting newer work. The previous snapshot survives an aborted transaction. The export request records user intent because browser downloads cannot confirm durable storage. See [Press](apps/press/README.md) for recovery limits.
 
-Proof revisions advance synchronously on manuscript and layout changes. Only the matching completed revision can enable printing. Manual preview changes when pagination runs without delaying recovery. The Paged.js patch remains unchanged.
+Proof revisions advance synchronously on manuscript and layout changes. Only the matching completed revision can enable printing. Manual preview changes when pagination runs without delaying recovery. The Paged.js patch remains unchanged. Press removes the completed flow’s resize listeners before screen zoom or imposition can trigger unscheduled pagination. Recheck that lifecycle on any Paged.js upgrade.
 
 Press computes sheet order separately from pagination. It moves the completed page nodes into fixed millimetre positions on each sheet and restores them in reading order on exit. This preserves embedded images and logical numbering without duplicating the manuscript. Browser printing supports the required stock sizes, so no PDF dependency is needed.
 

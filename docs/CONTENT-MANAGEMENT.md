@@ -133,3 +133,22 @@ The single public master is `apps/library/data/catalogue.json`. Both GitHub and 
 4. Reopen both files and verify IDs, count and a known ISBN. Review CI on the test branch. Check the assembled preview at /library/ and confirm the newly owned book is excluded from suggestions when identified by ISBN or work ID. Open /librarian/ in a fresh browser profile and confirm zero editions. Verify the approved titles are visible only in Library. Do not merge the acceptance branch. Only an approved merge or save to main runs the publication workflow. Wait for Deploy Archive to Pages to succeed and verify the live result. To recover, restore the previous public JSON using GitHub history and repeat the checks.
 
 The [Pages CMS file configuration](https://pagescms.org/docs/configuration/content/) supports editing a fixed JSON file without fields. A media library would introduce a second file selection step and possible filename changes. The fixed path keeps the public input unambiguous. Authenticated editing requires an owner acceptance test.
+
+## Connect a publication to other work
+
+1. Give each work a permanent lowercase hyphenated filename in its collection. Keep the filename when changing the title. For a public fanzine use **Publications and documents**, a summary, tags and an optional approved PDF attachment. Keep editable Press projects and personal notes local.
+2. In **Related entries and editions** enter one key per row. Use the collection folder and filename without `.md`, including both parts for legacy names such as `writing/writing`. For books copy the edition ID from Library and prepend `book:`. Use the exact ID from the catalogue or URL, preserving case.
+3. Declare each relationship once. The combined build links both ways. A missing edition, self-link or draft target stops publication. Remove incoming references in the same change before withdrawing or renaming a target. To recover, restore the original ID or revert the affected content change and rebuild.
+4. Reuse tag spellings. Open **Topics** in Archive or follow a tag to a shareable filtered result. Clear filters to return to the whole collection. RSS lists public non-example entries by original publication date. Private files, draft content and unreviewed attachments must never enter the public repository.
+
+Illustrative syntax only, with placeholder keys that must be replaced before publication.
+
+```yaml
+related:
+  - writing/essay-slug
+  - workshop/project-slug
+  - archive/zine-slug
+  - "book:edition-id"
+```
+
+Check the combined preview after editing references. Standalone Library omits editorial return links. Changing the public catalogue requires rebuilding both applications.

@@ -17,3 +17,5 @@ Use the url helper for internal links. No CNAME file is required for the GitHub 
 Press is independently built with Vite and copied into the Pages artifact under /press/. Its assets use relative URLs. No new DNS records are needed.
 
 Library builds with base /library/. CI and Pages use `node scripts/assemble-pages.mjs` after a fresh build to copy apps/library/dist into apps/archive/dist/library alongside Press. Only apps/librarian/dist is copied to /librarian/. The route checker restricts this directory to HTML, JS, CSS and local fonts and checks the connection policy. Never copy sources, private backups, spreadsheets or enrichment caches to Pages. Use the combined preview instructions in [Archive](../apps/archive/README.md).
+
+Rebuild Archive and Library together after editing catalogue IDs or publication references. Assembly adds the public reverse lookup to Library. Run the [release checks](audits/release-validation.md) before merging and verify /rss.xml, a filtered topic and an edition link on the deployed origin afterwards.
