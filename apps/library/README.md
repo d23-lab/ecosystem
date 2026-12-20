@@ -45,6 +45,8 @@ The edition dialogue groups complete credits and declared aliases. When both sid
 
 ## Reviewed gifts
 
+**Gift ideas** links to the owner’s shared Amazon.es wish list. The link is public and opens in the same tab. Library contacts no Amazon service while browsing. List contents stay on Amazon and are not imported into the catalogue or ranked suggestions.
+
 The owner curates candidates.json separately in [Studio](../../docs/CONTENT-MANAGEMENT.md#library-publication). Inclusion means human review. Keep it empty until there is evidence. Each candidate uses the edition fields plus optional wishlist and review booleans and public source text. The root preferredLanguages array contains explicitly chosen language names. The initial list and preferences are empty.
 
 * A valid matching ISBN or shared confirmed work ID excludes the candidate.
