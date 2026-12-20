@@ -34,6 +34,14 @@ for (const width of [320, 390, 768, 1280, 1440]) {
     await expect(page.getByRole('status')).toContainText('may still have');
     await page.getByText('Gift ideas', { exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Gift ideas' })).toBeVisible();
+    const wishlist = page.getByRole('link', {name: 'My Amazon wish list'});
+    await expect(wishlist).toBeVisible();
+    await expect(wishlist).toHaveAttribute('href', 'https://www.amazon.es/hz/wishlist/ls/36ZEMBGT8YT9M?ref_=wl_share');
+    await expect(wishlist).toHaveAttribute('rel', 'noreferrer');
+    await page.keyboard.press('Tab');
+    await expect(wishlist).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await page.screenshot({path: testInfo.outputPath('gifts-' + width + '.png')});
     expect(external).toEqual([]);
     expect(await page.evaluate(() => document.fonts.check('16px "Archivo Black"'))).toBe(true);
   });

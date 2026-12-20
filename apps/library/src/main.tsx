@@ -167,13 +167,14 @@ function App({ books }: { books: Book[] }) {
           {gifts ? (
             <section>
               <h2>Gift ideas</h2>
-              <p>
-                Suggestions use reviewed books, wishlist entries, series gaps, recorded authors and preferred
-                languages. Check the edition before buying.
-              </p>
-              {!list.length && (
-                <p role="status">
-                  No reviewed gift ideas are available yet. You can still check a title in the catalogue.
+              <a href="https://www.amazon.es/hz/wishlist/ls/36ZEMBGT8YT9M?ref_=wl_share" rel="noreferrer">
+                My Amazon wish list <span aria-hidden="true">↗</span>
+              </a>
+              <p>Thinking of another book? Search the catalogue to see if I already have it.</p>
+              {list.length > 0 && (
+                <p>
+                  These suggestions use reviewed books, series gaps, recorded authors and preferred languages.
+                  Check the edition before buying.
                 </p>
               )}
               {list.map(({ book, review, reasons, score }) => (
